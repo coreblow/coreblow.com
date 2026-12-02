@@ -1,0 +1,202 @@
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoRoot = path.resolve(__dirname, "..");
+const installShPath = path.join(repoRoot, "public", "install.sh");
+const installCliShPath = path.join(repoRoot, "public", "install-cli.sh");
+const installPs1Path = path.join(repoRoot, "public", "install.ps1");
+
+function parseNdjson(stdout) {
+  return stdout
+    .trim()
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => JSON.parse(line));
+}
+
+async function createNoNodeShimPath(shimBin) {
+  await fs.mkdir(shimBin, { recursive: true });
+  for (const tool of [
+    "sh",
+    "awk",
+    "sed",
+    "cut",
+    "grep",
+    "cat",
+    "rm",
+    "mv",
+    "mkdir",
+    "chmod",
+    "mktemp",
+    "dirname",
+    "date",
+    "head",
+    "stat",
+    "tar",
+    "gzip",
+    "uname",
+    "curl",
+    "wget",
+    "shasum",
+    "sha256sum",
+    "openssl",
+    "git",
+  ]) {
+    const res = spawnSync("which", [tool], { encoding: "utf8" });
+    if (res.status !== 0) continue;
+    const binPath = res.stdout.trim().split(/\r?\n/)[0];
+    if (!binPath) continue;
+    await fs.symlink(binPath, path.join(shimBin, tool)).catch(() => {});
+  }
+}
+
+const tempRoot = await fs.mkdtemp(path.join(os.tmpdir(), "coreblow-web-inst-"));
+try {
+  // 1. POSIX sh syntax check on both install.sh and install-cli.sh
+  for (const scriptPath of [installShPath, installCliShPath]) {
+    const syntax = spawnSync("sh", ["-n", scriptPath], { encoding: "utf8" });
+    assert.equal(syntax.status, 0, `sh -n failed for ${scriptPath}: ${syntax.stderr}`);
+  }
+
+  // 2. Verify manifests & distinction between install.sh and install-cli.sh
+  const webManifest = JSON.parse(
+    spawnSync("sh", [installShPath, "--manifest"], { encoding: "utf8" }).stdout,
+  );
+  const cliManifest = JSON.parse(
+    spawnSync("sh", [installCliShPath, "--manifest"], { encoding: "utf8" }).stdout,
+  );
+  assert.equal(webManifest.name, "coreblow-web-installer");
+  assert.equal(cliManifest.name, "coreblow-cli-installer");
+  assert.equal(cliManifest.headlessDefault, true);
+  assert.deepEqual(webManifest.channels, ["stable", "beta", "next", "dev", "main"]);
+
+  // 3. Dry-run JSON test with spaces in --state-dir and channel mapping (beta -> npm, dev -> git-source)
+  const fakeHome = path.join(tempRoot, "home");
+  await fs.mkdir(fakeHome, { recursive: true });
+  const spacedState = path.join(tempRoot, "coreblow web dir");
+
+  const webDry = spawnSync(
+    "sh",
+    [installShPath, "--dry-run", "--json", "--channel", "beta", "--state-dir", spacedState],
+    { encoding: "utf8", env: { ...process.env, HOME: fakeHome } },
+  );
+  assert.equal(webDry.status, 0);
+  const webResult = parseNdjson(webDry.stdout).at(-1);
+  assert.equal(webResult.ok, true);
+  assert.equal(webResult.channel, "beta");
+  assert.equal(webResult.mode, "npm");
+  assert.equal(webResult.installDir, "coreblow@beta");
+  assert.equal(webResult.stateDir, spacedState);
+
+  const cliDry = spawnSync(
+    "sh",
+    [installCliShPath, "--dry-run", "--json", "--channel", "dev", "--state-dir", spacedState],
+    { encoding: "utf8", env: { ...process.env, HOME: fakeHome } },
+  );
+  assert.equal(cliDry.status, 0);
+  const cliResult = parseNdjson(cliDry.stdout).at(-1);
+  assert.equal(cliResult.ok, true);
+  assert.equal(cliResult.channel, "dev");
+  assert.equal(cliResult.mode, "git-source");
+
+  // 4. SHA-256 verification fail-closed + pass on install.sh & install-cli.sh
+  const nodeOs = process.platform === "darwin" ? "darwin" : process.platform === "linux" ? "linux" : null;
+  const nodeArch = process.arch === "arm64" ? "arm64" : process.arch === "x64" ? "x64" : null;
+  if (nodeOs && nodeArch) {
+    const shimBin = path.join(tempRoot, "shim-bin");
+    const distDir = path.join(tempRoot, "dist");
+    const staged = path.join(tempRoot, "staged");
+    await createNoNodeShimPath(shimBin);
+    await fs.mkdir(distDir, { recursive: true });
+
+    const pkgBase = `node-v22.88.0-${nodeOs}-${nodeArch}`;
+    const pkgBin = path.join(staged, pkgBase, "bin");
+    await fs.mkdir(pkgBin, { recursive: true });
+    await fs.writeFile(
+      path.join(pkgBin, "node"),
+      "#!/bin/sh\nif [ \"${1:-}\" = \"-v\" ]; then echo 'v22.88.0'; exit 0; fi\nexit 0\n",
+      { encoding: "utf8", mode: 0o755 },
+    );
+    const tgzName = `${pkgBase}.tar.gz`;
+    const tgzPath = path.join(distDir, tgzName);
+    execFileSync("tar", ["-czf", tgzPath, "-C", staged, pkgBase]);
+    const realSha = crypto.createHash("sha256").update(await fs.readFile(tgzPath)).digest("hex");
+
+    await fs.writeFile(path.join(distDir, "SHASUMS256.txt"), `${"f".repeat(64)}  ${tgzName}\n`, "utf8");
+    const badShaRes = spawnSync(
+      "sh",
+      [installShPath, "--stage", "runtime", "--state-dir", spacedState, "--json"],
+      {
+        encoding: "utf8",
+        env: { HOME: fakeHome, PATH: shimBin, TMPDIR: os.tmpdir(), COREBLOW_NODE_DIST_URL: `file://${distDir}` },
+      },
+    );
+    assert.notEqual(badShaRes.status, 0);
+    assert.match(badShaRes.stdout, /SHA-256 mismatch/);
+
+    await fs.writeFile(path.join(distDir, "SHASUMS256.txt"), `${realSha}  ${tgzName}\n`, "utf8");
+    const goodShaRes = spawnSync(
+      "sh",
+      [installCliShPath, "--stage", "runtime", "--state-dir", spacedState, "--json"],
+      {
+        encoding: "utf8",
+        env: { HOME: fakeHome, PATH: shimBin, TMPDIR: os.tmpdir(), COREBLOW_NODE_DIST_URL: `file://${distDir}` },
+      },
+    );
+    assert.equal(goodShaRes.status, 0);
+    const nodeVerOut = spawnSync(path.join(spacedState, "runtime", "node", "bin", "node"), ["-v"], {
+      encoding: "utf8",
+    });
+    assert.equal(nodeVerOut.stdout.trim(), "v22.88.0");
+  }
+
+  // 5. PowerShell installer static invariants
+  const ps1Content = await fs.readFile(installPs1Path, "utf8");
+  assert.match(ps1Content, /Get-FileHash\s+-Path\s+\$zipPath\s+-Algorithm\s+SHA256/);
+  assert.match(ps1Content, /COREBLOW_VERSION.*?"2\.6\.0"/);
+  assert.doesNotMatch(ps1Content, /2\.4\.0/);
+
+  // 6. Worker routes serve distinct exact payloads from public/*
+  const workerStage = path.join(tempRoot, "worker-stage");
+  await fs.mkdir(workerStage, { recursive: true });
+  await fs.writeFile(path.join(workerStage, "package.json"), '{"type":"module"}\n', "utf8");
+  for (const fname of ["index.js", "installers.generated.js", "corehub-catalog.generated.js"]) {
+    await fs.copyFile(path.join(repoRoot, "src", fname), path.join(workerStage, fname));
+  }
+  const workerCheck = spawnSync(
+    "node",
+    [
+      "--input-type=module",
+      "-e",
+      `
+        import fs from "node:fs/promises";
+        import assert from "node:assert/strict";
+        import worker from "./index.js";
+        const [diskWeb, diskCli, diskPs1] = await Promise.all([
+          fs.readFile(${JSON.stringify(installShPath)}, "utf8"),
+          fs.readFile(${JSON.stringify(installCliShPath)}, "utf8"),
+          fs.readFile(${JSON.stringify(installPs1Path)}, "utf8"),
+        ]);
+        const resWeb = await worker.fetch(new Request("https://coreblow.com/install.sh"), {});
+        const resCli = await worker.fetch(new Request("https://coreblow.com/install-cli.sh"), {});
+        const resPs1 = await worker.fetch(new Request("https://coreblow.com/install.ps1"), {});
+        assert.equal(await resWeb.text(), diskWeb);
+        assert.equal(await resCli.text(), diskCli);
+        assert.equal(await resPs1.text(), diskPs1);
+        assert.notEqual(diskWeb, diskCli);
+      `,
+    ],
+    { encoding: "utf8", cwd: workerStage },
+  );
+  assert.equal(workerCheck.status, 0, `Worker route check failed: ${workerCheck.stderr}`);
+
+  console.log("✓ coreblow.com installer verification passed (POSIX sh, SHA-256, PowerShell contract, Worker routes)");
+} finally {
+  await fs.rm(tempRoot, { recursive: true, force: true }).catch(() => {});
+}

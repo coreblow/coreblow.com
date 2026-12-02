@@ -4,10 +4,12 @@
   "description": "CoreBlow public website and install landing surface",
   "main": "index.js",
   "scripts": {
-    "check": "node --input-type=module --check < src/index.js && node scripts/sync-corehub-catalog.mjs --check",
+    "check": "node --input-type=module --check < src/index.js && node scripts/sync-corehub-catalog.mjs --check && node scripts/sync-installers.mjs --check",
+    "test": "node scripts/test-installers.mjs",
     "dev": "npx wrangler dev",
     "deploy": "npx wrangler deploy",
-    "sync:corehub": "node scripts/sync-corehub-catalog.mjs"
+    "sync:corehub": "node scripts/sync-corehub-catalog.mjs",
+    "sync:installers": "node scripts/sync-installers.mjs"
   },
   "keywords": [
     "ai",

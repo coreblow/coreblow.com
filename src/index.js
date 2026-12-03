@@ -1,7 +1,2687 @@
 import { COREHUB_CATALOG } from "./corehub-catalog.generated.js";
 import { INSTALL_CLI_SH, INSTALL_PS1, INSTALL_SH } from "./installers.generated.js";
 
-const HTML = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>CoreBlow — Sovereign Autonomous Agent-OS</title>\n  <meta name=\"description\" content=\"CoreBlow v2.6.0 Sovereign Agent-OS. 12-Service Hybrid OOP/DOP Microkernel, Cory 4-Layer Memory & Wiki, Closed-Loop EvoLoop Skill Synthesis, Multi-Agent War Rooms, and Native macOS Studio.\" />\n  <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\" />\n  <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin />\n  <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\" />\n  <style>\n    :root {\n      --bg-base: #050D12;\n      --bg-slate: #08171C;\n      --bg-teal: #0A2429;\n      --bg-card: rgba(10, 36, 41, 0.55);\n      --bg-card-hover: rgba(14, 46, 52, 0.75);\n      --accent-cyan: #60D9CC;\n      --accent-teal: #10B981;\n      --accent-ice: #99F6E4;\n      --text-main: #F1F5F9;\n      --text-muted: #94A3B8;\n      --text-dim: #64748B;\n      --border-subtle: rgba(96, 217, 204, 0.14);\n      --border-active: rgba(96, 217, 204, 0.4);\n      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;\n      --font-mono: 'JetBrains Mono', ui-monospace, monospace;\n    }\n\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n\n    body {\n      background: radial-gradient(circle at 50% 0%, #0c2b31 0%, #08171c 45%, #050d12 100%);\n      color: var(--text-main);\n      font-family: var(--font-sans);\n      min-height: 100vh;\n      line-height: 1.6;\n      -webkit-font-smoothing: antialiased;\n      overflow-x: hidden;\n    }\n\n    .noise-bg {\n      position: fixed;\n      inset: 0;\n      background: radial-gradient(circle at 20% 20%, rgba(96, 217, 204, 0.05) 0%, transparent 50%),\n                  radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);\n      pointer-events: none;\n      z-index: 0;\n    }\n\n    .container {\n      max-width: 1200px;\n      margin: 0 auto;\n      padding: 0 24px;\n      position: relative;\n      z-index: 1;\n    }\n\n    /* Header Nav */\n    header {\n      position: sticky;\n      top: 0;\n      backdrop-filter: blur(24px) saturate(140%);\n      -webkit-backdrop-filter: blur(24px) saturate(140%);\n      background: rgba(5, 13, 18, 0.85);\n      border-bottom: 1px solid var(--border-subtle);\n      z-index: 100;\n      padding: 16px 0;\n    }\n\n    .header-inner {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n    }\n\n    .brand {\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      text-decoration: none;\n      color: inherit;\n    }\n\n    .brand-logo {\n      width: 34px;\n      height: 34px;\n      background: linear-gradient(135deg, rgba(96, 217, 204, 0.25), rgba(16, 185, 129, 0.25));\n      border: 1px solid var(--border-active);\n      border-radius: 9px;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      color: var(--accent-cyan);\n    }\n\n    .brand-name {\n      font-weight: 700;\n      font-size: 1.15rem;\n      letter-spacing: -0.02em;\n    }\n\n    .brand-badge {\n      font-size: 0.7rem;\n      font-family: var(--font-mono);\n      padding: 2px 8px;\n      border-radius: 999px;\n      background: rgba(96, 217, 204, 0.12);\n      border: 1px solid rgba(96, 217, 204, 0.3);\n      color: var(--accent-cyan);\n    }\n\n    nav.nav-links {\n      display: flex;\n      align-items: center;\n      gap: 28px;\n    }\n\n    nav.nav-links a {\n      color: var(--text-muted);\n      text-decoration: none;\n      font-size: 0.9rem;\n      font-weight: 500;\n      transition: color 0.2s;\n    }\n\n    nav.nav-links a:hover {\n      color: var(--accent-cyan);\n    }\n\n    .btn-nav-install {\n      background: var(--bg-card);\n      border: 1px solid var(--border-subtle);\n      color: var(--accent-cyan);\n      font-family: var(--font-mono);\n      font-size: 0.8rem;\n      padding: 7px 16px;\n      border-radius: 8px;\n      text-decoration: none;\n      transition: all 0.2s;\n    }\n\n    .btn-nav-install:hover {\n      background: rgba(96, 217, 204, 0.15);\n      border-color: var(--border-active);\n    }\n\n    /* Hero */\n    .hero {\n      padding: 80px 0 50px;\n      text-align: center;\n    }\n\n    .hero-badge {\n      display: inline-flex;\n      align-items: center;\n      gap: 8px;\n      padding: 6px 18px;\n      border-radius: 999px;\n      background: rgba(10, 36, 41, 0.85);\n      border: 1px solid var(--border-subtle);\n      font-family: var(--font-mono);\n      font-size: 0.8rem;\n      color: var(--accent-cyan);\n      margin-bottom: 24px;\n      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);\n    }\n\n    .hero-badge-dot {\n      width: 7px;\n      height: 7px;\n      border-radius: 50%;\n      background: var(--accent-teal);\n      box-shadow: 0 0 10px var(--accent-teal);\n    }\n\n    .hero-title {\n      font-size: clamp(2.5rem, 5.5vw, 4.4rem);\n      font-weight: 900;\n      letter-spacing: -0.04em;\n      line-height: 1.08;\n      margin-bottom: 22px;\n      background: linear-gradient(180deg, #FFFFFF 30%, #A5B4FC 100%);\n      -webkit-background-clip: text;\n      -webkit-text-fill-color: transparent;\n    }\n\n    .hero-subtitle {\n      font-size: clamp(1rem, 2vw, 1.25rem);\n      color: var(--text-muted);\n      max-width: 840px;\n      margin: 0 auto 36px;\n      font-weight: 400;\n    }\n\n    /* Installer Box */\n    .installer-box {\n      max-width: 640px;\n      margin: 0 auto 32px;\n      background: rgba(10, 36, 41, 0.85);\n      border: 1px solid var(--border-subtle);\n      border-radius: 12px;\n      overflow: hidden;\n      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);\n    }\n\n    .installer-tabs {\n      display: flex;\n      border-bottom: 1px solid var(--border-subtle);\n      background: rgba(5, 13, 18, 0.6);\n    }\n\n    .installer-tab {\n      padding: 8px 18px;\n      font-size: 0.78rem;\n      font-family: var(--font-mono);\n      color: var(--text-muted);\n      background: none;\n      border: none;\n      cursor: pointer;\n      transition: all 0.2s;\n    }\n\n    .installer-tab.active {\n      color: var(--accent-cyan);\n      background: rgba(96, 217, 204, 0.08);\n      border-bottom: 2px solid var(--accent-cyan);\n    }\n\n    .installer-code-row {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      padding: 14px 18px;\n      font-family: var(--font-mono);\n      font-size: 0.85rem;\n    }\n\n    .installer-cmd {\n      color: #E2E8F0;\n      display: flex;\n      align-items: center;\n      gap: 12px;\n      overflow-x: auto;\n    }\n\n    .installer-prompt-symbol {\n      color: var(--accent-cyan);\n      user-select: none;\n    }\n\n    .btn-copy {\n      background: rgba(255, 255, 255, 0.06);\n      border: 1px solid rgba(255, 255, 255, 0.1);\n      color: var(--text-muted);\n      padding: 6px 12px;\n      border-radius: 6px;\n      cursor: pointer;\n      font-size: 0.75rem;\n      font-family: var(--font-sans);\n      transition: all 0.2s;\n      flex-shrink: 0;\n    }\n\n    .btn-copy:hover {\n      background: rgba(96, 217, 204, 0.15);\n      border-color: var(--border-active);\n      color: var(--accent-cyan);\n    }\n\n    /* CTA buttons */\n    .cta-group {\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      gap: 16px;\n      flex-wrap: wrap;\n      margin-bottom: 60px;\n    }\n\n    .btn-primary {\n      background: linear-gradient(135deg, #10B981, #0EA5E9);\n      color: #050D12;\n      font-weight: 700;\n      font-size: 0.95rem;\n      padding: 12px 26px;\n      border-radius: 10px;\n      text-decoration: none;\n      transition: transform 0.2s, box-shadow 0.2s;\n      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.35);\n    }\n\n    .btn-primary:hover {\n      transform: translateY(-1px);\n      box-shadow: 0 6px 28px rgba(16, 185, 129, 0.5);\n    }\n\n    .btn-secondary {\n      background: var(--bg-card);\n      border: 1px solid var(--border-subtle);\n      color: var(--text-main);\n      font-weight: 600;\n      font-size: 0.95rem;\n      padding: 12px 24px;\n      border-radius: 10px;\n      text-decoration: none;\n      transition: all 0.2s;\n    }\n\n    .btn-secondary:hover {\n      border-color: var(--border-active);\n      background: var(--bg-card-hover);\n      color: var(--accent-cyan);\n    }\n\n    /* CoreBlow Studio 3-Pane Preview Window */\n    .studio-preview {\n      margin: 10px auto 80px;\n      background: rgba(8, 23, 28, 0.85);\n      backdrop-filter: blur(48px);\n      -webkit-backdrop-filter: blur(48px);\n      border: 1px solid var(--border-subtle);\n      border-radius: 16px;\n      overflow: hidden;\n      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(96, 217, 204, 0.12);\n      text-align: left;\n    }\n\n    .studio-titlebar {\n      height: 40px;\n      background: rgba(5, 13, 18, 0.8);\n      border-bottom: 1px solid var(--border-subtle);\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      padding: 0 16px;\n    }\n\n    .traffic-lights {\n      display: flex;\n      gap: 8px;\n    }\n\n    .light {\n      width: 12px;\n      height: 12px;\n      border-radius: 50%;\n    }\n    .light-red { background: #FF5F56; }\n    .light-yellow { background: #FFBD2E; }\n    .light-green { background: #27C93F; }\n\n    .studio-title {\n      font-size: 0.75rem;\n      font-family: var(--font-mono);\n      color: var(--text-muted);\n    }\n\n    .studio-status-chip {\n      font-size: 0.7rem;\n      font-family: var(--font-mono);\n      color: var(--accent-cyan);\n      background: rgba(96, 217, 204, 0.1);\n      padding: 3px 10px;\n      border-radius: 6px;\n      border: 1px solid rgba(96, 217, 204, 0.25);\n    }\n\n    .studio-panes {\n      display: grid;\n      grid-template-columns: 240px 1fr 340px;\n      min-height: 520px;\n    }\n\n    /* Left Sidebar */\n    .studio-sidebar {\n      background: rgba(6, 17, 21, 0.78);\n      border-right: 1px solid var(--border-subtle);\n      padding: 16px 12px;\n      font-size: 0.8rem;\n    }\n\n    .sidebar-section-title {\n      font-size: 0.65rem;\n      font-weight: 700;\n      color: var(--text-dim);\n      text-transform: uppercase;\n      letter-spacing: 0.05em;\n      margin-bottom: 8px;\n      padding: 0 8px;\n    }\n\n    .sidebar-item {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      padding: 6px 10px;\n      border-radius: 6px;\n      color: var(--text-muted);\n      cursor: pointer;\n      margin-bottom: 3px;\n      font-size: 0.78rem;\n    }\n\n    .sidebar-item.active {\n      background: rgba(96, 217, 204, 0.12);\n      color: var(--accent-cyan);\n      font-weight: 600;\n    }\n\n    /* Center Canvas */\n    .studio-canvas {\n      padding: 24px;\n      display: flex;\n      flex-direction: column;\n      justify-content: space-between;\n      background: radial-gradient(circle at 50% 30%, rgba(10, 36, 41, 0.45) 0%, rgba(5, 13, 18, 0.95) 100%);\n    }\n\n    .canvas-center {\n      margin: auto 0;\n      text-align: center;\n    }\n\n    .canvas-emblem {\n      width: 58px;\n      height: 58px;\n      border-radius: 16px;\n      background: linear-gradient(135deg, rgba(96, 217, 204, 0.25), rgba(16, 185, 129, 0.2));\n      border: 1px solid var(--border-active);\n      margin: 0 auto 16px;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      color: var(--accent-cyan);\n      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);\n    }\n\n    .canvas-heading {\n      font-size: 1.55rem;\n      font-weight: 700;\n      color: #FFF;\n      margin-bottom: 8px;\n      letter-spacing: -0.02em;\n    }\n\n    .canvas-sub {\n      font-size: 0.85rem;\n      color: var(--text-muted);\n      max-width: 480px;\n      margin: 0 auto;\n    }\n\n    /* Floating Composer */\n    .composer-box {\n      background: rgba(10, 36, 41, 0.9);\n      border: 1px solid var(--border-active);\n      border-radius: 12px;\n      padding: 14px;\n      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);\n    }\n\n    .composer-chips {\n      display: flex;\n      gap: 8px;\n      margin-bottom: 10px;\n    }\n\n    .context-chip {\n      font-size: 0.72rem;\n      font-family: var(--font-mono);\n      background: rgba(255, 255, 255, 0.05);\n      border: 1px solid var(--border-subtle);\n      padding: 3px 8px;\n      border-radius: 5px;\n      color: var(--accent-cyan);\n    }\n\n    .composer-input {\n      font-size: 0.88rem;\n      color: var(--text-dim);\n      padding: 4px 0 12px;\n    }\n\n    .composer-actions {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      border-top: 1px solid rgba(255, 255, 255, 0.06);\n      padding-top: 10px;\n    }\n\n    .composer-tier {\n      font-size: 0.72rem;\n      font-family: var(--font-mono);\n      color: var(--accent-teal);\n      display: flex;\n      align-items: center;\n      gap: 6px;\n    }\n\n    .tier-dot {\n      width: 6px;\n      height: 6px;\n      border-radius: 50%;\n      background: var(--accent-teal);\n    }\n\n    /* Right Inspector */\n    .studio-inspector {\n      background: rgba(6, 17, 21, 0.85);\n      border-left: 1px solid var(--border-subtle);\n      padding: 16px;\n      font-size: 0.8rem;\n    }\n\n    .gate-card {\n      background: rgba(10, 36, 41, 0.55);\n      border: 1px solid var(--border-subtle);\n      border-radius: 8px;\n      padding: 14px;\n      margin-bottom: 14px;\n    }\n\n    .gate-title {\n      font-weight: 700;\n      color: var(--accent-cyan);\n      margin-bottom: 10px;\n      font-size: 0.75rem;\n      text-transform: uppercase;\n      letter-spacing: 0.05em;\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n    }\n\n    .gate-item {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      padding: 5px 0;\n      font-family: var(--font-mono);\n      font-size: 0.72rem;\n      color: var(--text-muted);\n      border-bottom: 1px solid rgba(255, 255, 255, 0.04);\n    }\n\n    .gate-item:last-child {\n      border-bottom: none;\n    }\n\n    .gate-item span.status {\n      color: var(--accent-teal);\n      font-weight: 600;\n    }\n\n    /* 6-Card Grid */\n    .grid-section {\n      padding: 40px 0 80px;\n    }\n\n    .section-header {\n      text-align: center;\n      margin-bottom: 52px;\n    }\n\n    .section-tag {\n      font-family: var(--font-mono);\n      font-size: 0.78rem;\n      color: var(--accent-cyan);\n      text-transform: uppercase;\n      letter-spacing: 0.08em;\n      margin-bottom: 10px;\n    }\n\n    .section-title {\n      font-size: 2.3rem;\n      font-weight: 800;\n      letter-spacing: -0.03em;\n    }\n\n    .feature-grid {\n      display: grid;\n      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));\n      gap: 24px;\n    }\n\n    .feature-card {\n      background: var(--bg-card);\n      border: 1px solid var(--border-subtle);\n      border-radius: 14px;\n      padding: 30px;\n      transition: all 0.25s ease;\n      position: relative;\n    }\n\n    .feature-card:hover {\n      background: var(--bg-card-hover);\n      border-color: var(--border-active);\n      transform: translateY(-2px);\n    }\n\n    .feature-icon {\n      font-size: 1.8rem;\n      margin-bottom: 16px;\n      display: inline-block;\n    }\n\n    .feature-name {\n      font-size: 1.18rem;\n      font-weight: 700;\n      margin-bottom: 10px;\n      color: var(--text-main);\n    }\n\n    .feature-desc {\n      font-size: 0.88rem;\n      color: var(--text-muted);\n      line-height: 1.6;\n    }\n\n    /* Omni-Platform Surfaces Bar */\n    .surfaces-section {\n      padding: 40px 0 80px;\n      border-top: 1px solid var(--border-subtle);\n    }\n\n    .surfaces-title {\n      text-align: center;\n      font-size: 0.85rem;\n      font-family: var(--font-mono);\n      color: var(--text-dim);\n      text-transform: uppercase;\n      letter-spacing: 0.08em;\n      margin-bottom: 24px;\n    }\n\n    .surfaces-badges {\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      gap: 16px;\n      flex-wrap: wrap;\n    }\n\n    .surface-badge {\n      display: flex;\n      align-items: center;\n      gap: 8px;\n      background: rgba(10, 36, 41, 0.65);\n      border: 1px solid var(--border-subtle);\n      padding: 9px 18px;\n      border-radius: 8px;\n      font-size: 0.82rem;\n      color: var(--text-muted);\n      font-weight: 500;\n    }\n\n    .surface-badge span.dot {\n      width: 6px;\n      height: 6px;\n      border-radius: 50%;\n      background: var(--accent-teal);\n    }\n\n    /* Footer */\n    footer {\n      border-top: 1px solid var(--border-subtle);\n      padding: 48px 0;\n      background: rgba(5, 13, 18, 0.95);\n      font-size: 0.85rem;\n      color: var(--text-dim);\n    }\n\n    .footer-inner {\n      display: flex;\n      align-items: center;\n      justify-content: space-between;\n      flex-wrap: wrap;\n      gap: 20px;\n    }\n\n    .footer-links {\n      display: flex;\n      gap: 28px;\n    }\n\n    .footer-links a {\n      color: var(--text-muted);\n      text-decoration: none;\n      transition: color 0.2s;\n    }\n\n    .footer-links a:hover {\n      color: var(--accent-cyan);\n    }\n\n    @media (max-width: 960px) {\n      .studio-panes { grid-template-columns: 1fr; }\n      .studio-sidebar, .studio-inspector { display: none; }\n      nav.nav-links { display: none; }\n    }\n  </style>\n</head>\n<body>\n  <div class=\"noise-bg\"></div>\n\n  <!-- Header -->\n  <header>\n    <div class=\"container header-inner\">\n      <a href=\"/\" class=\"brand\">\n        <div class=\"brand-logo\">\n          <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n            <path d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/>\n          </svg>\n        </div>\n        <span class=\"brand-name\">CoreBlow</span>\n        <span class=\"brand-badge\">v2.6.0 GA</span>\n      </a>\n\n      <nav class=\"nav-links\">\n        <a href=\"#studio\">Studio (macOS)</a>\n        <a href=\"#microkernel\">Microkernel</a>\n        <a href=\"/corehub\">CoreHub Store</a>\n        <a href=\"https://docs.coreblow.com\" target=\"_blank\" rel=\"noopener\">Documentation</a>\n        <a href=\"https://github.com/coreblow/coreblow\" target=\"_blank\" rel=\"noopener\">GitHub</a>\n      </nav>\n\n      <a href=\"/install.sh\" class=\"btn-nav-install\">curl install.sh</a>\n    </div>\n  </header>\n\n  <!-- Hero -->\n  <section class=\"hero\">\n    <div class=\"container\">\n      <div class=\"hero-badge\">\n        <span class=\"hero-badge-dot\"></span>\n        <span>CoreBlow v2.6.0 Sovereign GA · &lt; 1ms Microkernel Boot</span>\n      </div>\n\n      <h1 class=\"hero-title\">The Sovereign<br/>Autonomous Agent-OS.</h1>\n\n      <p class=\"hero-subtitle\">\n        12-Service Hybrid OOP/DOP Microkernel, Cory 4-Layer Memory &amp; Wiki, Closed-Loop EvoLoop Skill Synthesis, Multi-Agent War Rooms, and Native macOS Studio (⌥ + Space).\n      </p>\n\n      <!-- One-line Install Box -->\n      <div class=\"installer-box\">\n        <div class=\"installer-tabs\">\n          <button class=\"installer-tab active\" id=\"tabCurl\" onclick=\"switchInstallerTab('curl')\">macOS / Linux (curl)</button>\n          <button class=\"installer-tab\" id=\"tabWin\" onclick=\"switchInstallerTab('win')\">Windows (PowerShell)</button>\n          <button class=\"installer-tab\" id=\"tabNpm\" onclick=\"switchInstallerTab('npm')\">npm global</button>\n        </div>\n        <div class=\"installer-code-row\">\n          <div class=\"installer-cmd\">\n            <span class=\"installer-prompt-symbol\">$</span>\n            <span id=\"cmdText\">curl -fsSL https://coreblow.com/install.sh | bash</span>\n          </div>\n          <button class=\"btn-copy\" id=\"copyBtn\" onclick=\"copyInstallerCmd()\">Copy</button>\n        </div>\n      </div>\n\n      <!-- CTA Buttons -->\n      <div class=\"cta-group\">\n        <a href=\"/corehub\" class=\"btn-primary\">Explore CoreHub Store</a>\n        <a href=\"https://docs.coreblow.com\" class=\"btn-secondary\" target=\"_blank\" rel=\"noopener\">Read Documentation</a>\n        <a href=\"https://github.com/coreblow/coreblow\" class=\"btn-secondary\" target=\"_blank\" rel=\"noopener\">View GitHub</a>\n      </div>\n\n      <!-- CoreBlow Studio 3-Pane Preview Window -->\n      <div class=\"studio-preview\" id=\"studio\">\n        <div class=\"studio-titlebar\">\n          <div class=\"traffic-lights\">\n            <span class=\"light light-red\"></span>\n            <span class=\"light light-yellow\"></span>\n            <span class=\"light light-green\"></span>\n          </div>\n          <div class=\"studio-title\">CoreBlow Studio — Native macOS 3-Pane Autonomous Workspace</div>\n          <div class=\"studio-status-chip\">Microkernel Ready · Apple Silicon</div>\n        </div>\n\n        <div class=\"studio-panes\">\n          <!-- Pane 1: Project & War Room Sidebar -->\n          <div class=\"studio-sidebar\">\n            <div class=\"sidebar-section-title\">Projects &amp; Worktrees</div>\n            <div class=\"sidebar-item active\">📁 coreblow <span style=\"margin-left:auto;font-size:0.68rem;color:var(--accent-teal);\">● active</span></div>\n            <div class=\"sidebar-item\">📁 tradingview</div>\n            <div class=\"sidebar-item\">📁 dxm-scanner</div>\n            <div class=\"sidebar-item\">📁 coreblow.com</div>\n\n            <div class=\"sidebar-section-title\" style=\"margin-top:20px;\">Autonomous Swarms</div>\n            <div class=\"sidebar-item\">⚔️ War Room Swarm (4 Agents)</div>\n            <div class=\"sidebar-item\">🛡️ PR Gate Auditor</div>\n            <div class=\"sidebar-item\">📖 Cory Knowledge Scribe</div>\n\n            <div class=\"sidebar-section-title\" style=\"margin-top:20px;\">Cognitive Memory Wiki</div>\n            <div class=\"sidebar-item\">📄 USER.md</div>\n            <div class=\"sidebar-item\">📄 MEMORY.md</div>\n            <div class=\"sidebar-item\">📄 CONSTRAINTS.md</div>\n          </div>\n\n          <!-- Pane 2: Center Canvas & Floating Composer -->\n          <div class=\"studio-canvas\">\n            <div class=\"canvas-center\">\n              <div class=\"canvas-emblem\">\n                <svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n                  <path d=\"M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z\"/>\n                </svg>\n              </div>\n              <h3 class=\"canvas-heading\">What should we build in coreblow?</h3>\n              <p class=\"canvas-sub\">Sovereign autonomous coding squad, multi-agent War Rooms, and live 5-gate PR scorecard active on Apple Silicon.</p>\n            </div>\n\n            <!-- Floating Composer Box -->\n            <div class=\"composer-box\">\n              <div class=\"composer-chips\">\n                <span class=\"context-chip\">📁 coreblow</span>\n                <span class=\"context-chip\">💻 Local</span>\n                <span class=\"context-chip\">⎇ main</span>\n              </div>\n              <div class=\"composer-input\">Do anything... (Press ⌥ + Space for global companion bar)</div>\n              <div class=\"composer-actions\">\n                <div class=\"composer-tier\">\n                  <span class=\"tier-dot\"></span>\n                  <span>6-Tier Router: Coding (Auto)</span>\n                </div>\n                <div style=\"font-size:0.75rem;color:var(--text-muted);font-family:var(--font-mono);\">MLX Voice RTF &le; 0.4</div>\n              </div>\n            </div>\n          </div>\n\n          <!-- Pane 3: 5-Gate PR Pre-Flight Scorecard -->\n          <div class=\"studio-inspector\">\n            <div class=\"gate-card\">\n              <div class=\"gate-title\">\n                <span>5-Gate PR Scorecard</span>\n                <span style=\"color:var(--accent-teal);\">5/5 PASS</span>\n              </div>\n              <div class=\"gate-item\"><span>typecheck</span><span class=\"status\">✓ Clean (0 err)</span></div>\n              <div class=\"gate-item\"><span>linter</span><span class=\"status\">✓ Oxlint Green</span></div>\n              <div class=\"gate-item\"><span>unit_tests</span><span class=\"status\">✓ 268/268 Green</span></div>\n              <div class=\"gate-item\"><span>secret_scan</span><span class=\"status\">✓ 0 Leaks</span></div>\n              <div class=\"gate-item\"><span>forbidden_paths</span><span class=\"status\">✓ 100% Sovereign</span></div>\n            </div>\n\n            <div class=\"gate-card\" style=\"margin-bottom:0;\">\n              <div class=\"gate-title\">\n                <span>Live Worktree Diff</span>\n                <span style=\"color:var(--accent-cyan);font-family:var(--font-mono);font-size:0.7rem;\">+480 / -12</span>\n              </div>\n              <div style=\"font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);line-height:1.4;background:rgba(5,13,18,0.7);padding:8px;border-radius:6px;overflow-x:auto;\">\n                <span style=\"color:#10B981;\">+++ b/apps/macos/CoreBlowStudioView.swift</span><br/>\n                <span style=\"color:var(--text-dim);\">@@ -1,8 +1,28 @@</span><br/>\n                <span style=\"color:#10B981;\">+ // Deep Muted Teal &amp; Dark Slate Frosted Glass</span><br/>\n                <span style=\"color:#10B981;\">+ VisualEffectView(.underWindowBackground)</span>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <!-- 12-Service Microkernel & Two-Tier Extensibility Grid -->\n  <section class=\"grid-section\" id=\"microkernel\">\n    <div class=\"container\">\n      <div class=\"section-header\">\n        <div class=\"section-tag\">Sovereign Architecture</div>\n        <h2 class=\"section-title\">12-Service Hybrid OOP/DOP Microkernel</h2>\n      </div>\n\n      <div class=\"feature-grid\">\n        <!-- Card 1 -->\n        <div class=\"feature-card\">\n          <div class=\"feature-icon\">📖</div>\n          <h3 class=\"feature-name\">Cory 4-Layer Memory &amp; Wiki</h3>\n          <p class=\"feature-desc\">Persistent cognitive architecture compiling conversation history into structured, version-controlled markdown wiki pages (USER.md, MEMORY.md, CONSTRAINTS.md) with zero-stall background chunk compaction.</p>\n        </div>\n\n        <!-- Card 2 -->\n        <div class=\"feature-card\">\n          <div class=\"feature-icon\">🧬</div>\n          <h3 class=\"feature-name\">Cory EvoLoop Self-Learning Skills</h3>\n          <p class=\"feature-desc\">Closed-loop autonomous skill synthesis engine that distills developer correction workflows into production SKILL.md V2 packages, ranked via Wilson score lower bound confidence and secured with tamper-resistant 🔒 Locked invariants.</p>\n        </div>\n\n        <!-- Card 3 -->\n        <div class=\"feature-card\">\n          <div class=\"feature-icon\">🧭</div>\n          <h3 class=\"feature-name\">6-Tier Decision Router &amp; Failover</h3>\n          <p class=\"feature-desc\">Microsecond heuristic classifier routing requests across fast triage (&lt;50ms), coding, deep reasoning, vision, and local tiers, featuring Daybreak hot failover to air-gapped Ollama/vLLM engines during cloud disruptions.</p>\n        </div>\n\n        <!-- Card 4 -->\n        <div class=\"feature-card\">\n          <div class=\"feature-icon\">⚔️</div>\n          <h3 class=\"feature-name\">Multi-Agent War Room &amp; Kanban DAG</h3>\n          <p class=\"feature-desc\">Parallel multi-agent collaboration squad (Lead, Coder, Auditor, Verifier) coordinating over a directed acyclic graph task board, achieving cryptographic consensus before merging changes to disk.</p>\n        </div>\n\n        <!-- Card 5 -->\n        <div class=\"feature-card\">\n          <div class=\"feature-icon\">🛡️</div>\n          <h3 class=\"feature-name\">5-Gate Autonomous PR Workflow</h3>\n          <p class=\"feature-desc\">Comprehensive pre-flight evaluation running typecheck, oxlint, unit tests, secret scanning, and brand sovereignty auditing prior to automated pull request creation with 1-click merge and rollback.</p>\n        </div>\n\n        <!-- Card 6 -->\n        <div class=\"feature-card\">\n          <div class=\"feature-icon\">🔌</div>\n          <h3 class=\"feature-name\">Live Sovereign MCP Bridge</h3>\n          <p class=\"feature-desc\">Pure Model Context Protocol stdio multiplexer connecting external developer tools, browsers, databases, and filesystem inspectors with deterministic sandboxing and zero memory leak guarantees.</p>\n        </div>\n      </div>\n    </div>\n  </section>\n\n  <!-- Omni-Platform Native Surfaces -->\n  <section class=\"surfaces-section\">\n    <div class=\"container\">\n      <div class=\"surfaces-title\">Omni-Platform Native Surfaces</div>\n      <div class=\"surfaces-badges\">\n        <div class=\"surface-badge\"><span class=\"dot\"></span><span>macOS Studio (Swift 6.2 + MLX TTS RTF &le; 0.4)</span></div>\n        <div class=\"surface-badge\"><span class=\"dot\"></span><span>iOS &amp; watchOS Native</span></div>\n        <div class=\"surface-badge\"><span class=\"dot\"></span><span>Android (Jetpack Compose)</span></div>\n        <div class=\"surface-badge\"><span class=\"dot\"></span><span>CoreChat (Go CLI)</span></div>\n        <div class=\"surface-badge\"><span class=\"dot\"></span><span>Windows Node (WSL &amp; PowerShell)</span></div>\n        <div class=\"surface-badge\"><span class=\"dot\"></span><span>ESP32 IoT Node</span></div>\n      </div>\n    </div>\n  </section>\n\n  <!-- Footer -->\n  <footer>\n    <div class=\"container footer-inner\">\n      <div>&copy; 2026 CoreBlow. Sovereign Autonomous Agent-OS. Released under Apache-2.0.</div>\n      <div class=\"footer-links\">\n        <a href=\"/corehub\">CoreHub Store</a>\n        <a href=\"https://docs.coreblow.com\" target=\"_blank\" rel=\"noopener\">Documentation</a>\n        <a href=\"https://github.com/coreblow/coreblow\" target=\"_blank\" rel=\"noopener\">GitHub</a>\n        <a href=\"/install.sh\">install.sh</a>\n        <a href=\"/install.ps1\">install.ps1</a>\n      </div>\n    </div>\n  </footer>\n\n  <script>\n    function switchInstallerTab(type) {\n      const tabCurl = document.getElementById('tabCurl');\n      const tabWin = document.getElementById('tabWin');\n      const tabNpm = document.getElementById('tabNpm');\n      const cmdText = document.getElementById('cmdText');\n      const sym = document.querySelector('.installer-prompt-symbol');\n      tabCurl.classList.remove('active');\n      tabWin.classList.remove('active');\n      tabNpm.classList.remove('active');\n      if (type === 'curl') {\n        tabCurl.classList.add('active');\n        if (sym) sym.textContent = '$';\n        cmdText.textContent = 'curl -fsSL https://coreblow.com/install.sh | bash';\n      } else if (type === 'win') {\n        tabWin.classList.add('active');\n        if (sym) sym.textContent = '>';\n        cmdText.textContent = 'irm https://coreblow.com/install.ps1 | iex';\n      } else {\n        tabNpm.classList.add('active');\n        if (sym) sym.textContent = '$';\n        cmdText.textContent = 'npm install -g coreblow && coreblow onboard --install-daemon';\n      }\n    }\n\n    function copyInstallerCmd() {\n      const cmdText = document.getElementById('cmdText').textContent;\n      const copyBtn = document.getElementById('copyBtn');\n      navigator.clipboard.writeText(cmdText).then(() => {\n        copyBtn.textContent = 'Copied!';\n        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);\n      });\n    }\n  </script>\n</body>\n</html>";
+const HTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoreBlow — The Sovereign Autonomous Agent-OS</title>
+  <meta name="description" content="CoreBlow v2.6.0 Sovereign Agent-OS. 12-Service Hybrid OOP/DOP Microkernel, Cory 4-Layer Memory & Wiki, Closed-Loop EvoLoop Skill Synthesis, Multi-Agent War Rooms, and Native macOS Studio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-alt: #f1f3f4;
+      --surface-blue: #e8f0fe;
+      --surface-green: #e6f4ea;
+      --surface-yellow: #fef7e0;
+      --ink: #202124;
+      --ink-muted: #5f6368;
+      --ink-subtle: #3c4043;
+      --line: #dadce0;
+      --line-soft: rgba(32, 33, 36, 0.08);
+      --blue: #1a73e8;
+      --blue-hover: #1557b0;
+      --blue-ink: #1967d2;
+      --green-pill: #ceead6;
+      --green-ink: #137333;
+      --blue-pill: #d2e3fc;
+      --yellow-pill: #feefc3;
+      --yellow-ink: #b06000;
+      --radius-card: 24px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 1px 2px rgba(60, 64, 67, 0.12), 0 2px 6px rgba(60, 64, 67, 0.08);
+      --shadow-lg: 0 4px 12px rgba(60, 64, 67, 0.08), 0 20px 48px rgba(60, 64, 67, 0.12);
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --scrollbar-thumb: #bdc1c6;
+      --scrollbar-track: #f1f3f4;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      max-inline-size: 100%;
+      overflow-x: clip;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      max-inline-size: 100%;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Clean Top Navigation (Chrome-inspired + Modern Web Guidance navbar pattern) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .header-inner {
+      width: min(1240px, calc(100% - 32px));
+      min-block-size: 64px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .site-header.is-measuring * {
+      transition: none !important;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      inline-size: 32px;
+      block-size: 32px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-inline-start: auto;
+    }
+
+    .site-header.is-wide .site-nav {
+      margin-inline-start: 0;
+    }
+
+    .menu-button {
+      anchor-name: --menu-button;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-block-size: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .menu-button:hover {
+      background: var(--surface);
+    }
+
+    .site-menu {
+      list-style: none;
+      margin: 0;
+      padding: 8px;
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.5rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(82dvw, 18rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin-block-start: 0.5rem;
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .site-menu a {
+      display: flex;
+      align-items: center;
+      min-block-size: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      color: var(--ink-subtle);
+      font-size: 14px;
+      font-weight: 500;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .site-menu a:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .site-menu a[aria-current="page"] {
+      color: var(--blue-ink);
+      background: var(--surface-blue);
+      font-weight: 600;
+    }
+
+    .site-header.is-wide .menu-button {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .site-header.is-wide .site-menu::backdrop {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu a {
+      border-radius: var(--radius-pill);
+      padding: 0 14px;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 38px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.15s;
+    }
+
+    .header-cta:hover {
+      background: var(--blue-hover);
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.is-popover-open) {
+        display: none;
+      }
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 40px;
+      text-align: center;
+    }
+
+    section[id] {
+      scroll-margin-top: 136px;
+    }
+
+    .hero-title {
+      margin: 0 auto;
+      max-inline-size: 820px;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 6vw, 4.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-pill-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      vertical-align: middle;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-word-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 20px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--green-pill);
+      color: var(--green-ink);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .hero-word-pill[data-tone="fast"] {
+      background: var(--blue-pill);
+      color: var(--blue-ink);
+    }
+
+    .hero-word-pill[data-tone="yours"] {
+      background: var(--yellow-pill);
+      color: var(--yellow-ink);
+    }
+
+    .hero-pause-btn {
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-muted);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      vertical-align: middle;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .hero-pause-btn:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .hero-subtitle {
+      margin: 22px auto 32px;
+      max-inline-size: 620px;
+      font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-block-size: 48px;
+      padding: 0 28px;
+      border-radius: var(--radius-pill);
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+      transition: background-color 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-primary-pill:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.35);
+    }
+
+    .btn-secondary-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-block-size: 48px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      color: var(--blue);
+      border: 1px solid var(--line);
+      font-size: 16px;
+      font-weight: 600;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn-secondary-pill:hover {
+      background: var(--surface-blue);
+      border-color: var(--blue-pill);
+    }
+
+    .hero-meta {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .hero-meta a {
+      color: var(--blue-ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Sticky Floating Sub-Nav Pill (Chrome-style section indicator) */
+    .subnav-sticky {
+      position: sticky;
+      top: 76px;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      margin: 24px auto 8px;
+      padding-inline: 12px;
+      pointer-events: none;
+    }
+
+    .subnav-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      max-inline-size: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .subnav-pill::-webkit-scrollbar { display: none; }
+
+    .subnav-link {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .subnav-link:hover {
+      color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .subnav-link[aria-current="true"] {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .subnav-cta {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 34px;
+      padding: 0 16px;
+      margin-inline-start: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .subnav-cta:hover {
+      background: var(--blue-hover);
+    }
+
+    /* Authentic CoreBlow Desktop Preview Frame (apps/desktop light tokens) */
+    .studio-showcase {
+      padding: 20px 0 88px;
+    }
+
+    .dt-window {
+      border-radius: 18px;
+      border: 1px solid #e5e7eb;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), 0 22px 52px rgba(15, 23, 42, 0.11);
+      overflow: hidden;
+      display: flex;
+      min-block-size: 520px;
+      color: #0f172a;
+      text-align: left;
+    }
+
+    .dt-sidebar {
+      inline-size: 244px;
+      flex-shrink: 0;
+      background: #f7f8fa;
+      border-right: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      padding: 0 10px 10px;
+    }
+
+    .dt-sidebar-head {
+      block-size: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .dt-sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .traffic-lights {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .tl { inline-size: 11px; block-size: 11px; border-radius: 50%; }
+    .tl-red { background: #ff5f56; }
+    .tl-yellow { background: #ffbd2e; }
+    .tl-green { background: #27c93f; }
+
+    .dt-wordmark {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #0f172a;
+    }
+
+    .dt-icon-btn {
+      inline-size: 26px;
+      block-size: 26px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      color: #475569;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .dt-icon-btn:hover { background: #e2e8f0; color: #0f172a; }
+    .dt-icon-btn.is-active { background: rgba(45, 212, 191, 0.14); color: #0d9488; }
+
+    .dt-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      margin: 4px 0 10px;
+    }
+
+    .dt-mode-btn {
+      border: 0;
+      border-radius: 6px;
+      padding: 5px 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: transparent;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .dt-mode-btn[aria-selected="true"] {
+      background: #ffffff;
+      color: #0d9488;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .dt-nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #475569;
+      font-weight: 500;
+    }
+
+    .dt-nav-item-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dt-kbd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #94a3b8;
+    }
+
+    .dt-search {
+      margin: 8px 0;
+      block-size: 30px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .dt-thread-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      overflow: hidden;
+    }
+
+    .dt-thread {
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: #475569;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border: 1px solid transparent;
+    }
+
+    .dt-thread.is-active {
+      background: #f1f5f9;
+      border-color: #d1d5db;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .dt-sidebar-foot {
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .dt-main-col {
+      flex: 1;
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    .dt-topbar {
+      block-size: 44px;
+      padding: 0 14px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .dt-canvas {
+      flex: 1;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dt-hero-stack {
+      inline-size: 100%;
+      max-inline-size: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .dt-brand-title {
+      margin: 12px 0 4px;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      line-height: 1.08;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .dt-brand-sub {
+      margin: 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .dt-composer-wrap {
+      inline-size: 100%;
+      margin-top: 24px;
+    }
+
+    .dt-workspace-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 6px 8px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .dt-workspace-bar strong { color: #0f172a; font-weight: 600; }
+    .dt-workspace-bar span.branch { color: #94a3b8; font-size: 11px; }
+
+    .dt-composer {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+      padding: 14px 16px 12px;
+    }
+
+    .dt-composer-input {
+      min-block-size: 34px;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+
+    .dt-composer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dt-composer-left,
+    .dt-composer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dt-circle-btn {
+      inline-size: 30px;
+      block-size: 30px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      border: 1px solid #e5e7eb;
+      color: #475569;
+      display: grid;
+      place-items: center;
+    }
+
+    .dt-perm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .dt-model-pill {
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.08);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .dt-model-pill strong { color: #0f172a; font-weight: 600; }
+
+    .dt-effort-dot {
+      inline-size: 6px;
+      block-size: 6px;
+      border-radius: 50%;
+      background: #f97316;
+    }
+
+    .dt-statusbar {
+      block-size: 26px;
+      background: #f7f8fa;
+      border-top: 1px solid #e5e7eb;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+
+    .dt-status-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .dt-green-dot {
+      inline-size: 6px;
+      block-size: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .dt-estop-chip {
+      background: #f1f5f9;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #475569;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dt-router-badge {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #0d9488;
+    }
+
+    .dt-inspector {
+      inline-size: 296px;
+      flex-shrink: 0;
+      background: #f7f8fa;
+      border-left: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dt-inspector[hidden] {
+      display: none;
+    }
+
+    .dt-inspector-head {
+      block-size: 44px;
+      padding: 0 12px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dt-inspector-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .dt-inspector-body {
+      flex: 1;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .dt-compass-watermark {
+      margin-bottom: 8px;
+      opacity: 0.22;
+      color: #475569;
+    }
+
+    .dt-start-card {
+      inline-size: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dt-start-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-inline-size: 0;
+    }
+
+    .dt-start-name {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #0f172a;
+    }
+
+    .dt-start-desc {
+      display: block;
+      font-size: 10.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dt-kbd-box {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(15, 23, 42, 0.05);
+      border: 1px solid #e5e7eb;
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    @supports not (scrollbar-color: auto) {
+      .diff-snippet,
+      .install-cmd,
+      .preview-code {
+        scrollbar-width: auto;
+      }
+      .diff-snippet::-webkit-scrollbar,
+      .install-cmd::-webkit-scrollbar,
+      .preview-code::-webkit-scrollbar {
+        height: 6px;
+      }
+      .diff-snippet::-webkit-scrollbar-thumb,
+      .install-cmd::-webkit-scrollbar-thumb,
+      .preview-code::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 999px;
+      }
+      .diff-snippet::-webkit-scrollbar-track,
+      .install-cmd::-webkit-scrollbar-track,
+      .preview-code::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+      }
+    }
+
+    /* Section Headings */
+    .section-block {
+      padding: 72px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin: 0 auto 48px;
+      max-inline-size: 740px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .section-heading p {
+      margin: 14px auto 0;
+      max-inline-size: 560px;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+
+    .heading-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 16px 4px;
+      border-radius: var(--radius-pill);
+      vertical-align: baseline;
+    }
+
+    .pill-green { background: var(--green-pill); color: var(--green-ink); }
+    .pill-blue { background: var(--blue-pill); color: var(--blue-ink); }
+    .pill-yellow { background: var(--yellow-pill); color: var(--yellow-ink); }
+
+    /* Horizontal Carousel (Modern Web Guidance carousel pattern) */
+    .carousel-shell {
+      position: relative;
+    }
+
+    .carousel-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .carousel-header .section-heading {
+      text-align: left;
+      margin: 0;
+    }
+
+    .carousel-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .carousel-btn {
+      inline-size: 44px;
+      block-size: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .carousel-btn:hover {
+      background: var(--surface-alt);
+      border-color: var(--ink-muted);
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      touch-action: manipulation;
+      padding: 4px 2px 12px;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .carousel-track { scroll-behavior: smooth; }
+    }
+
+    .carousel-card {
+      flex: 0 0 min(380px, 84vw);
+      scroll-snap-align: start;
+      border-radius: var(--radius-card);
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-block-size: 320px;
+    }
+
+    .carousel-card.tone-blue { background: var(--surface-blue); border-color: transparent; }
+    .carousel-card.tone-green { background: var(--surface-green); border-color: transparent; }
+    .carousel-card.tone-yellow { background: var(--surface-yellow); border-color: transparent; }
+
+    .card-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .carousel-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .carousel-card p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-subtle);
+      line-height: 1.55;
+    }
+
+    .card-mini-visual {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(32, 33, 36, 0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .carousel-markers {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .carousel-markers button {
+      inline-size: 24px;
+      block-size: 24px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .carousel-markers button::before {
+      content: "";
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 999px;
+      background: var(--line);
+      transition: inline-size 0.2s, background-color 0.2s;
+    }
+
+    .carousel-markers button[aria-current="true"]::before {
+      inline-size: 22px;
+      background: var(--blue);
+    }
+
+    /* Editorial Accordion + Preview Split (Chrome "Make it yours" style) */
+    .split-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .feature-accordion,
+    .split-preview-card {
+      min-inline-size: 0;
+    }
+
+    .feature-accordion details {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+
+    .feature-accordion details:first-of-type {
+      border-top: 1px solid var(--line);
+    }
+
+    .feature-accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .feature-accordion summary::-webkit-details-marker { display: none; }
+
+    .feature-accordion summary::before {
+      content: "+";
+      inline-size: 26px;
+      block-size: 26px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 500;
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .feature-accordion details[open] > summary::before {
+      content: "−";
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .feature-accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .feature-accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .feature-accordion details::details-content {
+        transition: block-size 0.25s ease, content-visibility 0.25s ease, display 0.25s ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .accordion-body {
+      padding: 10px 0 6px 38px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .split-preview-card {
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      border-radius: 28px;
+      padding: 32px;
+      min-block-size: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .preview-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-blue);
+      color: var(--blue-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .preview-title {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .preview-desc {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .preview-code {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-subtle);
+      margin: 0;
+      max-inline-size: 100%;
+      overflow-x: auto;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: thin;
+    }
+
+    /* 2x2 Safety Cards with Progressive Disclosure (+ Toggle) */
+    .safe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .safe-card {
+      border-radius: var(--radius-card);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-block-size: 250px;
+      position: relative;
+      transition: transform 0.2s ease;
+    }
+
+    .safe-card.tone-solid-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .safe-card.tone-ice {
+      background: var(--surface-blue);
+      color: var(--ink);
+    }
+
+    .safe-card.tone-gray {
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      color: var(--ink);
+    }
+
+    .safe-card.tone-mint {
+      background: var(--surface-green);
+      color: var(--ink);
+    }
+
+    .safe-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+      margin-bottom: 10px;
+    }
+
+    .safe-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .safe-card p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      opacity: 0.9;
+    }
+
+    .safe-detail {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(128, 128, 128, 0.25);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .safe-card-foot {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .safe-toggle {
+      inline-size: 40px;
+      block-size: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(32, 33, 36, 0.2);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.15s;
+    }
+
+    .safe-toggle[aria-expanded="true"] {
+      transform: rotate(45deg);
+    }
+
+    /* Install Section */
+    .install-panel {
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      border-radius: 28px;
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .install-tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      margin: 24px 0 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .install-tab {
+      min-block-size: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .install-tab[aria-selected="true"] {
+      background: var(--surface-blue);
+      color: var(--blue-ink);
+      font-weight: 600;
+    }
+
+    .install-row {
+      max-inline-size: 680px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 14px 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .install-cmd {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-inline-size: 0;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink);
+      white-space: nowrap;
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+      scrollbar-width: thin;
+    }
+
+    .install-prompt {
+      color: var(--blue);
+      user-select: none;
+    }
+
+    .copy-pill {
+      flex-shrink: 0;
+      min-block-size: 36px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-pill:hover {
+      background: var(--blue-hover);
+    }
+
+    .install-links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .install-links a {
+      color: var(--blue-ink);
+      font-weight: 500;
+    }
+
+    /* Hairline FAQ */
+    .faq-list {
+      max-inline-size: 820px;
+      margin: 0 auto;
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+    }
+
+    .faq-list details:first-of-type {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-list summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-list summary::-webkit-details-marker { display: none; }
+
+    .faq-list summary::after {
+      content: "+";
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--blue);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-list details[open] > summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-list p {
+      margin: 12px 0 0;
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Bottom Blue Banner (Chrome CTA Banner) */
+    .bottom-banner {
+      margin: 32px 0 80px;
+      border-radius: 28px;
+      background: var(--blue);
+      color: #ffffff;
+      padding: 56px 32px;
+      text-align: center;
+    }
+
+    .bottom-banner h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .bottom-banner p {
+      margin: 0 auto 28px;
+      max-inline-size: 520px;
+      font-size: 16px;
+      opacity: 0.92;
+    }
+
+    .banner-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white-pill {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 46px;
+      padding: 0 26px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: var(--blue);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .btn-white-pill:hover {
+      background: var(--surface-blue);
+    }
+
+    .btn-ghost-white {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 46px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .btn-ghost-white:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Light Gray Footer */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line-soft);
+      padding: 56px 0 36px;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+
+    .footer-cols {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-cols h3 {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-cols ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-cols a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .dt-window { min-block-size: 420px; }
+      .dt-sidebar, .dt-inspector { display: none; }
+      .dt-status-group.is-secondary { display: none; }
+      .split-showcase { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .safe-grid { grid-template-columns: minmax(0, 1fr); }
+      .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner { gap: 8px; width: calc(100% - 24px); }
+      .brand-tag { display: none; }
+      .menu-button { padding: 0 12px; min-block-size: 36px; font-size: 13px; }
+      .header-cta { padding: 0 14px; min-block-size: 36px; font-size: 13px; }
+      .hero { padding: 40px 0 24px; }
+      .subnav-sticky { top: 72px; padding-inline: 8px; }
+      .subnav-pill { padding: 4px; gap: 2px; }
+      .subnav-link { padding: 0 9px; font-size: 12px; min-block-size: 30px; }
+      .subnav-cta { padding: 0 11px; font-size: 12px; min-block-size: 30px; margin-inline-start: 2px; }
+      .section-block { padding: 48px 0; }
+      .studio-showcase { padding: 16px 0 56px; }
+      .split-preview-card { padding: 22px; min-block-size: auto; }
+      .carousel-header { flex-direction: column; align-items: flex-start; }
+      .install-panel { padding: 28px 18px; }
+      .install-row { flex-direction: column; align-items: stretch; padding: 14px; }
+      .copy-pill { width: 100%; }
+      .footer-cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/coreblow-vortex.png" width="30" height="30" alt="" style="display:block;object-fit:contain;" />
+        </span>
+        <span>CoreBlow</span>
+        <span class="brand-tag">v2.6</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/" aria-current="page">Overview</a></li>
+          <li><a href="#studio">Studio</a></li>
+          <li><a href="#fast">Microkernel</a></li>
+          <li><a href="/corehub">CoreHub</a></li>
+          <li><a href="https://docs.coreblow.com" target="_blank" rel="noopener">Docs</a></li>
+          <li><a href="https://github.com/coreblow/coreblow" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+
+      <a href="#install" class="header-cta">Install</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">
+          The agent OS<br />
+          built to be
+          <span class="hero-pill-wrap">
+            <span class="hero-word-pill" id="heroPill" data-tone="sovereign">sovereign</span>
+            <button type="button" class="hero-pause-btn" id="heroPauseBtn" aria-label="Pause rotating headline">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
+              </svg>
+            </button>
+          </span>
+        </h1>
+
+        <p class="hero-subtitle">
+          12-service microkernel, persistent cognitive memory, and native macOS Studio — running locally under your control.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#install" class="btn-primary-pill">Install CoreBlow</a>
+          <a href="/corehub" class="btn-secondary-pill">Explore CoreHub</a>
+        </div>
+
+        <p class="hero-meta">
+          CoreBlow v2.6.0 · macOS, Linux &amp; Windows · <a href="https://docs.coreblow.com" target="_blank" rel="noopener">Read docs</a>
+        </p>
+      </div>
+    </section>
+
+    <div class="subnav-sticky">
+      <nav class="subnav-pill" aria-label="Page sections">
+        <a href="#fast" class="subnav-link" data-section="fast">Fast</a>
+        <a href="#memory" class="subnav-link" data-section="memory">Memory</a>
+        <a href="#safe" class="subnav-link" data-section="safe">Safe</a>
+        <a href="#studio" class="subnav-link" data-section="studio">Studio</a>
+        <a href="#faq" class="subnav-link" data-section="faq">FAQ</a>
+        <a href="#install" class="subnav-cta">Install</a>
+      </nav>
+    </div>
+
+    <section class="studio-showcase" id="studio" aria-label="CoreBlow Desktop preview">
+      <div class="container">
+        <div class="dt-window">
+          <!-- Left Sidebar matching apps/desktop/src/components/Sidebar.tsx -->
+          <aside class="dt-sidebar" aria-label="Desktop sidebar preview">
+            <div class="dt-sidebar-head">
+              <div class="dt-sidebar-brand">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl tl-red"></span>
+                  <span class="tl tl-yellow"></span>
+                  <span class="tl tl-green"></span>
+                </div>
+                <span class="dt-wordmark">COREBLOW</span>
+              </div>
+              <span class="dt-icon-btn" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/></svg>
+              </span>
+            </div>
+
+            <div class="dt-mode-switch" role="tablist" aria-label="Sidebar mode">
+              <button type="button" class="dt-mode-btn" id="dtTabSessions" role="tab" aria-selected="true">SESSIONS</button>
+              <button type="button" class="dt-mode-btn" id="dtTabAgent" role="tab" aria-selected="false">AGENT</button>
+            </div>
+
+            <div id="dtSessionsPanel">
+              <div class="dt-nav-item" style="color:#0f172a;">
+                <span class="dt-nav-item-left">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                  New Chat
+                </span>
+                <span class="dt-kbd">⌘N</span>
+              </div>
+              <div class="dt-nav-item">
+                <span class="dt-nav-item-left">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/></svg>
+                  Capabilities
+                </span>
+              </div>
+              <div class="dt-nav-item">
+                <span class="dt-nav-item-left">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  Scheduled jobs
+                </span>
+              </div>
+
+              <div class="dt-search">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <span>Search chats...</span>
+              </div>
+
+              <div class="dt-thread-list">
+                <div class="dt-thread is-active">CoreBlow Desktop v2.6</div>
+                <div class="dt-thread">6-Tier Decision Router</div>
+                <div class="dt-thread">Cory 4-Layer Wiki Sync</div>
+                <div class="dt-thread">5-Gate PR Audit</div>
+              </div>
+            </div>
+
+            <div id="dtAgentPanel" hidden>
+              <div class="dt-nav-item" style="font-size:10.5px;text-transform:uppercase;letter-spacing:0.06em;color:#94a3b8;padding:4px 6px;">
+                <span>AGENTS</span>
+                <span>+</span>
+              </div>
+              <div class="dt-thread-list">
+                <div class="dt-thread is-active">CoreBlow · now</div>
+                <div class="dt-thread">War Room Squad · 4m</div>
+                <div class="dt-thread">PR Gate Auditor · 18m</div>
+                <div class="dt-thread">Cory Scribe · 1h</div>
+              </div>
+            </div>
+
+            <div class="dt-sidebar-foot" style="margin-top:auto;">
+              <div class="dt-nav-item">
+                <span class="dt-nav-item-left">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                  Settings
+                </span>
+                <span class="dt-kbd-box">⌘,</span>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Center Canvas + Topbar + StatusBar matching apps/desktop/src/components/ConversationArea.tsx & Composer.tsx -->
+          <div class="dt-main-col">
+            <div class="dt-topbar">
+              <div></div>
+              <button type="button" class="dt-icon-btn is-active" id="dtToggleInspector" title="Toggle Workspace Panel (⌘I)" aria-label="Toggle Workspace Panel" aria-expanded="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M15 3v18"/></svg>
+              </button>
+            </div>
+
+            <div class="dt-canvas">
+              <div class="dt-hero-stack">
+                <img src="/assets/coreblow-vortex.png" width="68" height="68" alt="CoreBlow" style="display:block;object-fit:contain;" />
+
+                <div class="dt-brand-title">COREBLOW</div>
+                <p class="dt-brand-sub">Say something to get started.</p>
+
+                <div class="dt-composer-wrap">
+                  <div class="dt-workspace-bar">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <strong>coreblow</strong>
+                    <span class="branch">:main ▾</span>
+                  </div>
+
+                  <div class="dt-composer">
+                    <div class="dt-composer-input">Describe what you want to build, / commands, @ files or sessions</div>
+                    <div class="dt-composer-bar">
+                      <div class="dt-composer-left">
+                        <span class="dt-circle-btn" aria-hidden="true">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                        </span>
+                        <span class="dt-perm-pill">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                          Workspace ▾
+                        </span>
+                      </div>
+                      <div class="dt-composer-right">
+                        <span class="dt-model-pill">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2"><path d="m12 3 1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg>
+                          <strong>Auto</strong>
+                          <span>·</span>
+                          <span>High</span>
+                          <span class="dt-effort-dot"></span>
+                        </span>
+                        <span class="dt-circle-btn" aria-hidden="true">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- StatusBar matching apps/desktop/src/components/StatusBar.tsx -->
+            <div class="dt-statusbar">
+              <div class="dt-status-group">
+                <span class="dt-green-dot"></span>
+                <span>Gateway ready</span>
+                <span style="opacity:0.35;">|</span>
+                <span>Local :19496</span>
+                <span style="opacity:0.35;">|</span>
+                <span>Auto</span>
+              </div>
+              <div class="dt-status-group is-secondary">
+                <span class="dt-estop-chip"><span class="dt-green-dot"></span>E-Stop</span>
+                <span class="dt-router-badge">Smart Router</span>
+                <span>Layout: <strong style="color:#0d9488;">Pro</strong></span>
+                <span style="font-family:var(--font-mono);font-size:10px;color:#94a3b8;">v2.6.0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Inspector Drawer matching apps/desktop/src/components/InspectorDrawer.tsx -->
+          <aside class="dt-inspector" id="dtInspector" aria-label="Start workspace panel">
+            <div class="dt-inspector-head">
+              <div class="dt-inspector-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"/></svg>
+                <span>Start</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:2px;">
+                <span class="dt-icon-btn" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18"/></svg>
+                </span>
+                <span class="dt-icon-btn" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <div class="dt-inspector-body">
+              <div class="dt-compass-watermark" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polygon points="16.24,7.76 14.12,14.12 7.76,16.24 9.88,9.88"/></svg>
+              </div>
+
+              <div class="dt-start-card">
+                <div class="dt-start-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.8" style="flex-shrink:0;"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  <div style="min-inline-size:0;">
+                    <span class="dt-start-name">Workspace files</span>
+                    <span class="dt-start-desc">Browse files in this session's workspace</span>
+                  </div>
+                </div>
+                <span class="dt-kbd-box">⌘P</span>
+              </div>
+
+              <div class="dt-start-card">
+                <div class="dt-start-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.8" style="flex-shrink:0;"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  <div style="min-inline-size:0;">
+                    <span class="dt-start-name">New terminal ▾</span>
+                    <span class="dt-start-desc">Run commands in the Session workspace</span>
+                  </div>
+                </div>
+                <span class="dt-kbd-box">⌃\`</span>
+              </div>
+
+              <div class="dt-start-card">
+                <div class="dt-start-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="1.8" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  <div style="min-inline-size:0;">
+                    <span class="dt-start-name">Browser</span>
+                    <span class="dt-start-desc">Browse web pages</span>
+                  </div>
+                </div>
+                <span class="dt-kbd-box">⌘T</span>
+              </div>
+
+              <div class="dt-start-card">
+                <div class="dt-start-left">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.8" style="flex-shrink:0;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                  <div>
+                    <span class="dt-start-name">More tools</span>
+                  </div>
+                </div>
+                <span style="color:#94a3b8;font-size:12px;">▾</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block carousel" id="fast" aria-roledescription="carousel" aria-label="CoreBlow performance features">
+      <div class="container carousel-shell">
+        <div class="carousel-header">
+          <div class="section-heading">
+            <h2>The <span class="heading-pill pill-green">fast</span> way to orchestrate agents</h2>
+            <p>Built on a 12-service hybrid OOP/DOP microkernel so routing, consensus, and failover stay effortless.</p>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" data-direction="previous" aria-label="Previous slide">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-btn" data-direction="next" aria-label="Next slide">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-track" id="fastTrack" tabindex="0" role="group" aria-label="Performance highlights">
+          <article class="carousel-card tone-green" role="group" aria-roledescription="slide" aria-label="1 of 4" data-marker-name="Microkernel Boot">
+            <div>
+              <div class="card-eyebrow">Microkernel</div>
+              <h3>Boots in under 1ms</h3>
+              <p>A 12-service hybrid runtime starts cleanly in sub-millisecond time without heavy daemon bloat.</p>
+            </div>
+            <div class="card-mini-visual">
+              <span>microkernel.boot()</span>
+              <strong style="color:var(--green-ink);">0.84 ms</strong>
+            </div>
+          </article>
+
+          <article class="carousel-card tone-blue" role="group" aria-roledescription="slide" aria-label="2 of 4" data-marker-name="Decision Router">
+            <div>
+              <div class="card-eyebrow">6-Tier Router</div>
+              <h3>Right model for every turn</h3>
+              <p>Heuristic classifier routes triage (&lt;50ms), coding, deep reasoning, vision, and local tiers automatically.</p>
+            </div>
+            <div class="card-mini-visual">
+              <span>route.triage</span>
+              <strong style="color:var(--blue-ink);">42 ms</strong>
+            </div>
+          </article>
+
+          <article class="carousel-card" role="group" aria-roledescription="slide" aria-label="3 of 4" data-marker-name="War Rooms">
+            <div>
+              <div class="card-eyebrow">War Rooms</div>
+              <h3>Parallel squad consensus</h3>
+              <p>Lead, Coder, Auditor, and Verifier agents coordinate on a Kanban DAG before merging changes to disk.</p>
+            </div>
+            <div class="card-mini-visual">
+              <span>swarm.consensus</span>
+              <strong>4 / 4 ready</strong>
+            </div>
+          </article>
+
+          <article class="carousel-card tone-yellow" role="group" aria-roledescription="slide" aria-label="4 of 4" data-marker-name="Hot Failover">
+            <div>
+              <div class="card-eyebrow">Daybreak Failover</div>
+              <h3>Never stalls offline</h3>
+              <p>Seamlessly switches to air-gapped Ollama or vLLM models whenever cloud endpoints rate-limit or drop.</p>
+            </div>
+            <div class="card-mini-visual">
+              <span>failover.local</span>
+              <strong style="color:var(--yellow-ink);">Ollama ready</strong>
+            </div>
+          </article>
+        </div>
+
+        <p class="visually-hidden" id="fastStatus" role="status" aria-live="polite"></p>
+        <nav class="carousel-markers" id="fastMarkers" aria-label="Choose a slide"></nav>
+      </div>
+    </section>
+
+    <section class="section-block" id="memory">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Memory that <span class="heading-pill pill-blue">learns</span> with you</h2>
+          <p>Persistent context, self-learning skills, and native surfaces across all your devices.</p>
+        </div>
+
+        <div class="split-showcase">
+          <div class="feature-accordion" id="memoryAccordion">
+            <details name="memory-item" open data-preview="memory">
+              <summary>Cory 4-Layer Memory &amp; Wiki</summary>
+              <div class="accordion-body">
+                Compiles conversation history into structured, version-controlled markdown wiki pages (USER.md, MEMORY.md, CONSTRAINTS.md) with zero-stall background compaction.
+              </div>
+            </details>
+            <details name="memory-item" data-preview="evoloop">
+              <summary>Closed-Loop EvoLoop Skills</summary>
+              <div class="accordion-body">
+                Distills developer correction workflows into production SKILL.md V2 packages ranked via Wilson score confidence.
+              </div>
+            </details>
+            <details name="memory-item" data-preview="mcp">
+              <summary>Live Sovereign MCP Bridge</summary>
+              <div class="accordion-body">
+                Pure Model Context Protocol stdio multiplexer connecting developer tools, browsers, databases, and filesystem inspectors deterministically.
+              </div>
+            </details>
+            <details name="memory-item" data-preview="surfaces">
+              <summary>Omni-Platform Native Surfaces</summary>
+              <div class="accordion-body">
+                Run natively on macOS Studio (Swift 6.2 + MLX voice), iOS &amp; watchOS, Android (Jetpack Compose), CoreChat Go CLI, Windows WSL, and ESP32 nodes.
+              </div>
+            </details>
+          </div>
+
+          <div class="split-preview-card" id="memoryPreview">
+            <div>
+              <span class="preview-badge" id="previewBadge">Cory Wiki</span>
+              <h3 class="preview-title" id="previewTitle" style="margin-top:14px;">Structured markdown you own</h3>
+              <p class="preview-desc" id="previewDesc">Every preference, architecture constraint, and solved lesson stays readable in plain git-tracked files.</p>
+            </div>
+            <pre class="preview-code" id="previewCode">~/.coreblow/wiki/
+├── USER.md         # Preferences &amp; workflow
+├── MEMORY.md       # Long-term context
+└── CONSTRAINTS.md  # Locked invariants</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="safe">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Stay <span class="heading-pill pill-blue">safe</span> while agents ship</h2>
+          <p>Deterministic verification gates keep secrets, paths, and builds protected on every autonomous edit.</p>
+        </div>
+
+        <div class="safe-grid">
+          <article class="safe-card tone-solid-blue">
+            <div>
+              <div class="safe-eyebrow">5-Gate Workflow</div>
+              <h3>Verified before any PR opens</h3>
+              <p>Typecheck, Oxlint, unit tests, secret scanning, and path sovereignty all pass before merge.</p>
+              <div class="safe-detail" id="safe-d1" hidden>
+                Runs pre-flight checks locally in isolated worktrees with 1-click merge or instant rollback if any gate regresses.
+              </div>
+            </div>
+            <div class="safe-card-foot">
+              <button type="button" class="safe-toggle" aria-expanded="false" aria-controls="safe-d1" aria-label="More about 5-Gate Workflow">+</button>
+            </div>
+          </article>
+
+          <article class="safe-card tone-ice">
+            <div>
+              <div class="safe-eyebrow">Sandboxing</div>
+              <h3>Scoped tool execution</h3>
+              <p>Every MCP tool and file operation executes inside explicit permission and path boundaries.</p>
+              <div class="safe-detail" id="safe-d2" hidden>
+                Worktree isolation prevents concurrent agents from clobbering uncommitted changes or leaking environment secrets.
+              </div>
+            </div>
+            <div class="safe-card-foot">
+              <button type="button" class="safe-toggle" aria-expanded="false" aria-controls="safe-d2" aria-label="More about Sandboxing">+</button>
+            </div>
+          </article>
+
+          <article class="safe-card tone-gray">
+            <div>
+              <div class="safe-eyebrow">EvoLoop Invariants</div>
+              <h3>Locked skill safety</h3>
+              <p>Critical rules are sealed with tamper-resistant invariants so learned updates never bypass guardrails.</p>
+              <div class="safe-detail" id="safe-d3" hidden>
+                Only workflows verified with Wilson score lower-bound confidence are promoted into active team skills.
+              </div>
+            </div>
+            <div class="safe-card-foot">
+              <button type="button" class="safe-toggle" aria-expanded="false" aria-controls="safe-d3" aria-label="More about EvoLoop Invariants">+</button>
+            </div>
+          </article>
+
+          <article class="safe-card tone-mint">
+            <div>
+              <div class="safe-eyebrow">Sovereignty</div>
+              <h3>Local-first by default</h3>
+              <p>Your code, wiki memory, and credentials stay on your machine under Apache-2.0.</p>
+              <div class="safe-detail" id="safe-d4" hidden>
+                Supports completely air-gapped local inference via Ollama and vLLM alongside cloud providers.
+              </div>
+            </div>
+            <div class="safe-card-foot">
+              <button type="button" class="safe-toggle" aria-expanded="false" aria-controls="safe-d4" aria-label="More about Sovereignty">+</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="install">
+      <div class="container">
+        <div class="install-panel">
+          <div class="section-heading" style="margin-bottom:8px;">
+            <h2>Install in one command</h2>
+            <p>Choose your platform to install the CoreBlow CLI and onboard the microkernel daemon.</p>
+          </div>
+
+          <div class="install-tabs" role="tablist" aria-label="Installer platform">
+            <button type="button" class="install-tab" role="tab" id="tabCurl" aria-selected="true">macOS / Linux</button>
+            <button type="button" class="install-tab" role="tab" id="tabWin" aria-selected="false">Windows</button>
+            <button type="button" class="install-tab" role="tab" id="tabNpm" aria-selected="false">npm global</button>
+          </div>
+
+          <div class="install-row">
+            <div class="install-cmd">
+              <span class="install-prompt" id="cmdPrompt">$</span>
+              <code id="cmdText">curl -fsSL https://coreblow.com/install.sh | bash</code>
+            </div>
+            <button type="button" class="copy-pill" id="copyBtn">Copy</button>
+          </div>
+
+          <div class="install-links">
+            <a href="/install.sh">install.sh</a>
+            <a href="/install-cli.sh">install-cli.sh</a>
+            <a href="/install.ps1">install.ps1</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="faq">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary>How is CoreBlow licensed and hosted?</summary>
+            <p>CoreBlow is released under the Apache-2.0 open-source license and runs locally on your own workstation or servers, with no vendor lock-in.</p>
+          </details>
+          <details>
+            <summary>Can CoreBlow run offline with local models?</summary>
+            <p>Yes. The 6-Tier Decision Router includes Daybreak hot failover to local Ollama and vLLM endpoints so agents continue operating cleanly offline.</p>
+          </details>
+          <details>
+            <summary>What is CoreHub?</summary>
+            <p>CoreHub is the official directory for verified CoreBlow skills, plugins, providers, and channel integrations — inspectable and installable via CLI.</p>
+          </details>
+          <details>
+            <summary>Which platforms are supported?</summary>
+            <p>CoreBlow runs on macOS (including native Apple Silicon Studio), Linux, and Windows via WSL/PowerShell, with companion surfaces for iOS, watchOS, Android, and ESP32.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="bottom-banner">
+        <h2>Explore the CoreBlow ecosystem</h2>
+        <p>Browse verified skills and gateway plugins on CoreHub, or dive into the architecture documentation.</p>
+        <div class="banner-actions">
+          <a href="/corehub" class="btn-white-pill">Explore CoreHub Store</a>
+          <a href="https://docs.coreblow.com" class="btn-ghost-white" target="_blank" rel="noopener">Read Documentation</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <h3>CoreBlow</h3>
+          <ul>
+            <li><a href="#studio">macOS Studio</a></li>
+            <li><a href="#fast">Microkernel</a></li>
+            <li><a href="#memory">Cory Memory</a></li>
+            <li><a href="#safe">5-Gate Safety</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>CoreHub</h3>
+          <ul>
+            <li><a href="/corehub">Explore Store</a></li>
+            <li><a href="/corehub/api/v1/entries?kind=skill">Skills</a></li>
+            <li><a href="/corehub/api/v1/entries?kind=plugin">Plugins</a></li>
+            <li><a href="/corehub/api/v1/publishers">Publishers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Developers</h3>
+          <ul>
+            <li><a href="https://docs.coreblow.com" target="_blank" rel="noopener">Documentation</a></li>
+            <li><a href="https://github.com/coreblow/coreblow" target="_blank" rel="noopener">GitHub Repo</a></li>
+            <li><a href="/health">Health Status</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Installers</h3>
+          <ul>
+            <li><a href="/install.sh">install.sh</a></li>
+            <li><a href="/install-cli.sh">install-cli.sh</a></li>
+            <li><a href="/install.ps1">install.ps1</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-brand">CoreBlow</div>
+        <div class="footer-legal">
+          <span>Released under Apache-2.0</span>
+          <a href="https://github.com/coreblow/coreblow" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://docs.coreblow.com" target="_blank" rel="noopener">Docs</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    const header = document.getElementById("siteHeader");
+    const headerInner = header.querySelector(".header-inner");
+    const siteMenu = document.getElementById("site-menu");
+    const menuBtn = header.querySelector('[popovertarget="site-menu"]');
+    const hasNativePopover = Object.hasOwn(HTMLElement.prototype, "popover");
+    let lastHeaderWidth = 0;
+
+    function isPopoverOpen() {
+      return hasNativePopover
+        ? siteMenu.matches(":popover-open")
+        : siteMenu.classList.contains("is-popover-open");
+    }
+
+    function setPopoverOpen(open) {
+      if (hasNativePopover) {
+        try {
+          if (open) siteMenu.showPopover();
+          else siteMenu.hidePopover();
+        } catch {}
+      } else {
+        siteMenu.classList.toggle("is-popover-open", open);
+        menuBtn?.setAttribute("aria-expanded", String(open));
+      }
+    }
+
+    if (!hasNativePopover && menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setPopoverOpen(!isPopoverOpen());
+      });
+      document.addEventListener("click", (event) => {
+        if (isPopoverOpen() && !siteMenu.contains(event.target) && event.target !== menuBtn) {
+          setPopoverOpen(false);
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isPopoverOpen()) setPopoverOpen(false);
+      });
+    }
+
+    function updateNavLayout() {
+      const currentWidth = header.clientWidth;
+      const wasWide = header.classList.contains("is-wide");
+      if (!wasWide && currentWidth <= lastHeaderWidth && lastHeaderWidth > 0) return;
+      lastHeaderWidth = currentWidth;
+
+      const wasOpen = !wasWide && isPopoverOpen();
+      header.classList.add("is-measuring");
+      header.classList.add("is-wide");
+      siteMenu.removeAttribute("popover");
+
+      const fits = headerInner.scrollWidth <= headerInner.clientWidth;
+      if (!fits) {
+        header.classList.remove("is-wide");
+        siteMenu.setAttribute("popover", "auto");
+        if (wasOpen) setPopoverOpen(true);
+      } else {
+        siteMenu.classList.remove("is-popover-open");
+      }
+      requestAnimationFrame(() => header.classList.remove("is-measuring"));
+    }
+
+    const navObserver = new ResizeObserver(() => updateNavLayout());
+    navObserver.observe(header);
+    navObserver.observe(siteMenu);
+    updateNavLayout();
+
+    siteMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        if (!header.classList.contains("is-wide") && isPopoverOpen()) {
+          setPopoverOpen(false);
+        }
+      });
+    });
+
+    const heroPill = document.getElementById("heroPill");
+    const heroPauseBtn = document.getElementById("heroPauseBtn");
+    const heroWords = [
+      { text: "sovereign", tone: "sovereign" },
+      { text: "fast", tone: "fast" },
+      { text: "yours", tone: "yours" }
+    ];
+    let wordIndex = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let isPaused = reducedMotion.matches;
+    let heroTimer = null;
+
+    function renderPauseButton() {
+      heroPauseBtn.setAttribute("aria-label", isPaused ? "Play rotating headline" : "Pause rotating headline");
+      heroPauseBtn.innerHTML = isPaused
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>'
+        : '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
+    }
+
+    function startHeroCycle() {
+      clearInterval(heroTimer);
+      if (isPaused) return;
+      heroTimer = setInterval(() => {
+        wordIndex = (wordIndex + 1) % heroWords.length;
+        heroPill.textContent = heroWords[wordIndex].text;
+        heroPill.dataset.tone = heroWords[wordIndex].tone;
+      }, 2600);
+    }
+
+    heroPauseBtn.addEventListener("click", () => {
+      isPaused = !isPaused;
+      renderPauseButton();
+      startHeroCycle();
+    });
+
+    renderPauseButton();
+    startHeroCycle();
+
+    const subnavLinks = Array.from(document.querySelectorAll(".subnav-link"));
+    const spySections = subnavLinks
+      .map((link) => ({ link, el: document.getElementById(link.dataset.section) }))
+      .filter((item) => item.el);
+
+    if ("IntersectionObserver" in window && spySections.length) {
+      const spy = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const id = entry.target.id;
+          subnavLinks.forEach((l) => {
+            if (l.dataset.section === id) l.setAttribute("aria-current", "true");
+            else l.removeAttribute("aria-current");
+          });
+        }
+      }, { rootMargin: "-35% 0px -55% 0px" });
+      spySections.forEach((s) => spy.observe(s.el));
+    }
+
+    const fastTrack = document.getElementById("fastTrack");
+    const fastMarkers = document.getElementById("fastMarkers");
+    const fastStatus = document.getElementById("fastStatus");
+    const slides = Array.from(fastTrack.children);
+    const prevBtn = document.querySelector('#fast [data-direction="previous"]');
+    const nextBtn = document.querySelector('#fast [data-direction="next"]');
+    let settledIndex = 0;
+
+    slides.forEach((slide, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute("aria-label", slide.dataset.markerName || ("Go to slide " + (idx + 1)));
+      if (idx === 0) dot.setAttribute("aria-current", "true");
+      dot.addEventListener("click", () => {
+        fastTrack.scrollTo({ left: slide.offsetLeft - fastTrack.offsetLeft });
+      });
+      fastMarkers.appendChild(dot);
+    });
+
+    const markerButtons = Array.from(fastMarkers.querySelectorAll("button"));
+
+    function getNearestSlideIndex() {
+      const scrollLeft = fastTrack.scrollLeft;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      slides.forEach((slide, idx) => {
+        const dist = Math.abs((slide.offsetLeft - fastTrack.offsetLeft) - scrollLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      return bestIdx;
+    }
+
+    function syncCarouselMarkers(idx) {
+      markerButtons.forEach((btn, i) => {
+        if (i === idx) btn.setAttribute("aria-current", "true");
+        else btn.removeAttribute("aria-current");
+      });
+    }
+
+    function settleCarousel() {
+      const idx = getNearestSlideIndex();
+      syncCarouselMarkers(idx);
+      if (idx !== settledIndex) {
+        settledIndex = idx;
+        fastStatus.textContent = "Slide " + (idx + 1) + " of " + slides.length;
+      }
+      prevBtn.disabled = idx === 0 && fastTrack.scrollLeft <= 2;
+      const atEnd = fastTrack.scrollLeft + fastTrack.clientWidth >= fastTrack.scrollWidth - 4;
+      nextBtn.disabled = atEnd;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      const current = getNearestSlideIndex();
+      const targetIdx = current <= 0 ? slides.length - 1 : current - 1;
+      const target = slides[targetIdx];
+      fastTrack.scrollTo({ left: target.offsetLeft - fastTrack.offsetLeft });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const current = getNearestSlideIndex();
+      const targetIdx = current >= slides.length - 1 ? 0 : current + 1;
+      const target = slides[targetIdx];
+      fastTrack.scrollTo({ left: target.offsetLeft - fastTrack.offsetLeft });
+    });
+
+    let rafPending = false;
+    let fallbackSettleTimer = null;
+    fastTrack.addEventListener("scroll", () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          syncCarouselMarkers(getNearestSlideIndex());
+        });
+      }
+      if (!("onscrollend" in window)) {
+        clearTimeout(fallbackSettleTimer);
+        fallbackSettleTimer = setTimeout(settleCarousel, 120);
+      }
+    }, { passive: true });
+
+    if ("onscrollend" in window) {
+      fastTrack.addEventListener("scrollend", settleCarousel);
+    }
+
+    const NL = String.fromCharCode(10);
+    const previews = {
+      memory: {
+        badge: "Cory Wiki",
+        title: "Structured markdown you own",
+        desc: "Every preference, architecture constraint, and solved lesson stays readable in plain git-tracked files.",
+        code: [
+          "~/.coreblow/wiki/",
+          "├── USER.md         # Preferences & workflow",
+          "├── MEMORY.md       # Long-term context",
+          "└── CONSTRAINTS.md  # Locked invariants"
+        ].join(NL)
+      },
+      evoloop: {
+        badge: "EvoLoop V2",
+        title: "Self-learning skill synthesis",
+        desc: "Every correction becomes a repeatable SKILL.md package ranked by Wilson confidence.",
+        code: [
+          "coreblow skill promote ./my-workflow",
+          "✓ Validated invariants (locked)",
+          "✓ Confidence score: 0.94",
+          "✓ Ready across War Room agents"
+        ].join(NL)
+      },
+      mcp: {
+        badge: "MCP Bridge",
+        title: "Deterministic tool multiplexing",
+        desc: "Connect browsers, databases, and inspectors over stdio with strict sandboxing.",
+        code: [
+          "mcp.bridge.attach('browser', { sandbox: true })",
+          "mcp.bridge.attach('postgres', { readOnly: true })",
+          "✓ 0 leaked descriptors"
+        ].join(NL)
+      },
+      surfaces: {
+        badge: "Omni-Platform",
+        title: "One agent OS across every device",
+        desc: "Native Swift macOS Studio, iOS, Jetpack Compose Android, Go CLI, Windows WSL, and ESP32.",
+        code: [
+          "macOS Studio   Swift 6.2 · MLX RTF <= 0.4",
+          "iOS / watchOS  Native companion",
+          "CoreChat       Go zero-dep terminal UI"
+        ].join(NL)
+      }
+    };
+
+    const previewBadge = document.getElementById("previewBadge");
+    const previewTitle = document.getElementById("previewTitle");
+    const previewDesc = document.getElementById("previewDesc");
+    const previewCode = document.getElementById("previewCode");
+
+    document.getElementById("memoryAccordion").addEventListener("toggle", (event) => {
+      const details = event.target;
+      if (!(details instanceof HTMLDetailsElement) || !details.open) return;
+      if (!Object.hasOwn(HTMLDetailsElement.prototype, "name") && details.hasAttribute("name")) {
+        for (const other of document.querySelectorAll('details[name="' + CSS.escape(details.getAttribute("name")) + '"]')) {
+          if (other !== details) other.open = false;
+        }
+      }
+      const data = previews[details.dataset.preview];
+      if (!data) return;
+      previewBadge.textContent = data.badge;
+      previewTitle.textContent = data.title;
+      previewDesc.textContent = data.desc;
+      previewCode.textContent = data.code;
+    }, true);
+
+    document.querySelectorAll(".safe-toggle").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!panel) return;
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        panel.hidden = expanded;
+      });
+    });
+
+    const installerCommands = {
+      tabCurl: { prompt: "$", cmd: "curl -fsSL https://coreblow.com/install.sh | bash" },
+      tabWin: { prompt: ">", cmd: "irm https://coreblow.com/install.ps1 | iex" },
+      tabNpm: { prompt: "$", cmd: "npm install -g coreblow && coreblow onboard --install-daemon" }
+    };
+
+    const installTabs = Array.from(document.querySelectorAll(".install-tab"));
+    const cmdPrompt = document.getElementById("cmdPrompt");
+    const cmdText = document.getElementById("cmdText");
+    const copyBtn = document.getElementById("copyBtn");
+
+    installTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        installTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        const cfg = installerCommands[tab.id];
+        if (!cfg) return;
+        cmdPrompt.textContent = cfg.prompt;
+        cmdText.textContent = cfg.cmd;
+      });
+    });
+
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(cmdText.textContent).then(() => {
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      }).catch(() => {});
+    });
+
+    const dtTabSessions = document.getElementById("dtTabSessions");
+    const dtTabAgent = document.getElementById("dtTabAgent");
+    const dtSessionsPanel = document.getElementById("dtSessionsPanel");
+    const dtAgentPanel = document.getElementById("dtAgentPanel");
+    const dtToggleInspector = document.getElementById("dtToggleInspector");
+    const dtInspector = document.getElementById("dtInspector");
+
+    if (dtTabSessions && dtTabAgent) {
+      dtTabSessions.addEventListener("click", () => {
+        dtTabSessions.setAttribute("aria-selected", "true");
+        dtTabAgent.setAttribute("aria-selected", "false");
+        dtSessionsPanel.hidden = false;
+        dtAgentPanel.hidden = true;
+      });
+      dtTabAgent.addEventListener("click", () => {
+        dtTabAgent.setAttribute("aria-selected", "true");
+        dtTabSessions.setAttribute("aria-selected", "false");
+        dtAgentPanel.hidden = false;
+        dtSessionsPanel.hidden = true;
+      });
+    }
+
+    if (dtToggleInspector && dtInspector) {
+      dtToggleInspector.addEventListener("click", () => {
+        const isOpen = !dtInspector.hidden;
+        dtInspector.hidden = isOpen;
+        dtToggleInspector.classList.toggle("is-active", !isOpen);
+        dtToggleInspector.setAttribute("aria-expanded", String(!isOpen));
+      });
+    }
+  </script>
+</body>
+</html>`;
+
+const COREBLOW_VORTEX_PNG_BASE64 = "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";
 
 const MASCOT_SVG = `<svg class="uploaded-mascot-svg" viewBox="0 0 1254 1254" role="img" aria-label="CoreBlow octopus mascot" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -751,8 +3431,8 @@ function renderCoreHubFeatureCard(entry, options = {}) {
     </article>`;
 }
 
-const coreHubFeaturedHtml = (coreHubSkills.length ? coreHubSkills : coreHubFeaturedSource)
-  .slice(0, 5)
+const coreHubFeaturedHtml = coreHubFeaturedSource
+  .slice(0, 6)
   .map((entry) => renderCoreHubFeatureCard(entry))
   .join("");
 const coreHubPluginFeaturedHtml = (coreHubPlugins.length ? coreHubPlugins : COREHUB_CATALOG)
@@ -2116,328 +4796,330 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CoreHub</title>
-  <meta name="description" content="CoreHub is the CoreBlow directory for skills, plugins, providers, channels, review metadata, and compatibility information." />
-  <script>
-    (() => {
-      try {
-        const stored = localStorage.getItem("corehub-theme") || "system";
-        const resolved = stored === "system"
-          ? (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
-          : stored;
-        document.documentElement.dataset.corehubTheme = resolved;
-        document.documentElement.dataset.corehubThemeMode = stored;
-      } catch {
-        document.documentElement.dataset.corehubTheme = "dark";
-        document.documentElement.dataset.corehubThemeMode = "system";
-      }
-    })();
-  </script>
+  <title>CoreHub — CoreBlow Skills &amp; Plugins Directory</title>
+  <meta name="description" content="CoreHub is the CoreBlow directory for verified skills, plugins, providers, channels, review metadata, and compatibility information." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
     :root {
       --bg: #ffffff;
-      --surface: rgba(255, 255, 255, 0.44);
-      --surface-soft: rgba(248, 244, 255, 0.36);
-      --ink: #17132f;
-      --ink-soft: #555a72;
-      --muted: #697088;
-      --line: rgba(132, 111, 255, 0.22);
-      --line-strong: rgba(132, 111, 255, 0.38);
-      --accent: #5f46ff;
-      --accent-soft: rgba(233, 227, 255, 0.62);
-      --accent-line: rgba(132, 111, 255, 0.34);
-      --opera-violet: #5021ff;
-      --opera-violet-soft: rgba(233, 227, 255, 0.62);
-      --radius: 8px;
-      --ui-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --surface: #f8f9fa;
+      --surface-alt: #f1f3f4;
+      --surface-blue: #e8f0fe;
+      --surface-green: #e6f4ea;
+      --ink: #202124;
+      --ink-muted: #5f6368;
+      --ink-subtle: #3c4043;
+      --line: #dadce0;
+      --line-soft: rgba(32, 33, 36, 0.08);
+      --blue: #1a73e8;
+      --blue-hover: #1557b0;
+      --blue-ink: #1967d2;
+      --blue-pill: #d2e3fc;
+      --green-pill: #ceead6;
+      --green-ink: #137333;
+      --radius-card: 24px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 1px 2px rgba(60, 64, 67, 0.12), 0 2px 6px rgba(60, 64, 67, 0.08);
+      --shadow-md: 0 4px 16px rgba(60, 64, 67, 0.1);
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
 
-    html { min-height: 100%; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      max-inline-size: 100%;
+      overflow-x: clip;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 86% 28%, rgba(80, 33, 255, 0.2), transparent 32%),
-        radial-gradient(circle at 32% 42%, rgba(95, 70, 255, 0.09), transparent 34%),
-        radial-gradient(circle at 70% 82%, rgba(120, 94, 255, 0.1), transparent 36%),
-        linear-gradient(180deg, #ffffff 0%, #ffffff 54%, #f4f1ff 100%);
-      background-repeat: no-repeat;
+      background: var(--bg);
       color: var(--ink);
-      font-family: var(--ui-font);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      max-inline-size: 100%;
+      overflow-x: clip;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
 
-    button, input {
-      font: inherit;
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
     }
 
     .app-shell {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
     }
 
-    .navbar {
-      border-bottom: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
-      box-shadow: 0 14px 42px rgba(80, 33, 255, 0.05);
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin-inline: auto;
     }
 
-    .navbar-inner {
-      width: min(1400px, calc(100% - 32px));
-      margin: 0 auto;
+    /* Clean Top Navigation matching coreblow.com */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
     }
 
-    .navbar-top {
-      min-height: 62px;
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr) auto;
+    .header-inner {
+      width: min(1240px, calc(100% - 32px));
+      min-block-size: 64px;
+      margin-inline: auto;
+      display: flex;
       align-items: center;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    .nav-mobile {
-      display: none;
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
-    .nav-mobile-trigger,
-    .navbar-search-mobile-trigger,
-    .theme-btn {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--ink);
-      display: inline-grid;
-      place-items: center;
-      padding: 0;
+    .site-header.is-measuring * {
+      transition: none !important;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
-      font-weight: 800;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
+      inline-size: 32px;
+      block-size: 32px;
       display: grid;
       place-items: center;
-      background: #050505;
-      color: #fff;
+    }
+
+    .brand-tag {
       font-size: 12px;
-      font-weight: 900;
-      box-shadow: 0 1px 5px rgba(32, 28, 26, 0.18);
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      padding: 2px 9px;
+      border-radius: var(--radius-pill);
     }
 
-    .brand-name {
-      font-size: 16px;
-      letter-spacing: 0;
-    }
-
-    .navbar-spacer {
-      min-width: 0;
-    }
-
-    .hero-search input::placeholder {
-      color: rgba(37, 43, 66, 0.55);
-      opacity: 1;
-    }
-
-    .nav-actions {
+    .site-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      margin-inline-start: auto;
     }
 
-    .navbar-search-mobile-trigger {
-      display: none;
+    .site-header.is-wide .site-nav {
+      margin-inline-start: 0;
     }
 
-    .theme-toggle {
+    .menu-button {
+      anchor-name: --menu-button;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      min-height: 32px;
+      gap: 6px;
+      min-block-size: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      padding: 3px 8px;
-      color: var(--muted);
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-    }
-
-    .theme-toggle button {
-      width: 24px;
-      height: 24px;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      display: inline-grid;
-      place-items: center;
-      border-radius: 6px;
-      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 500;
       cursor: pointer;
     }
 
-    .theme-toggle button.is-active {
-      background: rgba(95, 70, 255, 0.12);
-      color: var(--accent);
-      box-shadow: inset 0 0 0 1px rgba(95, 70, 255, 0.18);
-    }
+    .menu-button:hover { background: var(--surface); }
 
-    .github-button {
-      min-height: 32px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0 12px;
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-    }
-
-    .navbar-tabs {
-      min-height: 54px;
-      display: flex;
-      align-items: center;
-      gap: 26px;
-      border-top: 1px solid transparent;
-    }
-
-    .navbar-tabs-primary,
-    .navbar-tabs-secondary {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .navbar-tabs-primary {
-      padding-right: 28px;
-      border-right: 1px solid var(--line);
-    }
-
-    .navbar-tab {
-      min-height: 36px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .home-main {
-      flex: 1;
-    }
-
-    .hero {
-      position: relative;
-      min-height: 412px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 78% 48%, rgba(80, 33, 255, 0.22), transparent 42%),
-        radial-gradient(circle at 50% 38%, rgba(95, 70, 255, 0.1), transparent 34%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(247, 244, 255, 0.64));
-      background-repeat: no-repeat;
-      text-align: center;
-      padding: 54px 20px 58px;
-    }
-
-    .hero-label {
-      border: 0;
-      background: transparent;
-      color: #7b7f93;
-      padding: 0;
-      margin: 0 0 24px;
-      font: 800 12px/1 var(--ui-font);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .headline {
+    .site-menu {
+      list-style: none;
       margin: 0;
-      color: #2d255f;
-      font: 850 clamp(44px, 5vw, 64px)/1.02 var(--ui-font);
-      letter-spacing: -0.025em;
+      padding: 8px;
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.5rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(82dvw, 18rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin-block-start: 0.5rem;
+      overflow: auto;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      box-shadow: var(--shadow-md);
     }
 
-    .headline .core {
-      color: var(--accent);
-      text-shadow: none;
-    }
-
-    .headline .sep {
-      margin: 0 12px;
-      color: rgba(132, 111, 255, 0.38);
+    .site-menu a {
+      display: flex;
+      align-items: center;
+      min-block-size: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      color: var(--ink-subtle);
+      font-size: 14px;
       font-weight: 500;
     }
 
+    .site-menu a:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .site-menu a[aria-current="page"] {
+      background: var(--surface-blue);
+      color: var(--blue-ink);
+      font-weight: 600;
+    }
+
+    .site-header.is-wide .menu-button { display: none; }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .site-header.is-wide .site-menu::backdrop { display: none; }
+    .site-header.is-wide .site-menu a { border-radius: var(--radius-pill); padding: 0 14px; }
+
+    .github-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-block-size: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background-color 0.15s;
+    }
+
+    .github-pill:hover {
+      background: var(--surface);
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.is-popover-open) { display: none; }
+    }
+
+    .home-main { flex: 1; }
+
+    /* Hero + Search */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-blue);
+      color: var(--blue-ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .headline {
+      margin: 0 auto;
+      max-inline-size: 760px;
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .headline .core {
+      color: var(--blue);
+    }
+
     .sub {
-      margin: 22px 0 0;
-      color: #3c4055;
-      font-size: 17px;
-      line-height: 1.5;
+      margin: 16px auto 0;
+      max-inline-size: 560px;
+      color: var(--ink-muted);
+      font-size: 18px;
+      line-height: 1.55;
     }
 
     .hero-search-container {
-      width: min(920px, 100%);
-      margin-top: 34px;
-      border-radius: 999px;
-      background:
-        linear-gradient(120deg, rgba(255, 255, 255, 0.42), rgba(104, 127, 255, 0.12) 52%, rgba(255, 255, 255, 0.18)),
-        rgba(244, 239, 255, 0.2);
-      border: 1px solid rgba(149, 177, 255, 0.5);
-      backdrop-filter: blur(28px) saturate(175%);
-      -webkit-backdrop-filter: blur(28px) saturate(175%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.64),
-        inset 0 -1px 0 rgba(95, 70, 255, 0.08),
-        0 0 0 1px rgba(80, 33, 255, 0.08),
-        0 24px 60px rgba(80, 33, 255, 0.15);
-      padding: 4px;
-      overflow: hidden;
+      width: min(760px, 100%);
+      margin: 32px auto 0;
+      border-radius: var(--radius-pill);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      padding: 6px;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .hero-search-container:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 2px 12px rgba(26, 115, 232, 0.16);
     }
 
     .hero-search {
-      min-height: 66px;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
       display: grid;
-      grid-template-columns: auto 1fr auto;
+      grid-template-columns: auto 1fr auto auto;
       align-items: center;
-      gap: 18px;
-      padding: 0 4px 0 26px;
-      color: var(--ink);
+      gap: 10px;
+      padding-inline-start: 18px;
+    }
+
+    .search-icon {
+      color: var(--ink-muted);
+      display: grid;
+      place-items: center;
     }
 
     .hero-search input {
@@ -2446,205 +5128,284 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       outline: 0;
       background: transparent;
       color: var(--ink);
-      font-size: 24px;
-      font-weight: 400;
+      font-size: 16px;
+      padding: 10px 4px;
     }
 
     .hero-search input::placeholder {
-      color: rgba(37, 43, 66, 0.55);
-    }
-
-    .hero-search-go {
-      min-width: 138px;
-      min-height: 58px;
-      border: 1px solid rgba(128, 173, 255, 0.58);
-      border-radius: 999px;
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(124, 142, 221, 0.18)),
-        rgba(96, 118, 190, 0.24);
-      color: #ffffff;
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 0 28px;
-      font-size: 25px;
-      font-weight: 400;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.52),
-        0 12px 26px rgba(104, 180, 255, 0.18);
-      cursor: pointer;
-    }
-
-    .hero-search-go-label {
-      display: inline;
+      color: var(--ink-muted);
     }
 
     .hero-search-clear {
-      font-size: 34px;
+      inline-size: 32px;
+      block-size: 32px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 20px;
       line-height: 1;
-      font-weight: 300;
-      transform: translateY(-1px);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-search-clear:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .hero-search-clear[hidden] {
+      display: none;
+    }
+
+    .hero-search-go {
+      min-block-size: 46px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .hero-search-go:hover {
+      background: var(--blue-hover);
     }
 
     .suggestions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
+      gap: 8px;
+      margin-top: 18px;
     }
 
     .suggestion {
-      min-height: 34px;
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.24);
-      color: #3c4055;
+      min-block-size: 34px;
       padding: 0 15px;
-      font-size: 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-subtle);
+      font-size: 13px;
+      font-weight: 500;
       cursor: pointer;
-      backdrop-filter: blur(16px) saturate(145%);
-      -webkit-backdrop-filter: blur(16px) saturate(145%);
+      transition: background-color 0.15s, border-color 0.15s;
     }
 
+    .suggestion:hover {
+      background: var(--surface-blue);
+      border-color: var(--blue-pill);
+      color: var(--blue-ink);
+    }
+
+    /* In-Page Search Results */
+    .search-results-section {
+      padding: 0 0 48px;
+    }
+
+    .search-results-section[hidden] {
+      display: none;
+    }
+
+    .results-box {
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-card);
+      padding: 28px;
+    }
+
+    .results-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .results-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .results-reset {
+      min-block-size: 34px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .results-reset:hover {
+      background: var(--surface-alt);
+    }
+
+    /* Featured Sections */
     .featured {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(circle at 78% 6%, rgba(120, 94, 255, 0.14), transparent 34%),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.24), rgba(247, 239, 255, 0.16) 52%, rgba(255, 255, 255, 0.22)),
-        rgba(247, 244, 255, 0.14);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      padding: 36px 0 46px;
-    }
-
-    .featured-inner {
-      width: min(1330px, calc(100% - 96px));
-      margin: 0 auto;
+      padding: 40px 0 64px;
+      background: var(--surface);
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
     }
 
     .featured-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 28px;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
     }
 
     .featured-title {
       margin: 0;
-      color: #534a45;
-      font-size: 14px;
+      font-family: var(--font-display);
+      font-size: 24px;
       font-weight: 700;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
+      color: var(--ink);
+      letter-spacing: -0.02em;
     }
 
     .featured-actions {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: #534a45;
-      font-size: 13px;
-      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .featured-view {
-      color: inherit;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      color: var(--blue-ink);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .featured-view:hover {
+      background: var(--surface-blue);
     }
 
     .featured-arrow {
-      width: 36px;
-      height: 36px;
-      border: 1px solid rgba(160, 177, 255, 0.34);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.28);
-      color: var(--accent);
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
       display: grid;
       place-items: center;
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .featured-arrow:hover {
+      background: var(--surface-alt);
     }
 
     .featured-rail {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(306px, 32%);
-      gap: 16px;
+      display: flex;
+      gap: 18px;
       overflow-x: auto;
-      overscroll-behavior-inline: contain;
-      scroll-snap-type: x proximity;
-      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      padding: 4px 2px 10px;
       scrollbar-width: none;
     }
 
-    .featured-rail::-webkit-scrollbar {
-      display: none;
+    .featured-rail::-webkit-scrollbar { display: none; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .featured-rail { scroll-behavior: smooth; }
+    }
+
+    .featured-rail > .featured-card {
+      flex: 0 0 min(350px, 84vw);
+      scroll-snap-align: start;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .featured-head.is-spaced {
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid var(--line);
     }
 
     .featured-card {
-      min-height: 232px;
-      border: 1px solid rgba(162, 176, 255, 0.42);
-      border-radius: 8px;
-      background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.44), rgba(248, 244, 255, 0.2)),
-        rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(24px) saturate(165%);
-      -webkit-backdrop-filter: blur(24px) saturate(165%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.62),
-        inset 0 -1px 0 rgba(95, 70, 255, 0.06),
-        0 18px 42px rgba(83, 63, 145, 0.1);
+      background: var(--bg);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius-card);
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      scroll-snap-align: start;
+      min-block-size: 224px;
+      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.06);
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .featured-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
     }
 
     .featured-card.compact {
-      min-height: 174px;
-      padding: 24px;
+      min-block-size: 196px;
     }
 
     .featured-card h3 {
       margin: 0;
-      color: #2b2725;
-      font-size: 16px;
-      font-weight: 760;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .featured-byline {
-      margin: 4px 0 16px;
-      color: #867a72;
+      margin: 4px 0 12px;
       font-size: 13px;
+      color: var(--ink-muted);
     }
 
     .featured-kind {
       display: inline-flex;
       align-items: center;
-      min-height: 25px;
-      width: fit-content;
-      border: 1px solid rgba(162, 176, 255, 0.3);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.24);
-      color: #6f7182;
-      padding: 0 10px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      color: var(--ink-subtle);
       font-size: 12px;
+      font-weight: 600;
     }
 
     .featured-summary {
-      margin: 16px 0 0;
-      color: #62564e;
-      font-size: 13px;
-      line-height: 1.48;
+      margin: 12px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.5;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -2654,626 +5415,324 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     .featured-card-foot {
       display: flex;
       align-items: center;
-      gap: 13px;
-      margin-top: 22px;
-      color: #958981;
+      gap: 12px;
+      margin-top: 20px;
       font-size: 12px;
-    }
-
-    .featured-card.compact .featured-card-foot {
-      margin-top: 18px;
-    }
-
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-
-    .featured-grid + .featured-head {
-      margin-top: 52px;
-      padding-top: 32px;
-      border-top: 1px solid var(--line);
+      color: var(--ink-muted);
     }
 
     .featured-stat {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      min-width: 0;
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .featured-install {
-      margin-left: auto;
-      min-height: 34px;
-      border: 1px solid rgba(132, 111, 255, 0.36);
-      border-radius: 8px;
-      background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.32), rgba(233, 227, 255, 0.26)),
-        rgba(233, 227, 255, 0.24);
-      color: var(--accent);
+      margin-inline-start: auto;
+      min-block-size: 34px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: var(--surface-blue);
+      color: var(--blue-ink);
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 0 12px;
       font-size: 13px;
-      font-weight: 720;
+      font-weight: 600;
       cursor: pointer;
-      backdrop-filter: blur(16px) saturate(150%);
-      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      transition: background-color 0.15s, color 0.15s;
     }
 
+    .featured-install:hover {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    /* Categories & Proof Stats */
     .categories {
-      width: min(1330px, calc(100% - 96px));
-      margin: 0 auto;
-      padding: 40px 0 24px;
-      border-bottom: 1px solid var(--line);
-      background: transparent;
+      padding: 56px 0 36px;
     }
 
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: center;
+      gap: 18px;
     }
 
     .cat-item {
-      min-height: 76px;
-      display: grid;
-      grid-template-columns: auto 1fr auto;
+      display: flex;
       align-items: center;
       gap: 16px;
-      padding: 0 24px;
-      color: var(--ink);
+      padding: 22px 24px;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      transition: background-color 0.15s, border-color 0.15s;
     }
 
-    .cat-item + .cat-item {
-      border-left: 1px solid var(--line);
+    .cat-item:hover {
+      background: var(--surface-blue);
+      border-color: var(--blue-pill);
     }
 
     .cat-icon {
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--accent-line);
-      border-radius: 8px;
-      background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.34), rgba(233, 227, 255, 0.3)),
-        var(--accent-soft);
-      color: var(--accent);
+      inline-size: 46px;
+      block-size: 46px;
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--blue);
       display: grid;
       place-items: center;
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      flex-shrink: 0;
+      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
     }
 
     .cat-name {
       display: block;
-      font-size: 16px;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .cat-desc {
       display: block;
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
+      color: var(--ink-muted);
     }
 
     .cat-arrow {
-      display: none;
-      color: var(--muted);
+      margin-inline-start: auto;
+      font-size: 20px;
+      color: var(--ink-muted);
     }
 
     .proof-bar {
-      width: min(920px, calc(100% - 96px));
-      min-height: 88px;
-      margin: 0 auto;
+      padding: 24px 0 64px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 42px;
-      color: var(--ink);
+      gap: 36px;
+      flex-wrap: wrap;
     }
 
     .proof-item {
       display: inline-flex;
       align-items: baseline;
       gap: 8px;
-      white-space: nowrap;
     }
 
     .proof-num {
-      font: 800 22px/1 var(--ui-font);
-      letter-spacing: -0.02em;
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
     .proof-label {
-      color: var(--muted);
-      font-size: 13px;
+      font-size: 14px;
+      color: var(--ink-muted);
     }
 
     .proof-sep {
-      width: 1px;
-      height: 18px;
+      inline-size: 1px;
+      block-size: 20px;
       background: var(--line);
     }
 
+    /* Footer matching coreblow.com */
     .site-footer {
-      margin-top: 128px;
-      border-top: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.34);
-      backdrop-filter: blur(24px) saturate(145%);
-      -webkit-backdrop-filter: blur(24px) saturate(145%);
-    }
-
-    .site-footer-inner {
-      width: min(1080px, calc(100% - 96px));
-      margin: 0 auto;
-      padding: 28px 0 0;
+      background: var(--surface);
+      border-top: 1px solid var(--line-soft);
+      padding: 52px 0 36px;
+      color: var(--ink-muted);
+      font-size: 14px;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 54px;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line);
     }
 
     .footer-col-title {
-      margin: 0 0 12px;
-      color: #3c4055;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
     }
 
     .footer-col-links {
       display: grid;
-      gap: 8px;
+      gap: 10px;
     }
 
-    .footer-col-links a {
-      color: var(--muted);
-      font-size: 13px;
+    .footer-col-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
     }
 
-    html[data-corehub-theme="light"],
-    html[data-corehub-theme="light"] :root {
-      --surface: rgba(255, 255, 255, 0.48);
-      --surface-soft: rgba(248, 244, 255, 0.38);
-      --ink: #17132f;
-      --ink-soft: #555a72;
-      --muted: #697088;
-      --line: rgba(132, 111, 255, 0.16);
-      --line-strong: rgba(132, 111, 255, 0.28);
-      --accent: #5f46ff;
-      --accent-soft: rgba(233, 227, 255, 0.62);
-      --accent-line: rgba(132, 111, 255, 0.34);
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    html[data-corehub-theme="light"] body {
-      background:
-        radial-gradient(circle at 86% 28%, rgba(80, 33, 255, 0.16), transparent 32%),
-        radial-gradient(circle at 42% 46%, rgba(95, 70, 255, 0.07), transparent 34%),
-        linear-gradient(180deg, #ffffff 0%, #ffffff 54%, #f4f1ff 100%);
-      background-repeat: no-repeat;
-    }
-
-    html[data-corehub-theme="light"] .navbar,
-    html[data-corehub-theme="light"] .site-footer {
-      background: rgba(255, 255, 255, 0.42);
-    }
-
-    html[data-corehub-theme="light"] .brand-mark {
-      background: #050505;
-      color: #fff;
-    }
-
-    html[data-corehub-theme="light"] .hero {
-      background:
-        radial-gradient(circle at 78% 48%, rgba(80, 33, 255, 0.18), transparent 42%),
-        radial-gradient(circle at 50% 38%, rgba(95, 70, 255, 0.075), transparent 34%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(247, 244, 255, 0.64));
-      background-repeat: no-repeat;
-    }
-
-    html[data-corehub-theme="light"] .hero-label,
-    html[data-corehub-theme="light"] .sub,
-    html[data-corehub-theme="light"] .featured-summary {
-      color: var(--muted);
-    }
-
-    html[data-corehub-theme="light"] .headline {
-      color: #2d255f;
-    }
-
-    html[data-corehub-theme="light"] .hero-search-container,
-    html[data-corehub-theme="light"] .featured-card {
-      background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.44), rgba(248, 244, 255, 0.2)),
-        rgba(255, 255, 255, 0.18);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.62),
-        0 18px 42px rgba(83, 63, 145, 0.1);
-    }
-
-    html[data-corehub-theme="light"] .hero-search,
-    html[data-corehub-theme="light"] .hero-search input {
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
       color: var(--ink);
     }
 
-    html[data-corehub-theme="light"] .hero-search input::placeholder {
-      color: rgba(37, 43, 66, 0.55);
+    @media (max-width: 960px) {
+      .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .categories-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    html[data-corehub-theme="light"] .suggestion,
-    html[data-corehub-theme="light"] .theme-toggle,
-    html[data-corehub-theme="light"] .github-button,
-    html[data-corehub-theme="light"] .featured-arrow {
-      background: rgba(255, 255, 255, 0.66);
-    }
-
-    html[data-corehub-theme="light"] .featured {
-      background:
-        radial-gradient(circle at 78% 6%, rgba(120, 94, 255, 0.1), transparent 34%),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.24), rgba(247, 239, 255, 0.16) 52%, rgba(255, 255, 255, 0.22)),
-        rgba(247, 244, 255, 0.14);
-    }
-
-    html[data-corehub-theme="light"] .featured-title,
-    html[data-corehub-theme="light"] .footer-col-title,
-    html[data-corehub-theme="light"] .featured-card h3 {
-      color: var(--ink);
-    }
-
-    html[data-corehub-theme="light"] .featured-byline,
-    html[data-corehub-theme="light"] .featured-card-foot,
-    html[data-corehub-theme="light"] .featured-actions {
-      color: var(--muted);
-    }
-
-    html[data-corehub-theme="light"] .categories {
-      background: rgba(248, 244, 255, 0.3);
-    }
-
-    .mobile-only {
-      display: none;
-    }
-
-    @media (max-width: 760px) {
-      .navbar-inner {
-        width: 100%;
-      }
-
-      .navbar-top {
-        min-height: 56px;
-        grid-template-columns: auto 1fr;
-        gap: 8px;
-        padding: 8px 10px;
-      }
-
-      .nav-mobile {
-        display: block;
-      }
-
-      .brand,
-      .nav-actions {
-        display: none;
-      }
-
-      .navbar-spacer {
-        min-width: 0;
-      }
-
-      .navbar-tabs {
-        display: none;
-      }
-
-      .hero {
-        min-height: 408px;
-        padding: 50px 20px 40px;
-      }
-
-      .hero-label {
-        margin-bottom: 24px;
-        font-size: 13px;
-        letter-spacing: 0.26em;
-      }
-
-      .headline {
-        width: min(300px, 100%);
-        max-width: 100%;
-        font-size: 30px;
-        line-height: 1.05;
-        overflow-wrap: break-word;
-      }
-
-      .headline .sep {
-        margin: 0 8px;
-      }
-
-      .sub {
-        width: min(340px, 100%);
-        max-width: 100%;
-        font-size: 16px;
-        white-space: normal;
-      }
-
-      .hero-search-container {
-        width: min(100%, calc(100vw - 40px));
-        max-width: calc(100vw - 40px);
-        margin-top: 36px;
-        backdrop-filter: blur(8px) saturate(115%);
-        -webkit-backdrop-filter: blur(8px) saturate(115%);
-      }
-
-      .hero-search {
-        min-height: 66px;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 12px;
-        padding-left: 18px;
-      }
-
-      .hero-search input {
-        width: 100%;
-        font-size: 18px;
-      }
-
-      .hero-search-go {
-        width: 58px;
-        min-width: 58px;
-        padding: 0;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-
-      .hero-search-go-label {
-        display: none;
-      }
-
-      .suggestions {
-        width: 100%;
-        overflow: hidden;
-        gap: 8px;
-      }
-
-      .suggestion {
-        font-size: 13px;
-        padding: 0 13px;
-      }
-
-      .featured {
-        padding: 28px 0 36px;
-      }
-
-      .featured-inner {
-        width: calc(100% - 40px);
-      }
-
-      .featured-head {
-        align-items: flex-start;
-        margin-bottom: 18px;
-      }
-
-      .featured-actions {
-        gap: 6px;
-      }
-
-      .featured-view {
-        display: none;
-      }
-
-      .featured-arrow {
-        width: 34px;
-        height: 34px;
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-
-      .featured-rail {
-        grid-auto-columns: minmax(282px, 86vw);
-      }
-
-      .featured-grid {
-        grid-template-columns: minmax(282px, 86vw);
-        grid-auto-flow: column;
-        grid-auto-columns: minmax(282px, 86vw);
-        overflow-x: auto;
-        overscroll-behavior-inline: contain;
-        scroll-snap-type: x proximity;
-        scrollbar-width: none;
-      }
-
-      .featured-grid::-webkit-scrollbar {
-        display: none;
-      }
-
-      .featured-card {
-        min-height: 220px;
-        padding: 20px;
-      }
-
-      .featured-card.compact {
-        min-height: 216px;
-        padding: 20px;
-      }
-
-      .featured-install {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-      }
-
-      .featured-grid + .featured-head {
-        margin-top: 42px;
-        padding-top: 28px;
-      }
-
-      .featured-card-foot {
-        gap: 10px;
-      }
-
-      .featured-stat {
-        max-width: 86px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .categories {
-        width: calc(100% - 40px);
-        padding: 32px 0 26px;
-      }
-
-      .categories-grid {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-
-      .cat-item {
-        min-height: 72px;
-        padding: 0 24px;
-      }
-
-      .cat-item + .cat-item {
-        border-left: 0;
-      }
-
-      .proof-bar {
-        width: calc(100% - 40px);
-        min-height: 96px;
-        justify-content: flex-start;
-        gap: 24px;
-        overflow: hidden;
-      }
-
-      .proof-num {
-        font-size: 22px;
-      }
-
-      .site-footer {
-        margin-top: 90px;
-      }
-
-      .site-footer-inner {
-        width: calc(100% - 40px);
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-      }
+    @media (max-width: 640px) {
+      .header-inner { gap: 8px; width: calc(100% - 24px); }
+      .brand-tag { display: none; }
+      .menu-button { padding: 0 12px; min-block-size: 36px; font-size: 13px; }
+      .github-pill { padding: 0 12px; min-block-size: 36px; font-size: 13px; }
+      .hero { padding: 40px 0 32px; }
+      .hero-search { padding-inline-start: 14px; gap: 6px; }
+      .hero-search-go-label { display: none; }
+      .hero-search-go { padding: 0 16px; min-block-size: 42px; }
+      .featured-title { font-size: 20px; }
+      .featured-view { padding: 4px 8px; font-size: 13px; }
+      .featured-arrow { inline-size: 34px; block-size: 34px; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .proof-sep { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <header class="navbar">
-      <div class="navbar-inner">
-        <div class="navbar-top">
-          <div class="nav-mobile">
-            <button class="nav-mobile-trigger" type="button" aria-label="Open menu">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
-            </button>
-          </div>
-          <a class="brand" href="/corehub">
-            <span class="brand-mark">CB</span>
-            <span class="brand-name">CoreHub</span>
-          </a>
-          <div class="navbar-spacer" aria-hidden="true"></div>
-          <div class="nav-actions">
-            <button class="navbar-search-mobile-trigger" type="button" aria-label="Search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-            </button>
-            <div class="theme-toggle" aria-label="Theme controls">
-              <button type="button" data-theme-mode="system" aria-label="Use system theme" title="System theme">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
-              </button>
-              <button type="button" data-theme-mode="light" aria-label="Use light theme" title="Light theme">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
-              </button>
-              <button type="button" data-theme-mode="dark" aria-label="Use dark theme" title="Dark theme">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-              </button>
-            </div>
-            <a class="github-button" href="https://github.com/coreblow/corehub">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18.92-.26 1.9-.38 2.88-.39.98 0 1.96.13 2.88.39 2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.67.42.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              <span>Sign in with GitHub</span>
-            </a>
-          </div>
-        </div>
-        <nav class="navbar-tabs" aria-label="Content types">
-          <div class="navbar-tabs-primary">
-            <a href="/corehub/api/v1/entries?kind=skill" class="navbar-tab">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.3 7.3l-7.9 7.9a1 1 0 0 1-3-3l7.9-7.9a6 6 0 0 1 7.3-7.3z"/></svg>
-              Skills
-            </a>
-            <a href="/corehub/api/v1/entries?kind=plugin" class="navbar-tab">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></svg>
-              Plugins
-            </a>
-          </div>
-          <div class="navbar-tabs-secondary">
-            <a href="/corehub/api/v1/publishers" class="navbar-tab">Publishers</a>
-            <a href="https://docs.coreblow.com/corehub/quickstart" class="navbar-tab">Docs</a>
-          </div>
+    <header class="site-header" id="siteHeader">
+      <div class="header-inner">
+        <a class="brand" href="/corehub">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/assets/coreblow-vortex.png" width="30" height="30" alt="" style="display:block;object-fit:contain;" />
+          </span>
+          <span>CoreHub</span>
+          <span class="brand-tag">Registry</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="/">CoreBlow</a></li>
+            <li><a href="/corehub" aria-current="page" data-nav-view="all">Directory</a></li>
+            <li><a href="/corehub/api/v1/entries?kind=skill" data-nav-view="skill">Skills</a></li>
+            <li><a href="/corehub/api/v1/entries?kind=plugin" data-nav-view="plugin">Plugins</a></li>
+            <li><a href="/corehub/api/v1/publishers" data-nav-view="publishers">Publishers</a></li>
+            <li><a href="https://docs.coreblow.com/corehub/quickstart" target="_blank" rel="noopener">Docs</a></li>
+          </ul>
         </nav>
+
+        <a class="github-pill" href="https://github.com/coreblow/corehub" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18.92-.26 1.9-.38 2.88-.39.98 0 1.96.13 2.88.39 2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.67.42.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
       </div>
     </header>
 
     <main class="home-main">
       <section class="hero">
-        <button class="hero-label" type="button">COREBLOW REGISTRY.</button>
-        <h1 class="headline"><span class="core">CoreHub</span> for Skills and Plugins.</h1>
-        <p class="sub">Find trusted CoreBlow extensions, ready in one search.</p>
-        <div class="hero-search-container">
-          <form class="hero-search" role="search" aria-label="Search CoreHub">
-            <span class="hero-search-clear" aria-hidden="true">×</span>
-            <input id="corehub-home-search" autofocus type="text" placeholder="What are you looking for?" />
-            <button class="hero-search-go" type="submit">
-              <span class="hero-search-go-label">Search</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-          </form>
+        <div class="container">
+          <div class="hero-eyebrow">CoreBlow Registry</div>
+          <h1 class="headline"><span class="core">CoreHub</span> for Skills and Plugins</h1>
+          <p class="sub">Find trusted CoreBlow extensions, verified publishers, and one-line installs.</p>
+
+          <div class="hero-search-container">
+            <form class="hero-search" role="search" aria-label="Search CoreHub">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
+              </span>
+              <input id="corehub-home-search" type="text" inputmode="search" autocomplete="off" placeholder="Search skills, plugins, or channels..." aria-label="Search CoreHub" />
+              <button class="hero-search-clear" id="searchClearBtn" type="button" aria-label="Clear search" hidden>&times;</button>
+              <button class="hero-search-go" type="submit">
+                <span class="hero-search-go-label">Search</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <div class="suggestions" aria-label="Popular searches">
+            <button class="suggestion" type="button">discord</button>
+            <button class="suggestion" type="button">matrix</button>
+            <button class="suggestion" type="button">msteams</button>
+            <button class="suggestion" type="button">plugin</button>
+          </div>
         </div>
-        <div class="suggestions">
-          <button class="suggestion" type="button">self-improving agent</button>
-          <button class="suggestion" type="button">GitHub integration</button>
-          <button class="suggestion" type="button">security soul</button>
-          <button class="suggestion" type="button">dashboard builder</button>
+      </section>
+
+      <section class="search-results-section" id="searchResultsSection" aria-live="polite" hidden>
+        <div class="container">
+          <div class="results-box">
+            <div class="results-head">
+              <h2 class="results-title" id="resultsTitle">Search results</h2>
+              <button type="button" class="results-reset" id="resultsResetBtn">Clear results</button>
+            </div>
+            <div class="featured-grid" id="searchResultsGrid"></div>
+          </div>
         </div>
       </section>
 
       <section class="featured" aria-labelledby="featured-skills-title">
-        <div class="featured-inner">
+        <div class="container">
           <div class="featured-head">
-            <h2 class="featured-title" id="featured-skills-title">Featured Skills</h2>
+            <h2 class="featured-title" id="featured-skills-title">Featured Extensions</h2>
             <div class="featured-actions">
-              <a class="featured-view" href="/corehub/api/v1/entries?kind=skill">
+              <a class="featured-view" href="/corehub/api/v1/entries">
                 View all
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
-              <button class="featured-arrow" type="button" aria-label="Previous featured skill">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+              <button class="featured-arrow" id="railPrevBtn" type="button" aria-label="Previous featured extension">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
               </button>
-              <button class="featured-arrow" type="button" aria-label="Next featured skill">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+              <button class="featured-arrow" id="railNextBtn" type="button" aria-label="Next featured extension">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
               </button>
             </div>
           </div>
-          <div class="featured-rail" aria-label="Featured CoreHub entries">
+
+          <div class="featured-rail" id="featuredRail" aria-label="Featured CoreHub entries">
             ${coreHubFeaturedHtml}
           </div>
-          <div class="featured-head">
+
+          <div class="featured-head is-spaced">
             <h2 class="featured-title">Featured Plugins</h2>
             <div class="featured-actions">
               <a class="featured-view" href="/corehub/api/v1/entries?kind=plugin">
                 View all
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
             </div>
           </div>
+
           <div class="featured-grid" aria-label="Featured CoreHub plugins">
             ${coreHubPluginFeaturedHtml}
           </div>
@@ -3281,227 +5740,510 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       </section>
 
       <section class="categories" aria-label="CoreHub categories">
-        <div class="categories-grid">
-          <a href="/corehub/api/v1/entries?kind=skill" class="cat-item">
-            <span class="cat-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.29 7 8.71 5 8.71-5"/></svg></span>
-            <span class="cat-text"><span class="cat-name">Skills</span><span class="cat-desc">Agent skill bundles</span></span>
-            <span class="cat-arrow">›</span>
-          </a>
-          <a href="/corehub/api/v1/entries?kind=plugin" class="cat-item">
-            <span class="cat-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span>
-            <span class="cat-text"><span class="cat-name">Plugins</span><span class="cat-desc">Gateway plugins</span></span>
-            <span class="cat-arrow">›</span>
-          </a>
-          <a href="/corehub/api/v1/publishers" class="cat-item">
-            <span class="cat-icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.74"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
-            <span class="cat-text"><span class="cat-name">Publishers</span><span class="cat-desc">Builders and orgs</span></span>
-            <span class="cat-arrow">›</span>
-          </a>
+        <div class="container">
+          <div class="categories-grid">
+            <a href="/corehub/api/v1/entries?kind=skill" class="cat-item">
+              <span class="cat-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.29 7 8.71 5 8.71-5"/></svg>
+              </span>
+              <span>
+                <span class="cat-name">Skills</span>
+                <span class="cat-desc">Agent skill bundles</span>
+              </span>
+              <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+
+            <a href="/corehub/api/v1/entries?kind=plugin" class="cat-item">
+              <span class="cat-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+              </span>
+              <span>
+                <span class="cat-name">Plugins</span>
+                <span class="cat-desc">Gateway plugins</span>
+              </span>
+              <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+
+            <a href="/corehub/api/v1/publishers" class="cat-item">
+              <span class="cat-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.74"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+              </span>
+              <span>
+                <span class="cat-name">Publishers</span>
+                <span class="cat-desc">Builders and orgs</span>
+              </span>
+              <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <div class="proof-bar" aria-label="CoreHub proof stats">
-        <div class="proof-item"><span class="proof-num">${coreHubKindCounts.all}</span><span class="proof-label">tools</span></div>
-        <span class="proof-sep"></span>
-        <div class="proof-item"><span class="proof-num">${coreHubPublisherCount}</span><span class="proof-label">users</span></div>
-        <span class="proof-sep"></span>
-        <div class="proof-item"><span class="proof-num">${coreHubDownloadableCount}</span><span class="proof-label">downloads</span></div>
-        <span class="proof-sep"></span>
-        <div class="proof-item"><span class="proof-num">${coreHubVerifiedCount}</span><span class="proof-label">avg rating</span></div>
+      <div class="container">
+        <div class="proof-bar" aria-label="CoreHub stats">
+          <div class="proof-item"><span class="proof-num">${coreHubKindCounts.all}</span><span class="proof-label">packages</span></div>
+          <span class="proof-sep" aria-hidden="true"></span>
+          <div class="proof-item"><span class="proof-num">${coreHubPublisherCount}</span><span class="proof-label">publishers</span></div>
+          <span class="proof-sep" aria-hidden="true"></span>
+          <div class="proof-item"><span class="proof-num">${coreHubDownloadableCount}</span><span class="proof-label">installable</span></div>
+          <span class="proof-sep" aria-hidden="true"></span>
+          <div class="proof-item"><span class="proof-num">${coreHubVerifiedCount}</span><span class="proof-label">verified</span></div>
+        </div>
       </div>
     </main>
 
     <footer class="site-footer" role="contentinfo">
-      <div class="site-footer-inner">
+      <div class="container">
         <div class="footer-grid">
           <div class="footer-col">
-            <h4 class="footer-col-title">Browse</h4>
+            <h3 class="footer-col-title">Browse</h3>
             <div class="footer-col-links">
               <a href="/corehub/api/v1/entries?kind=skill">Skills</a>
               <a href="/corehub/api/v1/entries?kind=plugin">Plugins</a>
-              <a href="/corehub/api/v1">Audits</a>
+              <a href="/corehub/api/v1">API Index</a>
             </div>
           </div>
           <div class="footer-col">
-            <h4 class="footer-col-title">Publish</h4>
+            <h3 class="footer-col-title">Publish</h3>
             <div class="footer-col-links">
-              <a href="/corehub/publisher">Publish Skill</a>
-              <a href="/corehub/publisher">Publish Plugin</a>
+              <a href="https://docs.coreblow.com/corehub/quickstart" target="_blank" rel="noopener">Publish Skill</a>
+              <a href="https://docs.coreblow.com/corehub/quickstart" target="_blank" rel="noopener">Publish Plugin</a>
             </div>
           </div>
           <div class="footer-col">
-            <h4 class="footer-col-title">Community</h4>
+            <h3 class="footer-col-title">Community</h3>
             <div class="footer-col-links">
-              <a href="https://github.com/coreblow/corehub">GitHub</a>
-              <a href="https://coreblow.com">CoreBlow</a>
+              <a href="https://github.com/coreblow/corehub" target="_blank" rel="noopener">GitHub</a>
+              <a href="/">CoreBlow</a>
             </div>
           </div>
           <div class="footer-col">
-            <h4 class="footer-col-title">Platform</h4>
+            <h3 class="footer-col-title">Platform</h3>
             <div class="footer-col-links">
-              <a href="https://workers.cloudflare.com">Deployed on Cloudflare</a>
-              <a href="https://developers.cloudflare.com/d1/">Powered by D1</a>
+              <a href="https://workers.cloudflare.com" target="_blank" rel="noopener">Cloudflare Workers</a>
+              <a href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener">Cloudflare D1</a>
             </div>
           </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-brand">CoreHub</span>
+          <span>CoreBlow Sovereign Package Registry</span>
         </div>
       </div>
     </footer>
   </div>
-  <script>
-    const forms = Array.from(document.querySelectorAll("form[role='search']"));
-    const heroInput = document.querySelector("#corehub-home-search");
-    const suggestionButtons = Array.from(document.querySelectorAll(".suggestion"));
-    const themeButtons = Array.from(document.querySelectorAll("[data-theme-mode]"));
-    const themeMedia = window.matchMedia("(prefers-color-scheme: light)");
 
-    function resolveTheme(mode) {
-      return mode === "system" ? (themeMedia.matches ? "light" : "dark") : mode;
+  <script type="module">
+    const header = document.getElementById("siteHeader");
+    const headerInner = header.querySelector(".header-inner");
+    const siteMenu = document.getElementById("site-menu");
+    const menuBtn = header.querySelector('[popovertarget="site-menu"]');
+    const hasNativePopover = Object.hasOwn(HTMLElement.prototype, "popover");
+    let lastHeaderWidth = 0;
+
+    function isPopoverOpen() {
+      return hasNativePopover
+        ? siteMenu.matches(":popover-open")
+        : siteMenu.classList.contains("is-popover-open");
     }
 
-    function applyCoreHubTheme(mode) {
-      const selectedMode = ["system", "light", "dark"].includes(mode) ? mode : "system";
-      document.documentElement.dataset.corehubThemeMode = selectedMode;
-      document.documentElement.dataset.corehubTheme = resolveTheme(selectedMode);
-      try {
-        localStorage.setItem("corehub-theme", selectedMode);
-      } catch {
-        // Ignore storage failures; the current page can still switch theme.
+    function setPopoverOpen(open) {
+      if (hasNativePopover) {
+        try {
+          if (open) siteMenu.showPopover();
+          else siteMenu.hidePopover();
+        } catch {}
+      } else {
+        siteMenu.classList.toggle("is-popover-open", open);
+        menuBtn?.setAttribute("aria-expanded", String(open));
       }
-      themeButtons.forEach((button) => {
-        const active = button.dataset.themeMode === selectedMode;
-        button.classList.toggle("is-active", active);
-        button.setAttribute("aria-pressed", String(active));
+    }
+
+    if (!hasNativePopover && menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setPopoverOpen(!isPopoverOpen());
+      });
+      document.addEventListener("click", (event) => {
+        if (isPopoverOpen() && !siteMenu.contains(event.target) && event.target !== menuBtn) {
+          setPopoverOpen(false);
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && isPopoverOpen()) setPopoverOpen(false);
       });
     }
 
-    function searchCoreHub(value) {
+    function updateNavLayout() {
+      const currentWidth = header.clientWidth;
+      const wasWide = header.classList.contains("is-wide");
+      if (!wasWide && currentWidth <= lastHeaderWidth && lastHeaderWidth > 0) return;
+      lastHeaderWidth = currentWidth;
+
+      const wasOpen = !wasWide && isPopoverOpen();
+      header.classList.add("is-measuring");
+      header.classList.add("is-wide");
+      siteMenu.removeAttribute("popover");
+
+      const fits = headerInner.scrollWidth <= headerInner.clientWidth;
+      if (!fits) {
+        header.classList.remove("is-wide");
+        siteMenu.setAttribute("popover", "auto");
+        if (wasOpen) setPopoverOpen(true);
+      } else {
+        siteMenu.classList.remove("is-popover-open");
+      }
+      requestAnimationFrame(() => header.classList.remove("is-measuring"));
+    }
+
+    const navObserver = new ResizeObserver(() => updateNavLayout());
+    navObserver.observe(header);
+    navObserver.observe(siteMenu);
+    updateNavLayout();
+
+    siteMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        if (!header.classList.contains("is-wide") && isPopoverOpen()) {
+          setPopoverOpen(false);
+        }
+      });
+    });
+
+    const searchForm = document.querySelector("form[role='search']");
+    const heroInput = document.getElementById("corehub-home-search");
+    const clearBtn = document.getElementById("searchClearBtn");
+    const suggestionButtons = Array.from(document.querySelectorAll(".suggestion"));
+    const resultsSection = document.getElementById("searchResultsSection");
+    const resultsTitle = document.getElementById("resultsTitle");
+    const resultsGrid = document.getElementById("searchResultsGrid");
+    const resultsResetBtn = document.getElementById("resultsResetBtn");
+    const navViewLinks = Array.from(siteMenu.querySelectorAll("[data-nav-view]"));
+
+    function setActiveCoreHubNav(view) {
+      navViewLinks.forEach((link) => {
+        if (link.dataset.navView === view) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    function closeMobileMenu() {
+      if (!header.classList.contains("is-wide") && isPopoverOpen()) {
+        setPopoverOpen(false);
+      }
+    }
+
+    function escapeText(v) {
+      const d = document.createElement("div");
+      d.textContent = String(v || "");
+      return d.innerHTML;
+    }
+
+    function wireInstallButtons(root) {
+      root.querySelectorAll(".featured-install").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cmd = btn.getAttribute("title");
+          if (!cmd) return;
+          navigator.clipboard.writeText(cmd).then(() => {
+            const original = btn.innerHTML;
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.innerHTML = original; }, 1600);
+          }).catch(() => {});
+        });
+      });
+    }
+
+    function renderEntryCards(items) {
+      return items.map((entry) => {
+        const pub = (entry.publisher && (entry.publisher.displayName || entry.publisher.handle)) || "coreblow";
+        const cmd = "corehub install " + entry.id + " --registry https://coreblow.com/corehub";
+        const reviewState = (entry.review && entry.review.state) || "verified";
+        return '<article class="featured-card compact">'
+          + '<div class="featured-card-main">'
+          + '<h3>' + escapeText(entry.name || entry.id) + '</h3>'
+          + '<p class="featured-byline">by ' + escapeText(pub) + '</p>'
+          + '<span class="featured-kind">' + escapeText(entry.kind || "package") + '</span>'
+          + '<p class="featured-summary">' + escapeText(entry.summary || "") + '</p>'
+          + '</div>'
+          + '<div class="featured-card-foot">'
+          + '<span class="featured-stat">' + escapeText(reviewState) + '</span>'
+          + '<button class="featured-install" type="button" title="' + escapeText(cmd) + '">Install</button>'
+          + '</div></article>';
+      }).join("");
+    }
+
+    async function loadCoreHubCollection(apiUrl, headingLabel, viewName) {
+      setActiveCoreHubNav(viewName);
+      closeMobileMenu();
+      resultsSection.hidden = false;
+      resultsTitle.textContent = "Loading " + headingLabel + "...";
+      resultsGrid.innerHTML = "";
+      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      try {
+        const res = await fetch(apiUrl);
+        const payload = await res.json();
+        const items = Array.isArray(payload.data) ? payload.data : [];
+        resultsTitle.textContent = headingLabel + " (" + items.length + ")";
+        if (!items.length) {
+          resultsGrid.innerHTML = '<p style="margin:0;color:var(--ink-muted);grid-column:1/-1;">No items found.</p>';
+          return;
+        }
+        if (viewName === "publishers") {
+          resultsGrid.innerHTML = items.map((pub) => {
+            const count = typeof pub.entryCount === "number" ? pub.entryCount : (Array.isArray(pub.entries) ? pub.entries.length : 0);
+            return '<article class="featured-card compact">'
+              + '<div class="featured-card-main">'
+              + '<h3>' + escapeText(pub.displayName || pub.handle) + '</h3>'
+              + '<p class="featured-byline">@' + escapeText(pub.handle || "publisher") + '</p>'
+              + '<span class="featured-kind">Publisher</span>'
+              + '<p class="featured-summary">' + escapeText(count + " published package" + (count === 1 ? "" : "s") + " in CoreHub.") + '</p>'
+              + '</div></article>';
+          }).join("");
+        } else {
+          resultsGrid.innerHTML = renderEntryCards(items);
+          wireInstallButtons(resultsGrid);
+        }
+      } catch {
+        resultsTitle.textContent = "Failed to load " + headingLabel;
+      }
+    }
+
+    navViewLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const view = link.dataset.navView;
+        if (view === "all") {
+          event.preventDefault();
+          setActiveCoreHubNav("all");
+          closeMobileMenu();
+          resultsSection.hidden = true;
+          window.scrollTo({ top: 0 });
+          return;
+        }
+        if (view === "skill" || view === "plugin" || view === "publishers") {
+          event.preventDefault();
+          const label = view === "skill" ? "Skills" : view === "plugin" ? "Plugins" : "Publishers";
+          loadCoreHubCollection(link.getAttribute("href"), label, view);
+        }
+      });
+    });
+
+    document.querySelectorAll('.featured-view, .cat-item, .footer-col-links a').forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const href = link.getAttribute("href") || "";
+        if (!href.startsWith("/corehub/api/v1/")) return;
+        event.preventDefault();
+        const view = href.includes("kind=skill") ? "skill"
+          : href.includes("kind=plugin") ? "plugin"
+          : href.includes("publishers") ? "publishers"
+          : "all";
+        const label = view === "skill" ? "Skills"
+          : view === "plugin" ? "Plugins"
+          : view === "publishers" ? "Publishers"
+          : "All Extensions";
+        loadCoreHubCollection(href, label, view);
+      });
+    });
+
+    async function searchCoreHub(value) {
       const query = String(value || "").trim();
       if (!query) return;
-      window.location.href = "/corehub/api/v1/search?q=" + encodeURIComponent(query);
+      resultsSection.hidden = false;
+      resultsTitle.textContent = 'Searching for "' + query + '"...';
+      resultsGrid.innerHTML = "";
+      try {
+        const res = await fetch("/corehub/api/v1/search?q=" + encodeURIComponent(query));
+        const payload = await res.json();
+        const items = Array.isArray(payload.data) ? payload.data : [];
+        resultsTitle.textContent = items.length + ' result' + (items.length === 1 ? "" : "s") + ' for "' + query + '"';
+        if (!items.length) {
+          resultsGrid.innerHTML = '<p style="margin:0;color:var(--ink-muted);grid-column:1/-1;">No matching packages found. Try "discord", "matrix", "msteams", or "plugin".</p>';
+          return;
+        }
+        resultsGrid.innerHTML = renderEntryCards(items);
+        wireInstallButtons(resultsGrid);
+      } catch {
+        resultsTitle.textContent = "Search failed";
+        resultsGrid.innerHTML = '<p style="margin:0;color:var(--ink-muted);">Unable to load search results right now.</p>';
+      }
     }
 
-    forms.forEach((form) => {
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        searchCoreHub(form.querySelector("input")?.value);
-      });
+    function syncClearBtn() {
+      clearBtn.hidden = !heroInput.value.trim();
+    }
+
+    heroInput.addEventListener("input", syncClearBtn);
+    clearBtn.addEventListener("click", () => {
+      heroInput.value = "";
+      syncClearBtn();
+      resultsSection.hidden = true;
+      setActiveCoreHubNav("all");
+      heroInput.focus();
+    });
+
+    resultsResetBtn.addEventListener("click", () => {
+      heroInput.value = "";
+      syncClearBtn();
+      resultsSection.hidden = true;
+      setActiveCoreHubNav("all");
+    });
+
+    searchForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      searchCoreHub(heroInput.value);
     });
 
     suggestionButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        if (heroInput) heroInput.value = button.textContent.trim();
+        heroInput.value = button.textContent.trim();
+        syncClearBtn();
         searchCoreHub(button.textContent);
       });
     });
 
-    themeButtons.forEach((button) => {
-      button.addEventListener("click", () => applyCoreHubTheme(button.dataset.themeMode));
+    const featuredRail = document.getElementById("featuredRail");
+    const railPrevBtn = document.getElementById("railPrevBtn");
+    const railNextBtn = document.getElementById("railNextBtn");
+
+    railPrevBtn.addEventListener("click", () => {
+      featuredRail.scrollBy({ left: -360 });
     });
 
-    themeMedia.addEventListener("change", () => {
-      if (document.documentElement.dataset.corehubThemeMode === "system") {
-        applyCoreHubTheme("system");
-      }
+    railNextBtn.addEventListener("click", () => {
+      featuredRail.scrollBy({ left: 360 });
     });
 
-    applyCoreHubTheme(document.documentElement.dataset.corehubThemeMode || "system");
+    wireInstallButtons(document);
   </script>
 </body>
 </html>`;
 
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
+const HTML_CSP =
+  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'";
 
-    if (url.pathname === '/install.sh') {
-      return new Response(INSTALL_SH, {
-        headers: {
-          'Content-Type': 'text/plain; charset=utf-8',
-          'Cache-Control': 'public, max-age=300',
-        },
-      });
+function withSecurityHeaders(res) {
+  const headers = new Headers(res.headers);
+  headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("X-Frame-Options", "DENY");
+  headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+  const contentType = (headers.get("Content-Type") || "").toLowerCase();
+  if (contentType.includes("text/html")) {
+    headers.set("Content-Security-Policy", HTML_CSP);
+  } else if (contentType.includes("image/svg+xml")) {
+    headers.set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'");
+  }
+  return new Response(res.body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers,
+  });
+}
+
+async function routeRequest(request, env) {
+  const url = new URL(request.url);
+
+  if (url.pathname === '/install.sh') {
+    return new Response(INSTALL_SH, {
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+  }
+
+  if (url.pathname === '/install-cli.sh') {
+    return new Response(INSTALL_CLI_SH, {
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+  }
+
+  if (url.pathname === '/install.ps1') {
+    return new Response(INSTALL_PS1, {
+      headers: {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+  }
+
+  if (url.pathname === '/assets/coreblow-vortex.png') {
+    const bin = Uint8Array.from(atob(COREBLOW_VORTEX_PNG_BASE64), (c) => c.charCodeAt(0));
+    return new Response(bin, {
+      headers: {
+        'Content-Type': 'image/png',
+        'Cache-Control': 'public, max-age=86400',
+      },
+    });
+  }
+
+  if (url.pathname === '/health') {
+    return new Response(JSON.stringify({ status: 'ok' }), {
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  if (url.pathname === '/dev') {
+    return new Response(DEV_HTML, {
+      headers: {
+        'Content-Type': 'text/html;charset=UTF-8',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
+
+  if (url.pathname === '/dev/mascot.png') {
+    if (env?.ASSETS) {
+      return env.ASSETS.fetch(request);
     }
 
-    if (url.pathname === '/install-cli.sh') {
-      return new Response(INSTALL_CLI_SH, {
-        headers: {
-          'Content-Type': 'text/plain; charset=utf-8',
-          'Cache-Control': 'public, max-age=300',
-        },
-      });
-    }
+    return new Response('Local asset server is not enabled. Restart wrangler with --assets public.', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    });
+  }
 
-    if (url.pathname === '/install.ps1') {
-      return new Response(INSTALL_PS1, {
-        headers: {
-          'Content-Type': 'text/plain; charset=utf-8',
-          'Cache-Control': 'public, max-age=300',
-        },
-      });
-    }
+  if (url.pathname === '/dev/mascot.svg') {
+    return new Response(MASCOT_SVG, {
+      headers: {
+        'Content-Type': 'image/svg+xml;charset=UTF-8',
+        'Cache-Control': 'no-store',
+      },
+    });
+  }
 
-    if (url.pathname === '/health') {
-      return new Response(JSON.stringify({ status: 'ok' }), {
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
+  if (url.pathname === '/corehub/api/v1' || url.pathname.startsWith('/corehub/api/v1/')) {
+    return handleCoreHubApi(url, env);
+  }
 
-    if (url.pathname === '/dev') {
-      return new Response(DEV_HTML, {
-        headers: {
-          'Content-Type': 'text/html;charset=UTF-8',
-          'Cache-Control': 'no-store',
-        },
-      });
-    }
+  if (url.pathname === '/corehub/catalog.json') {
+    return new Response(JSON.stringify(COREHUB_CATALOG, null, 2), {
+      headers: {
+        'Content-Type': 'application/json;charset=UTF-8',
+        'Cache-Control': 'public, max-age=300',
+      },
+    });
+  }
 
-    if (url.pathname === '/dev/mascot.png') {
-      if (env?.ASSETS) {
-        return env.ASSETS.fetch(request);
-      }
-
-      return new Response('Local asset server is not enabled. Restart wrangler with --assets public.', {
-        status: 404,
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-      });
-    }
-
-    if (url.pathname === '/dev/mascot.svg') {
-      return new Response(MASCOT_SVG, {
-        headers: {
-          'Content-Type': 'image/svg+xml;charset=UTF-8',
-          'Cache-Control': 'no-store',
-        },
-      });
-    }
-
-    if (url.pathname === '/corehub/api/v1' || url.pathname.startsWith('/corehub/api/v1/')) {
-      return handleCoreHubApi(url, env);
-    }
-
-    if (url.pathname === '/corehub/catalog.json') {
-      return new Response(JSON.stringify(COREHUB_CATALOG, null, 2), {
-        headers: {
-          'Content-Type': 'application/json;charset=UTF-8',
-          'Cache-Control': 'public, max-age=300',
-        },
-      });
-    }
-
-    if (url.pathname === '/corehub' || url.pathname === '/corehub/') {
-      return new Response(COREHUB_SOVEREIGN_STORE_HTML, {
-        headers: {
-          'Content-Type': 'text/html;charset=UTF-8',
-          'Cache-Control': 'public, max-age=300',
-        },
-      });
-    }
-
-    return new Response(HTML, {
+  if (url.pathname === '/corehub' || url.pathname === '/corehub/') {
+    return new Response(COREHUB_SOVEREIGN_STORE_HTML, {
       headers: {
         'Content-Type': 'text/html;charset=UTF-8',
         'Cache-Control': 'public, max-age=300',
       },
     });
+  }
+
+  return new Response(HTML, {
+    headers: {
+      'Content-Type': 'text/html;charset=UTF-8',
+      'Cache-Control': 'public, max-age=300',
+    },
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    return withSecurityHeaders(await routeRequest(request, env));
   },
 };

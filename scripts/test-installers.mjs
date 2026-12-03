@@ -190,13 +190,83 @@ try {
         assert.equal(await resCli.text(), diskCli);
         assert.equal(await resPs1.text(), diskPs1);
         assert.notEqual(diskWeb, diskCli);
+        assert.equal(resWeb.headers.get("X-Content-Type-Options"), "nosniff");
+
+        const assertSecurityHeaders = (res, expectedType, expectHtmlCsp = false) => {
+          const ct = (res.headers.get("Content-Type") || "").toLowerCase();
+          assert.ok(ct.includes(expectedType), "Expected Content-Type to include " + expectedType + ", got " + ct);
+          assert.equal(res.headers.get("X-Content-Type-Options"), "nosniff");
+          assert.equal(res.headers.get("X-Frame-Options"), "DENY");
+          assert.equal(res.headers.get("Referrer-Policy"), "strict-origin-when-cross-origin");
+          if (expectHtmlCsp) {
+            const csp = res.headers.get("Content-Security-Policy") || "";
+            assert.match(csp, /default-src 'self'/);
+            assert.match(csp, /frame-ancestors 'none'/);
+            assert.equal(csp.includes("unpkg.com"), false);
+          }
+        };
+
+        // 7. Verify /, /corehub, /assets/coreblow-vortex.png, /health, and CoreHub API routes
+        const homeRes = await worker.fetch(new Request("https://coreblow.com/"), {});
+        assert.equal(homeRes.status, 200);
+        assertSecurityHeaders(homeRes, "text/html", true);
+        const homeHtml = await homeRes.text();
+        assert.ok(homeHtml.includes("#1a73e8"), "Expected Chrome blue CTA accent");
+        assert.ok(homeHtml.includes("#ffffff"), "Expected clean light background");
+        assert.ok(homeHtml.includes("/assets/coreblow-vortex.png"), "Expected canonical 3D Vortex logo");
+        assert.ok(homeHtml.includes("v2.6.0"), "Expected canonical v2.6.0 release marker");
+        assert.equal(homeHtml.includes("v2.6.1"), false, "Expected no stale v2.6.1 label on /");
+        assert.equal(homeHtml.includes("unpkg.com"), false, "Expected zero external unpkg.com script dependency");
+        for (const idToken of ["#studio", "#fast", "#memory", "#safe", "#install", "#faq", "dtTabSessions", "dtToggleInspector"]) {
+          assert.ok(homeHtml.includes(idToken), "Expected landing interactive surface marker: " + idToken);
+        }
+
+        for (const hubPath of ["/corehub", "/corehub/"]) {
+          const hubRes = await worker.fetch(new Request("https://coreblow.com" + hubPath), {});
+          assert.equal(hubRes.status, 200);
+          assertSecurityHeaders(hubRes, "text/html", true);
+          const hubHtml = await hubRes.text();
+          assert.equal(hubHtml.includes("unpkg.com"), false, "Expected zero external unpkg.com script on /corehub");
+          assert.ok(hubHtml.includes("/assets/coreblow-vortex.png"));
+          assert.ok(hubHtml.includes("corehub-home-search"));
+          assert.ok(hubHtml.includes("featuredRail"));
+        }
+
+        const logoRes = await worker.fetch(new Request("https://coreblow.com/assets/coreblow-vortex.png"), {});
+        assert.equal(logoRes.status, 200);
+        assertSecurityHeaders(logoRes, "image/png", false);
+        const logoBytes = new Uint8Array(await logoRes.arrayBuffer());
+        assert.deepEqual([...logoBytes.slice(0, 4)], [0x89, 0x50, 0x4e, 0x47], "Expected valid PNG magic bytes");
+
+        const healthRes = await worker.fetch(new Request("https://coreblow.com/health"), {});
+        assert.equal(healthRes.status, 200);
+        assertSecurityHeaders(healthRes, "application/json", false);
+        assert.deepEqual(await healthRes.json(), { status: "ok" });
+
+        const catalogRes = await worker.fetch(new Request("https://coreblow.com/corehub/catalog.json"), {});
+        assert.equal(catalogRes.status, 200);
+        assertSecurityHeaders(catalogRes, "application/json", false);
+        const catalogData = await catalogRes.json();
+        assert.ok(Array.isArray(catalogData) && catalogData.length > 0);
+
+        const entriesRes = await worker.fetch(new Request("https://coreblow.com/corehub/api/v1/entries"), {});
+        assert.equal(entriesRes.status, 200);
+        assertSecurityHeaders(entriesRes, "application/json", false);
+        const entriesPayload = await entriesRes.json();
+        assert.ok(Array.isArray(entriesPayload.data) && entriesPayload.data.length > 0);
+
+        const searchRes = await worker.fetch(new Request("https://coreblow.com/corehub/api/v1/search?q=discord"), {});
+        assert.equal(searchRes.status, 200);
+        assertSecurityHeaders(searchRes, "application/json", false);
+        const searchPayload = await searchRes.json();
+        assert.ok(Array.isArray(searchPayload.data));
       `,
     ],
     { encoding: "utf8", cwd: workerStage },
   );
   assert.equal(workerCheck.status, 0, `Worker route check failed: ${workerCheck.stderr}`);
 
-  console.log("✓ coreblow.com installer verification passed (POSIX sh, SHA-256, PowerShell contract, Worker routes)");
+  console.log("✓ coreblow.com verification passed (POSIX sh, SHA-256, PowerShell, Security headers, Worker & CoreHub routes)");
 } finally {
   await fs.rm(tempRoot, { recursive: true, force: true }).catch(() => {});
 }

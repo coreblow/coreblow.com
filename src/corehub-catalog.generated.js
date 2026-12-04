@@ -9918,6 +9918,73 @@ export const COREHUB_CATALOG = [
     ]
   },
   {
+    "id": "control-ui",
+    "kind": "skill",
+    "name": "Control UI",
+    "summary": "Open and troubleshoot the CoreBlow Web Control UI safely using one-time bootstrap handoff links (`coreblow dashboard`) instead of unauthenticated URLs.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "control",
+      "ui"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/control-ui/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "control-ui-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1825,
+          "sha256": "7743fc05a47187a7ed79d45a5850da7c7ccf3fa7763a4008ac86669b7af5fd8b",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1825,
+              "sha256": "7743fc05a47187a7ed79d45a5850da7c7ccf3fa7763a4008ac86669b7af5fd8b"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
     "id": "corehub",
     "kind": "skill",
     "name": "Corehub",

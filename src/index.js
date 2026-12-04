@@ -7,7 +7,7 @@ const HTML = `<!DOCTYPE html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CoreBlow — The Sovereign Autonomous Agent-OS</title>
-  <meta name="description" content="CoreBlow v2.6.0 Sovereign Agent-OS. 12-Service Hybrid OOP/DOP Microkernel, Cory 4-Layer Memory & Wiki, Closed-Loop EvoLoop Skill Synthesis, Multi-Agent War Rooms, and Native macOS Studio." />
+  <meta name="description" content="CoreBlow v2.6.0 Sovereign Agent-OS. 12-Service Microkernel Runtime, Cory 4-Layer Memory & Wiki, Closed-Loop EvoLoop Skill Synthesis, Multi-Agent War Rooms, and Native macOS Studio." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -2016,7 +2016,7 @@ const HTML = `<!DOCTYPE html>
         <div class="carousel-header">
           <div class="section-heading">
             <h2>The <span class="heading-pill pill-green">fast</span> way to orchestrate agents</h2>
-            <p>Built on a 12-service hybrid OOP/DOP microkernel so routing, consensus, and failover stay effortless.</p>
+            <p>Built on a 12-service microkernel with isolated runtime state so routing, consensus, and failover stay predictable.</p>
           </div>
           <div class="carousel-controls">
             <button type="button" class="carousel-btn" data-direction="previous" aria-label="Previous slide">
@@ -2033,7 +2033,7 @@ const HTML = `<!DOCTYPE html>
             <div>
               <div class="card-eyebrow">Microkernel</div>
               <h3>Boots in under 1ms</h3>
-              <p>A 12-service hybrid runtime starts cleanly in sub-millisecond time without heavy daemon bloat.</p>
+              <p>A 12-service microkernel runtime starts cleanly in sub-millisecond time without heavy daemon bloat.</p>
             </div>
             <div class="card-mini-visual">
               <span>microkernel.boot()</span>
@@ -3301,7 +3301,7 @@ const DEV_HTML = `<!DOCTYPE html>
     <section class="teaser" aria-label="CoreBlow capabilities">
       <article class="teaser-card" id="agents">
         <div class="teaser-label">Agents</div>
-        <div class="teaser-text">OOP runtimes, memory, and tool execution built for self-hosted control.</div>
+        <div class="teaser-text">Isolated agent runtimes, memory, and tool execution built for self-hosted control.</div>
       </article>
       <article class="teaser-card" id="plugins">
         <div class="teaser-label">Plugins</div>

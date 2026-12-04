@@ -9237,5 +9237,11931 @@ export const COREHUB_CATALOG = [
         }
       }
     ]
+  },
+  {
+    "id": "1password",
+    "kind": "skill",
+    "name": "1Password",
+    "summary": "Set up and use 1Password CLI (op). Use when installing the CLI, enabling desktop app integration, signing in (single or multi-account), or reading/injecting/running secrets via op.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://developer.1password.com/docs/cli/get-started/",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "1password"
+    ],
+    "capabilities": [
+      "op cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/1password/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "op"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "1password-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2596,
+          "sha256": "b4a891ef748aef09eb1c3a3041445df5803c83f423b35a5a35cb1ecd00a3ae20",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2596,
+              "sha256": "b4a891ef748aef09eb1c3a3041445df5803c83f423b35a5a35cb1ecd00a3ae20"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "apple-notes",
+    "kind": "skill",
+    "name": "Apple Notes",
+    "summary": "Manage Apple Notes via the `memo` CLI on macOS (create, view, edit, delete, search, move, and export notes). Use when a user asks CoreBlow to add a note, list notes, search notes, or manage note folders.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://github.com/antoniorodr/memo",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "apple",
+      "notes"
+    ],
+    "capabilities": [
+      "memo cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/apple-notes/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos"
+      ],
+      "requiresBins": [
+        "memo"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "apple-notes-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2090,
+          "sha256": "bd8855d14a9acb2f693a0503457c472a62f08feb4f5b63c80e17265032b27214",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2090,
+              "sha256": "bd8855d14a9acb2f693a0503457c472a62f08feb4f5b63c80e17265032b27214"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "apple-reminders",
+    "kind": "skill",
+    "name": "Apple Reminders",
+    "summary": "Manage Apple Reminders via remindctl CLI (list, add, edit, complete, delete). Supports lists, date filters, and JSON/plain output.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://github.com/steipete/remindctl",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "apple",
+      "reminders"
+    ],
+    "capabilities": [
+      "remindctl cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/apple-reminders/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos"
+      ],
+      "requiresBins": [
+        "remindctl"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "apple-reminders-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 3125,
+          "sha256": "e9ab9e1c760155adc246576ac49e538b3c77453ae31133c39db4596f3ed60469",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 3125,
+              "sha256": "e9ab9e1c760155adc246576ac49e538b3c77453ae31133c39db4596f3ed60469"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "bear-notes",
+    "kind": "skill",
+    "name": "Bear Notes",
+    "summary": "Create, search, and manage Bear notes via grizzly CLI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://bear.app",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "bear",
+      "notes"
+    ],
+    "capabilities": [
+      "grizzly cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/bear-notes/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos"
+      ],
+      "requiresBins": [
+        "grizzly"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "bear-notes-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2662,
+          "sha256": "afd063a513a22b8a49f37ffdc9685f3fd62e126f4ec455a8adbde5628ec63cdb",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2662,
+              "sha256": "afd063a513a22b8a49f37ffdc9685f3fd62e126f4ec455a8adbde5628ec63cdb"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "blogwatcher",
+    "kind": "skill",
+    "name": "Blogwatcher",
+    "summary": "Monitor blogs and RSS/Atom feeds for updates using the blogwatcher CLI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://github.com/Hyaxia/blogwatcher",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "blogwatcher"
+    ],
+    "capabilities": [
+      "blogwatcher cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/blogwatcher/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "blogwatcher"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "blogwatcher-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1415,
+          "sha256": "e44f4cb9d641e611b91891dd6cd7745c13c5aa7365ff43511d96cb0950bb8f72",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1415,
+              "sha256": "e44f4cb9d641e611b91891dd6cd7745c13c5aa7365ff43511d96cb0950bb8f72"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "blucli",
+    "kind": "skill",
+    "name": "Blucli",
+    "summary": "BluOS CLI (blu) for discovery, playback, grouping, and volume.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://blucli.sh",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "blucli"
+    ],
+    "capabilities": [
+      "blu cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/blucli/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "blu"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "blucli-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1020,
+          "sha256": "b7febce33c8d18803ddcca986c418579dfbfd91a9392bae74bb6cb96f10caf6a",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1020,
+              "sha256": "b7febce33c8d18803ddcca986c418579dfbfd91a9392bae74bb6cb96f10caf6a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "bluebubbles",
+    "kind": "skill",
+    "name": "Bluebubbles",
+    "summary": "Use when you need to send or manage iMessages via BlueBubbles (recommended iMessage integration). Calls go through the generic message tool with channel=\"bluebubbles\".",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "bluebubbles"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/bluebubbles/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "bluebubbles-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 3084,
+          "sha256": "278a2211af34ae18f40432d6fed3d51eb887278e621bee4faeaea708e60fa198",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 3084,
+              "sha256": "278a2211af34ae18f40432d6fed3d51eb887278e621bee4faeaea708e60fa198"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "camsnap",
+    "kind": "skill",
+    "name": "Camsnap",
+    "summary": "Capture frames or clips from RTSP/ONVIF cameras.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://camsnap.ai",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "camsnap"
+    ],
+    "capabilities": [
+      "camsnap cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/camsnap/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "camsnap"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "camsnap-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1089,
+          "sha256": "8d55b831c2f09f68b840c9df1af2584215226418a2b96fff125ea83951344fbc",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1089,
+              "sha256": "8d55b831c2f09f68b840c9df1af2584215226418a2b96fff125ea83951344fbc"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "canvas",
+    "kind": "skill",
+    "name": "Canvas",
+    "summary": "Bundled CoreBlow skill for Canvas.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "canvas"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/canvas/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "canvas-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 5520,
+          "sha256": "c15ddf6fed67f8dd257f1d6aafed248b47392519f61e12ac938e37279f28a3b8",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 5520,
+              "sha256": "c15ddf6fed67f8dd257f1d6aafed248b47392519f61e12ac938e37279f28a3b8"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "coding-agent",
+    "kind": "skill",
+    "name": "Coding Agent",
+    "summary": "Delegate coding tasks to Codex, Claude Code, or Pi agents via background process. Use when: (1) building/creating new features or apps, (2) reviewing PRs (spawn in temp dir), (3) refactoring large codebases, (4)...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "coding",
+      "agent"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/coding-agent/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "coding-agent-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 11757,
+          "sha256": "af88a2bdfb7364aa0e2bbb734194ae2d52d4991093364e29f191c265e63793fe",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 11757,
+              "sha256": "af88a2bdfb7364aa0e2bbb734194ae2d52d4991093364e29f191c265e63793fe"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "corehub",
+    "kind": "skill",
+    "name": "Corehub",
+    "summary": "Use the CoreHub CLI to search, install, update, and publish agent skills from corehub.com. Use when you need to fetch new skills on the fly, sync installed skills to latest or a specific version, or publish...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "corehub"
+    ],
+    "capabilities": [
+      "corehub cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/corehub/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "corehub"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "corehub-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1613,
+          "sha256": "f8684d7a9b4ca6d29af1f742d44c2c93c42ac965a96c9771aaca9407996799d0",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1613,
+              "sha256": "f8684d7a9b4ca6d29af1f742d44c2c93c42ac965a96c9771aaca9407996799d0"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "discord",
+    "kind": "skill",
+    "name": "Discord",
+    "summary": "Discord ops via the message tool (channel=discord).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "discord"
+    ],
+    "capabilities": [
+      "message"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/discord/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "discord-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 3446,
+          "sha256": "94bacf6075af4dc3611df6c007852ed04e9fed1a48ae49aff59e1de9437c9ca0",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 3446,
+              "sha256": "94bacf6075af4dc3611df6c007852ed04e9fed1a48ae49aff59e1de9437c9ca0"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "eightctl",
+    "kind": "skill",
+    "name": "Eightctl",
+    "summary": "Control Eight Sleep pods (status, temperature, alarms, schedules).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://eightctl.sh",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "eightctl"
+    ],
+    "capabilities": [
+      "eightctl cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/eightctl/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "eightctl"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "eightctl-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1094,
+          "sha256": "d6f60245cc8fde76e82f078d35df6ba2adcee0f78d7b3707c92c546d8b011b76",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1094,
+              "sha256": "d6f60245cc8fde76e82f078d35df6ba2adcee0f78d7b3707c92c546d8b011b76"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "gemini",
+    "kind": "skill",
+    "name": "Gemini",
+    "summary": "Gemini CLI for one-shot Q&A, summaries, and generation.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://ai.google.dev/",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "gemini"
+    ],
+    "capabilities": [
+      "gemini cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/gemini/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "gemini"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "gemini-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 934,
+          "sha256": "3819d9f9974b7f666af52aaa543cf46dde556a01f6b0887f07ed16cab227f896",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 934,
+              "sha256": "3819d9f9974b7f666af52aaa543cf46dde556a01f6b0887f07ed16cab227f896"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "gh-issues",
+    "kind": "skill",
+    "name": "GitHub Issues",
+    "summary": "Fetch GitHub issues, spawn sub-agents to implement fixes and open PRs, then monitor and address PR review comments. Usage: /gh-issues [owner/repo] [--label bug] [--limit 5] [--milestone v1.0] [--assignee @me] [--fork...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "gh",
+      "issues"
+    ],
+    "capabilities": [
+      "curl cli",
+      "git cli",
+      "gh cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/gh-issues/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "curl",
+        "git",
+        "gh"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "gh-issues-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 34564,
+          "sha256": "ce82b14e2b207818ad0204e581615c646e8bcb5aa02217308d3280eca05cfab9",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 34564,
+              "sha256": "ce82b14e2b207818ad0204e581615c646e8bcb5aa02217308d3280eca05cfab9"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "gifgrep",
+    "kind": "skill",
+    "name": "Gifgrep",
+    "summary": "Search GIF providers with CLI/TUI, download results, and extract stills/sheets.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://gifgrep.com",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "gifgrep"
+    ],
+    "capabilities": [
+      "gifgrep cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/gifgrep/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "gifgrep"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "gifgrep-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2185,
+          "sha256": "84bdb03a48c785995c54ecb846bf42557508afede63e93feda291f215e7e8d08",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2185,
+              "sha256": "84bdb03a48c785995c54ecb846bf42557508afede63e93feda291f215e7e8d08"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "github",
+    "kind": "skill",
+    "name": "GitHub",
+    "summary": "GitHub operations via `gh` CLI: issues, PRs, CI runs, code review, API queries. Use when: (1) checking PR status or CI, (2) creating/commenting on issues, (3) listing/filtering PRs or issues, (4) viewing run logs....",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "github"
+    ],
+    "capabilities": [
+      "gh cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/github/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "gh"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "github-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 4125,
+          "sha256": "dec66b33f196ed74b4d622534fa79bb2af0d5ef5e789bab61611a4dc4dffb3bf",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 4125,
+              "sha256": "dec66b33f196ed74b4d622534fa79bb2af0d5ef5e789bab61611a4dc4dffb3bf"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "gog",
+    "kind": "skill",
+    "name": "Gog",
+    "summary": "Google Workspace CLI for Gmail, Calendar, Drive, Contacts, Sheets, and Docs.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://gogcli.sh",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "gog"
+    ],
+    "capabilities": [
+      "gog cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/gog/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "gog"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "gog-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 4572,
+          "sha256": "9724d23378c7fd500b4f9897c20cfb129cf4d6963d244a071356659a21d46065",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 4572,
+              "sha256": "9724d23378c7fd500b4f9897c20cfb129cf4d6963d244a071356659a21d46065"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "goplaces",
+    "kind": "skill",
+    "name": "Goplaces",
+    "summary": "Query Google Places API (New) via the goplaces CLI for text search, place details, resolve, and reviews. Use for human-friendly place lookup or JSON output for scripts.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://github.com/steipete/goplaces",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "goplaces"
+    ],
+    "capabilities": [
+      "goplaces cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/goplaces/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "goplaces"
+      ],
+      "requiresEnv": [
+        "GOOGLE_PLACES_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "goplaces-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1538,
+          "sha256": "9ed54a4d99c546e59dc8e190754f5821de18add75619f396526645a35165c629",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1538,
+              "sha256": "9ed54a4d99c546e59dc8e190754f5821de18add75619f396526645a35165c629"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "healthcheck",
+    "kind": "skill",
+    "name": "Healthcheck",
+    "summary": "Host security hardening and risk-tolerance configuration for CoreBlow deployments. Use when a user asks for security audits, firewall/SSH/update hardening, risk posture, exposure review, CoreBlow cron scheduling for...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "healthcheck"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/healthcheck/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "healthcheck-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 10538,
+          "sha256": "f63784434f073fcca0a5cb119badc9fb24e605bedcb26f5ecbdea4d689db7df5",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 10538,
+              "sha256": "f63784434f073fcca0a5cb119badc9fb24e605bedcb26f5ecbdea4d689db7df5"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "himalaya",
+    "kind": "skill",
+    "name": "Himalaya",
+    "summary": "CLI to manage emails via IMAP/SMTP. Use `himalaya` to list, read, write, reply, forward, search, and organize emails from the terminal. Supports multiple accounts and message composition with MML (MIME Meta Language).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://github.com/pimalaya/himalaya",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "himalaya"
+    ],
+    "capabilities": [
+      "himalaya cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/himalaya/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "himalaya"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "himalaya-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 4616,
+          "sha256": "fd4b9587d8a2ab3af5f5f0adc973a4e8119ff2281bcb5e0e57fe5db7e9334e03",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 4616,
+              "sha256": "fd4b9587d8a2ab3af5f5f0adc973a4e8119ff2281bcb5e0e57fe5db7e9334e03"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "imsg",
+    "kind": "skill",
+    "name": "Imsg",
+    "summary": "iMessage/SMS CLI for listing chats, history, and sending messages via Messages.app.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://imsg.to",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "imsg"
+    ],
+    "capabilities": [
+      "imsg cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/imsg/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos"
+      ],
+      "requiresBins": [
+        "imsg"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "imsg-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2976,
+          "sha256": "9401cde6dc48e71c23962e84e407c73ca2063bd3c546ea00075791f0b7c0e74a",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2976,
+              "sha256": "9401cde6dc48e71c23962e84e407c73ca2063bd3c546ea00075791f0b7c0e74a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "mcporter",
+    "kind": "skill",
+    "name": "Mcporter",
+    "summary": "Use the mcporter CLI to list, configure, auth, and call MCP servers/tools directly (HTTP or stdio), including ad-hoc servers, config edits, and CLI/type generation.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "http://mcporter.dev",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "mcporter"
+    ],
+    "capabilities": [
+      "mcporter cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/mcporter/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "mcporter"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "mcporter-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1674,
+          "sha256": "bd9ed53e1e894a2a051202360fde04fb458c845ceabc1ae76e3d295cc2fd4edf",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1674,
+              "sha256": "bd9ed53e1e894a2a051202360fde04fb458c845ceabc1ae76e3d295cc2fd4edf"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "model-usage",
+    "kind": "skill",
+    "name": "Model Usage",
+    "summary": "Use CodexBar CLI local cost usage to summarize per-model usage for Codex or Claude, including the current (most recent) model or a full model breakdown. Trigger when asked for model-level usage/cost data from...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "model",
+      "usage"
+    ],
+    "capabilities": [
+      "codexbar cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/model-usage/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos"
+      ],
+      "requiresBins": [
+        "codexbar"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "model-usage-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2253,
+          "sha256": "077b3ec9a5dd602d26d04304b33c14e21538dfc8553f8917b8a9925ffddd65e0",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2253,
+              "sha256": "077b3ec9a5dd602d26d04304b33c14e21538dfc8553f8917b8a9925ffddd65e0"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nano-banana-pro",
+    "kind": "skill",
+    "name": "Nano Banana Pro",
+    "summary": "Nano Banana Pro skill for CoreBlow",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "nano",
+      "banana",
+      "pro"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/nano-banana-pro/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "nano-banana-pro-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 366,
+          "sha256": "281e799e708bfc66ef5fc13df504a759391342a8537de12fac0a622fc69b438e",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 366,
+              "sha256": "281e799e708bfc66ef5fc13df504a759391342a8537de12fac0a622fc69b438e"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "nano-pdf",
+    "kind": "skill",
+    "name": "Nano PDF",
+    "summary": "Edit PDFs with natural-language instructions using the nano-pdf CLI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://pypi.org/project/nano-pdf/",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "nano",
+      "pdf"
+    ],
+    "capabilities": [
+      "nano-pdf cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/nano-pdf/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "nano-pdf"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "nano-pdf-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 954,
+          "sha256": "5c27737e70794a728e818c0bd24677c1d5479fe6c2a4eb8615e60564022c118c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 954,
+              "sha256": "5c27737e70794a728e818c0bd24677c1d5479fe6c2a4eb8615e60564022c118c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "node-connect",
+    "kind": "skill",
+    "name": "Node Connect",
+    "summary": "Diagnose CoreBlow node connection and pairing failures for Android, iOS, and macOS companion apps. Use when QR/setup code/manual connect fails, local Wi-Fi works but VPS/tailnet does not, or errors mention pairing...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "node",
+      "connect"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/node-connect/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "node-connect-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 4649,
+          "sha256": "ddcf70c3708ca27be03baa698ecbb0fc2a758948cb2c4a71623c874ed81b45f5",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 4649,
+              "sha256": "ddcf70c3708ca27be03baa698ecbb0fc2a758948cb2c4a71623c874ed81b45f5"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "notion",
+    "kind": "skill",
+    "name": "Notion",
+    "summary": "Notion API for creating and managing pages, databases, and blocks.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://developers.notion.com",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "notion"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/notion/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "NOTION_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "notion-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 5381,
+          "sha256": "a50dcd7d08076d42f3b77b613c4bffcf562bd6bd6d732ac07c768bd2bb1634bd",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 5381,
+              "sha256": "a50dcd7d08076d42f3b77b613c4bffcf562bd6bd6d732ac07c768bd2bb1634bd"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "obsidian",
+    "kind": "skill",
+    "name": "Obsidian",
+    "summary": "Work with Obsidian vaults (plain Markdown notes) and automate via obsidian-cli.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://help.obsidian.md",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "obsidian"
+    ],
+    "capabilities": [
+      "obsidian-cli cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/obsidian/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "obsidian-cli"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "obsidian-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2531,
+          "sha256": "e894577ef17ea39931cd13ba5047ae58d41d685605fedfcc61c2e646661bebee",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2531,
+              "sha256": "e894577ef17ea39931cd13ba5047ae58d41d685605fedfcc61c2e646661bebee"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "openai-image-gen",
+    "kind": "skill",
+    "name": "OpenAI Image Gen",
+    "summary": "Openai Image Gen skill for CoreBlow",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "openai",
+      "image",
+      "gen"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/openai-image-gen/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "openai-image-gen-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 373,
+          "sha256": "ccec17e9f3ddce63d9747031e35d47b682cf27d400d5a21fe6595a03c973e7aa",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 373,
+              "sha256": "ccec17e9f3ddce63d9747031e35d47b682cf27d400d5a21fe6595a03c973e7aa"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "openai-whisper",
+    "kind": "skill",
+    "name": "OpenAI Whisper",
+    "summary": "Local speech-to-text with the Whisper CLI (no API key).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://openai.com/research/whisper",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "openai",
+      "whisper"
+    ],
+    "capabilities": [
+      "whisper cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/openai-whisper/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "whisper"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "openai-whisper-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 912,
+          "sha256": "be8615809781880e4ca2ca3384a6d24b17719821c8e1c6e248f58528f71be210",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 912,
+              "sha256": "be8615809781880e4ca2ca3384a6d24b17719821c8e1c6e248f58528f71be210"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "openai-whisper-api",
+    "kind": "skill",
+    "name": "OpenAI Whisper API",
+    "summary": "Transcribe audio via OpenAI Audio Transcriptions API (Whisper).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://platform.openai.com/docs/guides/speech-to-text",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "openai",
+      "whisper",
+      "api"
+    ],
+    "capabilities": [
+      "curl cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/openai-whisper-api/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "curl"
+      ],
+      "requiresEnv": [
+        "OPENAI_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "openai-whisper-api-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1599,
+          "sha256": "99fa2f714ebd2b960427078115aed56e072d3e7a2604676978dc7d301e570831",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1599,
+              "sha256": "99fa2f714ebd2b960427078115aed56e072d3e7a2604676978dc7d301e570831"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "openhue",
+    "kind": "skill",
+    "name": "Openhue",
+    "summary": "Control Philips Hue lights and scenes via the OpenHue CLI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://www.openhue.io/cli",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "openhue"
+    ],
+    "capabilities": [
+      "openhue cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/openhue/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "openhue"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "openhue-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2460,
+          "sha256": "9d4235da4e0224036b7e8e8584cab186ae2622bec1279056059dcb16ae4b39b4",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2460,
+              "sha256": "9d4235da4e0224036b7e8e8584cab186ae2622bec1279056059dcb16ae4b39b4"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "oracle",
+    "kind": "skill",
+    "name": "Oracle",
+    "summary": "Best practices for using the oracle CLI (prompt + file bundling, engines, sessions, and file attachment patterns).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://askoracle.dev",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "oracle"
+    ],
+    "capabilities": [
+      "oracle cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/oracle/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "oracle"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "oracle-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 5073,
+          "sha256": "1120208703440898e4609030fd6dfd4178038f4c93b2de06cf9507674a9fefc4",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 5073,
+              "sha256": "1120208703440898e4609030fd6dfd4178038f4c93b2de06cf9507674a9fefc4"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ordercli",
+    "kind": "skill",
+    "name": "Ordercli",
+    "summary": "Foodora-only CLI for checking past orders and active order status (Deliveroo WIP).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://ordercli.sh",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "ordercli"
+    ],
+    "capabilities": [
+      "ordercli cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/ordercli/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "ordercli"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "ordercli-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2389,
+          "sha256": "b655ee1a084fcacff51ea5960e835b66a21164105e8e13573a48bed963598e7c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2389,
+              "sha256": "b655ee1a084fcacff51ea5960e835b66a21164105e8e13573a48bed963598e7c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "peekaboo",
+    "kind": "skill",
+    "name": "Peekaboo",
+    "summary": "Capture and automate macOS UI with the Peekaboo CLI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://peekaboo.boo",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "peekaboo"
+    ],
+    "capabilities": [
+      "peekaboo cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/peekaboo/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos"
+      ],
+      "requiresBins": [
+        "peekaboo"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "peekaboo-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 5970,
+          "sha256": "75ecac57d3b155d789a26c06a94f06b0813cb683835392e38b2418841f22b832",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 5970,
+              "sha256": "75ecac57d3b155d789a26c06a94f06b0813cb683835392e38b2418841f22b832"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sag",
+    "kind": "skill",
+    "name": "Sag",
+    "summary": "ElevenLabs text-to-speech with mac-style say UX.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://sag.sh",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "sag"
+    ],
+    "capabilities": [
+      "sag cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/sag/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "sag"
+      ],
+      "requiresEnv": [
+        "ELEVENLABS_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "sag-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2300,
+          "sha256": "76ad9a89efdf73e142b9f7473e1b6740e33f12d0cb5eef038d032a10a3c99ec5",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2300,
+              "sha256": "76ad9a89efdf73e142b9f7473e1b6740e33f12d0cb5eef038d032a10a3c99ec5"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "session-logs",
+    "kind": "skill",
+    "name": "Session Logs",
+    "summary": "Search and analyze your own session logs (older/parent conversations) using jq.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "session",
+      "logs"
+    ],
+    "capabilities": [
+      "jq cli",
+      "rg cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/session-logs/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "jq",
+        "rg"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "session-logs-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 3911,
+          "sha256": "483fa7ead32ef5291f3744d3f3ff264b51fa0f8552bf18b9cf560e5997d300bf",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 3911,
+              "sha256": "483fa7ead32ef5291f3744d3f3ff264b51fa0f8552bf18b9cf560e5997d300bf"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sherpa-onnx-tts",
+    "kind": "skill",
+    "name": "Sherpa Onnx TTS",
+    "summary": "Local text-to-speech via sherpa-onnx (offline, no cloud)",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "sherpa",
+      "onnx",
+      "tts"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/sherpa-onnx-tts/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos",
+        "linux",
+        "windows"
+      ],
+      "requiresEnv": [
+        "SHERPA_ONNX_RUNTIME_DIR",
+        "SHERPA_ONNX_MODEL_DIR"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "sherpa-onnx-tts-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 3401,
+          "sha256": "479f5db00027f77c81cf56984b776ecd11b4ba595bde285de0ba693732e577ba",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 3401,
+              "sha256": "479f5db00027f77c81cf56984b776ecd11b4ba595bde285de0ba693732e577ba"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "skill-creator",
+    "kind": "skill",
+    "name": "Skill Creator",
+    "summary": "Create, edit, improve, or audit AgentSkills. Use when creating a new skill from scratch or when asked to improve, review, audit, tidy up, or clean up an existing skill or SKILL.md file. Also use when editing or...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "creator"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/skill-creator/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "skill-creator-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 18845,
+          "sha256": "c24f65fc88b9fb258a8d3a673e3c6de309a01b619c3865af8f01ef164abfeb01",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 18845,
+              "sha256": "c24f65fc88b9fb258a8d3a673e3c6de309a01b619c3865af8f01ef164abfeb01"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "slack",
+    "kind": "skill",
+    "name": "Slack",
+    "summary": "Use when you need to control Slack from CoreBlow via the slack tool, including reacting to messages or pinning/unpinning items in Slack channels or DMs.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "slack"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/slack/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "slack-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2501,
+          "sha256": "85bf3f1c0c65ca32ad8f5a7b8ddbd80d46016a420a694f86077e5716f1d1137f",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2501,
+              "sha256": "85bf3f1c0c65ca32ad8f5a7b8ddbd80d46016a420a694f86077e5716f1d1137f"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "songsee",
+    "kind": "skill",
+    "name": "Songsee",
+    "summary": "Generate spectrograms and feature-panel visualizations from audio with the songsee CLI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://github.com/steipete/songsee",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "songsee"
+    ],
+    "capabilities": [
+      "songsee cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/songsee/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "songsee"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "songsee-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1314,
+          "sha256": "7ca66e6b7dbb060d6262dcb377dacab5978cd5049022c648a30dd383ce5c7e9a",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1314,
+              "sha256": "7ca66e6b7dbb060d6262dcb377dacab5978cd5049022c648a30dd383ce5c7e9a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "sonoscli",
+    "kind": "skill",
+    "name": "Sonoscli",
+    "summary": "Control Sonos speakers (discover/status/play/volume/group).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://sonoscli.sh",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "sonoscli"
+    ],
+    "capabilities": [
+      "sonos cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/sonoscli/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "sonos"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "sonoscli-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2455,
+          "sha256": "a13d3793ded21fdcfcd41a5f418205cf786b5d4bd97e85d6fbbe43dfe57fad80",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2455,
+              "sha256": "a13d3793ded21fdcfcd41a5f418205cf786b5d4bd97e85d6fbbe43dfe57fad80"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "spotify-player",
+    "kind": "skill",
+    "name": "Spotify Player",
+    "summary": "Terminal Spotify playback/search via spogo (preferred) or spotify_player.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://www.spotify.com",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "spotify",
+      "player"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/spotify-player/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "spotify-player-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1686,
+          "sha256": "c8d5e2829e85de0ebac857e838059f902e6753082929e9dd04eab98fafb15bb1",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1686,
+              "sha256": "c8d5e2829e85de0ebac857e838059f902e6753082929e9dd04eab98fafb15bb1"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "summarize",
+    "kind": "skill",
+    "name": "Summarize",
+    "summary": "Summarize or extract text/transcripts from URLs, podcasts, and local files (great fallback for “transcribe this YouTube/video”).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://summarize.sh",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "summarize"
+    ],
+    "capabilities": [
+      "summarize cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/summarize/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "summarize"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "summarize-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2232,
+          "sha256": "3e29577fc750bc97b8a2143e47f8609d0f650fbfd89fdfdb9da6ff1203b6bfe7",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2232,
+              "sha256": "3e29577fc750bc97b8a2143e47f8609d0f650fbfd89fdfdb9da6ff1203b6bfe7"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "things-mac",
+    "kind": "skill",
+    "name": "Things Mac",
+    "summary": "Manage Things 3 via the `things` CLI on macOS (add/update projects+todos via URL scheme; read/search/list from the local Things database). Use when a user asks CoreBlow to add a task to Things, list...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://github.com/ossianhempel/things3-cli",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "things",
+      "mac"
+    ],
+    "capabilities": [
+      "things cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/things-mac/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos"
+      ],
+      "requiresBins": [
+        "things"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "things-mac-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 3555,
+          "sha256": "fa19575abe40105c364bb85ae8788eaa4f44e3c968eac17098c4bfb8bc6bc478",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 3555,
+              "sha256": "fa19575abe40105c364bb85ae8788eaa4f44e3c968eac17098c4bfb8bc6bc478"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "tmux",
+    "kind": "skill",
+    "name": "Tmux",
+    "summary": "Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "tmux"
+    ],
+    "capabilities": [
+      "tmux cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/tmux/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "macos",
+        "linux"
+      ],
+      "requiresBins": [
+        "tmux"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "tmux-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 3771,
+          "sha256": "b6067733cd7461abb51b8d50220bd3bde42979e0a3cfabdaef098e0949790b35",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 3771,
+              "sha256": "b6067733cd7461abb51b8d50220bd3bde42979e0a3cfabdaef098e0949790b35"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "trello",
+    "kind": "skill",
+    "name": "Trello",
+    "summary": "Manage Trello boards, lists, and cards via the Trello REST API.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://developer.atlassian.com/cloud/trello/rest/",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "trello"
+    ],
+    "capabilities": [
+      "jq cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/trello/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "jq"
+      ],
+      "requiresEnv": [
+        "TRELLO_API_KEY",
+        "TRELLO_TOKEN"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "trello-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2946,
+          "sha256": "58232f78bdbeb542e535885fe7ae5da9f9fbe0d549f937f406638fb5083e5259",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2946,
+              "sha256": "58232f78bdbeb542e535885fe7ae5da9f9fbe0d549f937f406638fb5083e5259"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "video-frames",
+    "kind": "skill",
+    "name": "Video Frames",
+    "summary": "Extract frames or short clips from videos using ffmpeg.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://ffmpeg.org",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "video",
+      "frames"
+    ],
+    "capabilities": [
+      "ffmpeg cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/video-frames/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "ffmpeg"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "video-frames-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 961,
+          "sha256": "7860a7a7e9f653c0337c6c9842b45d67f9cda8af13463b3bee7d5625eaeb2f3b",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 961,
+              "sha256": "7860a7a7e9f653c0337c6c9842b45d67f9cda8af13463b3bee7d5625eaeb2f3b"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "voice-call",
+    "kind": "skill",
+    "name": "Voice Call",
+    "summary": "Start voice calls via the CoreBlow voice-call plugin.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "voice",
+      "call"
+    ],
+    "capabilities": [
+      "bundled skill"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/voice-call/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "voice-call-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 1159,
+          "sha256": "41b89be359f934f94491cc242d6456a1f582c4ad3b042ec995d51fd89e3d856d",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1159,
+              "sha256": "41b89be359f934f94491cc242d6456a1f582c4ad3b042ec995d51fd89e3d856d"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "wacli",
+    "kind": "skill",
+    "name": "Wacli",
+    "summary": "Send WhatsApp messages to other people or search/sync WhatsApp history via the wacli CLI (not for normal user chats).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://wacli.sh",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "wacli"
+    ],
+    "capabilities": [
+      "wacli cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/wacli/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "wacli"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "wacli-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2385,
+          "sha256": "d7a7ed9e505e902a9c7e5a5a6104ca503a561d519b44191925b2ee8c36c7d597",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2385,
+              "sha256": "d7a7ed9e505e902a9c7e5a5a6104ca503a561d519b44191925b2ee8c36c7d597"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "weather",
+    "kind": "skill",
+    "name": "Weather",
+    "summary": "Get current weather and forecasts via wttr.in or Open-Meteo. Use when: user asks about weather, temperature, or forecasts for any location. NOT for: historical weather data, severe weather alerts, or detailed...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://wttr.in/:help",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "weather"
+    ],
+    "capabilities": [
+      "curl cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/weather/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "curl"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "weather-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 2567,
+          "sha256": "0632a7dfbacaaee71c697f3fb3fd97757cf27d4a804cc9542ffd5f57c31d612d",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 2567,
+              "sha256": "0632a7dfbacaaee71c697f3fb3fd97757cf27d4a804cc9542ffd5f57c31d612d"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "xurl",
+    "kind": "skill",
+    "name": "Xurl",
+    "summary": "A CLI tool for making authenticated requests to the X (Twitter) API. Use this skill when you need to post tweets, reply, quote, search, read posts, manage followers, send DMs, upload media, or interact with any X API...",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "skill",
+      "xurl"
+    ],
+    "capabilities": [
+      "xurl cli"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow skill indexed from skills/xurl/SKILL.md."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresBins": [
+        "xurl"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "xurl-1.0.0.skill.json",
+          "mediaType": "application/vnd.coreblow.skill.manifest+json",
+          "size": 14720,
+          "sha256": "499fe46eb0a3c9f8c28cdafa1eb935b3b2ca74ad1472af48b27ead7606ff380e",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 14720,
+              "sha256": "499fe46eb0a3c9f8c28cdafa1eb935b3b2ca74ad1472af48b27ead7606ff380e"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/a2a",
+    "kind": "plugin",
+    "name": "A2A Protocol",
+    "summary": "External Agent-to-Agent (A2A) protocol extension supporting /.well-known/agent.json discovery, JSON-RPC 2.0 task lifecycle, and SSRF-guarded outbound client.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "a2a"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/a2a/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "a2a-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 783,
+          "sha256": "a473058ed3cb960e4e41065f6cf6619c8a54b1acea2981ebbb27a7e56f058bd8",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 783,
+              "sha256": "a473058ed3cb960e4e41065f6cf6619c8a54b1acea2981ebbb27a7e56f058bd8"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/acp",
+    "kind": "plugin",
+    "name": "ACP Runtime",
+    "summary": "ACP runtime backend powered by acp with configurable command path and version policy.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "acp"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/acp/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "acp-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1729,
+          "sha256": "faa64135e4fdc487ea7a0a32235dda23a5fae798b2a09170ac8ee89682aea068",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1729,
+              "sha256": "faa64135e4fdc487ea7a0a32235dda23a5fae798b2a09170ac8ee89682aea068"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/admin-http-rpc",
+    "kind": "plugin",
+    "name": "Admin Http Rpc",
+    "summary": "CoreBlow admin HTTP RPC endpoint",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "admin",
+      "http",
+      "rpc"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/admin-http-rpc/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "admin-http-rpc-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 312,
+          "sha256": "19fae0dadbb14a21ec58358f4ff8504ab36ee613ccbb6598d11b662423344465",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 312,
+              "sha256": "19fae0dadbb14a21ec58358f4ff8504ab36ee613ccbb6598d11b662423344465"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/alibaba",
+    "kind": "plugin",
+    "name": "Alibaba Cloud Video Generation",
+    "summary": "Alibaba Cloud video generation provider extension.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "alibaba"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/alibaba/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "alibaba-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 292,
+          "sha256": "4cf9aeb48713a013791cbc571d93c04cf9e84b626fd0247acc43cba0f06e252d",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 292,
+              "sha256": "4cf9aeb48713a013791cbc571d93c04cf9e84b626fd0247acc43cba0f06e252d"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/amazon-bedrock",
+    "kind": "provider",
+    "name": "Amazon Bedrock",
+    "summary": "CoreBlow Amazon Bedrock provider plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "amazon",
+      "bedrock"
+    ],
+    "capabilities": [
+      "amazon-bedrock provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/amazon-bedrock/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "amazon-bedrock-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 203,
+          "sha256": "6fa871ff05308d164bb2923481e5f8c764e9973f9541909ae8c63e1f27e9c1ce",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 203,
+              "sha256": "6fa871ff05308d164bb2923481e5f8c764e9973f9541909ae8c63e1f27e9c1ce"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/amazon-bedrock-mantle",
+    "kind": "provider",
+    "name": "Amazon Bedrock Mantle",
+    "summary": "CoreBlow provider extension for Amazon Bedrock Mantle.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "amazon",
+      "bedrock",
+      "mantle"
+    ],
+    "capabilities": [
+      "amazon-bedrock-mantle provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/amazon-bedrock-mantle/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "amazon-bedrock-mantle-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 945,
+          "sha256": "4775904e680afc50246bd2711b02f0e43903aad14a032dd3082c560f73a6c2ae",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 945,
+              "sha256": "4775904e680afc50246bd2711b02f0e43903aad14a032dd3082c560f73a6c2ae"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/anthropic",
+    "kind": "provider",
+    "name": "Anthropic",
+    "summary": "CoreBlow provider extension for Anthropic.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "anthropic"
+    ],
+    "capabilities": [
+      "anthropic provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/anthropic/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "ANTHROPIC_OAUTH_TOKEN",
+        "ANTHROPIC_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "anthropic-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1653,
+          "sha256": "bbc7a62364b5c0b20346d86fcc00451edf18e25bb23a4ec098f57adfb29e5ebe",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1653,
+              "sha256": "bbc7a62364b5c0b20346d86fcc00451edf18e25bb23a4ec098f57adfb29e5ebe"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/anthropic-vertex",
+    "kind": "plugin",
+    "name": "Anthropic Vertex",
+    "summary": "CoreBlow Anthropic Vertex provider plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "anthropic",
+      "vertex"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/anthropic-vertex/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "anthropic-vertex-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 83,
+          "sha256": "21d19dcd9971b8053a4986d2a3de4a861ce59db875fabbbe0a62b199520c9013",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 83,
+              "sha256": "21d19dcd9971b8053a4986d2a3de4a861ce59db875fabbbe0a62b199520c9013"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/arcee",
+    "kind": "provider",
+    "name": "Arcee",
+    "summary": "CoreBlow provider extension for Arcee.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "arcee"
+    ],
+    "capabilities": [
+      "arcee provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/arcee/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "ARCEEAI_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "arcee-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1311,
+          "sha256": "b05b148475f5a5ca10852019063baf416d133dbb61d5d62ff2566b5a488c9b77",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1311,
+              "sha256": "b05b148475f5a5ca10852019063baf416d133dbb61d5d62ff2566b5a488c9b77"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/auto-reply",
+    "kind": "plugin",
+    "name": "Auto Reply",
+    "summary": "CoreBlow plugin extension for Auto Reply.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "auto",
+      "reply"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/auto-reply/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "auto-reply-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 71,
+          "sha256": "dc97be915fdc49e3d3a7074de74e08d740646d9fe44b2a47b376d58a7188676b",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 71,
+              "sha256": "dc97be915fdc49e3d3a7074de74e08d740646d9fe44b2a47b376d58a7188676b"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/azure-speech",
+    "kind": "plugin",
+    "name": "Azure Speech",
+    "summary": "Microsoft Azure Cognitive Services Speech and TTS provider extension.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "azure",
+      "speech"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/azure-speech/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "azure-speech-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 298,
+          "sha256": "6054d17189a6a7a79debfdbfe679af280a3aa28db239a3f8570fe3afb24cc759",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 298,
+              "sha256": "6054d17189a6a7a79debfdbfe679af280a3aa28db239a3f8570fe3afb24cc759"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/bluebubbles",
+    "kind": "channel",
+    "name": "Bluebubbles",
+    "summary": "CoreBlow BlueBubbles channel plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "channel",
+      "bluebubbles"
+    ],
+    "capabilities": [
+      "bluebubbles channel"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow channel indexed from extensions/bluebubbles/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "bluebubbles-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 168,
+          "sha256": "3d2fbe4a5a8233244fddca7833ffdb105fa470f8f88d0308fd5c8ce54a277f77",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 168,
+              "sha256": "3d2fbe4a5a8233244fddca7833ffdb105fa470f8f88d0308fd5c8ce54a277f77"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/bluesky",
+    "kind": "plugin",
+    "name": "Bluesky",
+    "summary": "CoreBlow plugin extension for Bluesky.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "bluesky"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/bluesky/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "bluesky-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 65,
+          "sha256": "c76c13e6dc6b71429b51d04a5a76a16a9cb0981b5ee4b09d075d9dfeea7a9c3c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 65,
+              "sha256": "c76c13e6dc6b71429b51d04a5a76a16a9cb0981b5ee4b09d075d9dfeea7a9c3c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/bonjour",
+    "kind": "plugin",
+    "name": "Bonjour Gateway Discovery",
+    "summary": "Advertise the local CoreBlow gateway over Bonjour/mDNS.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "bonjour"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/bonjour/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "bonjour-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 330,
+          "sha256": "febf91c5a7dd83db07b55945256d184c4cfe96487e34931938a78ffb5986cb20",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 330,
+              "sha256": "febf91c5a7dd83db07b55945256d184c4cfe96487e34931938a78ffb5986cb20"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/brave",
+    "kind": "plugin",
+    "name": "Brave",
+    "summary": "CoreBlow plugin extension for Brave.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "brave"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/brave/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "BRAVE_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "brave-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1108,
+          "sha256": "1c1d11851338498ffe87d1339f45d0d7fbd18c99e24496c63372dcd44f499746",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1108,
+              "sha256": "1c1d11851338498ffe87d1339f45d0d7fbd18c99e24496c63372dcd44f499746"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/browser",
+    "kind": "plugin",
+    "name": "Browser",
+    "summary": "CoreBlow plugin extension for Browser.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "browser"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/browser/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "browser-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 153,
+          "sha256": "684424ae5bcdc5373d97262b5b4e094ee8023a6262ee2e855be0475165e4a056",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 153,
+              "sha256": "684424ae5bcdc5373d97262b5b4e094ee8023a6262ee2e855be0475165e4a056"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/byteplus",
+    "kind": "provider",
+    "name": "Byteplus",
+    "summary": "CoreBlow provider extension for Byteplus.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "byteplus"
+    ],
+    "capabilities": [
+      "byteplus provider",
+      "byteplus-plan provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/byteplus/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "BYTEPLUS_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "byteplus-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 926,
+          "sha256": "7f1122b77d38ef36c08fcbb710028fc1baa6eae6e6e8d4a8d07a9de298a0e121",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 926,
+              "sha256": "7f1122b77d38ef36c08fcbb710028fc1baa6eae6e6e8d4a8d07a9de298a0e121"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/canvas",
+    "kind": "plugin",
+    "name": "Canvas",
+    "summary": "Experimental Canvas control and A2UI rendering surfaces for paired nodes.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "canvas"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/canvas/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "canvas-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 896,
+          "sha256": "4ec9fc966bcdbaa4a4a8b361b8d8662c6703258f78907dd7ad0ab041ce0ed5aa",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 896,
+              "sha256": "4ec9fc966bcdbaa4a4a8b361b8d8662c6703258f78907dd7ad0ab041ce0ed5aa"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/cerebras",
+    "kind": "provider",
+    "name": "Cerebras",
+    "summary": "CoreBlow provider extension for Cerebras.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "cerebras"
+    ],
+    "capabilities": [
+      "cerebras provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/cerebras/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "CEREBRAS_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "cerebras-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 2881,
+          "sha256": "d8e02762c7a3f1e0b339e9148d3c543ea1704ace62ef7cb8ed30b6b4f579e8c9",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 2881,
+              "sha256": "d8e02762c7a3f1e0b339e9148d3c543ea1704ace62ef7cb8ed30b6b4f579e8c9"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/chutes",
+    "kind": "provider",
+    "name": "Chutes",
+    "summary": "CoreBlow provider extension for Chutes.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "chutes"
+    ],
+    "capabilities": [
+      "chutes provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/chutes/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "CHUTES_API_KEY",
+        "CHUTES_OAUTH_TOKEN"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "chutes-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1063,
+          "sha256": "07fda395605a703cd8695231a132fa5d6667b7233bc6699ca050e3a36ec862fd",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1063,
+              "sha256": "07fda395605a703cd8695231a132fa5d6667b7233bc6699ca050e3a36ec862fd"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/clickclack",
+    "kind": "channel",
+    "name": "Clickclack",
+    "summary": "CoreBlow ClickClack channel plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "channel",
+      "clickclack"
+    ],
+    "capabilities": [
+      "clickclack channel"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow channel indexed from extensions/clickclack/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "clickclack-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 274,
+          "sha256": "5e821dacfb8e29bb79de5b831fe5351c769eb19d983b9dfab5c76eabb657a514",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 274,
+              "sha256": "5e821dacfb8e29bb79de5b831fe5351c769eb19d983b9dfab5c76eabb657a514"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/cloudflare-ai-gateway",
+    "kind": "provider",
+    "name": "Cloudflare AI Gateway",
+    "summary": "CoreBlow provider extension for Cloudflare AI Gateway.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "cloudflare",
+      "ai",
+      "gateway"
+    ],
+    "capabilities": [
+      "cloudflare-ai-gateway provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/cloudflare-ai-gateway/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "CLOUDFLARE_AI_GATEWAY_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "cloudflare-ai-gateway-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 951,
+          "sha256": "e2af5e60359fbf7b0b8c5e6230992eab2ba7ceb04558516db6219b1a9afa1fcc",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 951,
+              "sha256": "e2af5e60359fbf7b0b8c5e6230992eab2ba7ceb04558516db6219b1a9afa1fcc"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/codex",
+    "kind": "provider",
+    "name": "Codex",
+    "summary": "Codex app-server harness and Codex-managed GPT model catalog.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "provider",
+      "codex"
+    ],
+    "capabilities": [
+      "codex provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/codex/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "codex-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 12802,
+          "sha256": "2375802b5818021f63e199589f03ed8cfbdf8b58e58b93011329608f3dd0d7e8",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 12802,
+              "sha256": "2375802b5818021f63e199589f03ed8cfbdf8b58e58b93011329608f3dd0d7e8"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/comfy",
+    "kind": "provider",
+    "name": "Comfy",
+    "summary": "CoreBlow ComfyUI provider plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "provider",
+      "comfy"
+    ],
+    "capabilities": [
+      "comfy provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/comfy/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "COMFY_API_KEY",
+        "COMFY_CLOUD_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "comfy-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 7631,
+          "sha256": "e176b00c8cf4450c5fe4e447fb2a4f3aa8db1a0cb45ac1d09675d6ef72bf9992",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 7631,
+              "sha256": "e176b00c8cf4450c5fe4e447fb2a4f3aa8db1a0cb45ac1d09675d6ef72bf9992"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/copilot-proxy",
+    "kind": "provider",
+    "name": "Copilot Proxy",
+    "summary": "CoreBlow Copilot Proxy provider plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "copilot",
+      "proxy"
+    ],
+    "capabilities": [
+      "copilot-proxy provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/copilot-proxy/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "copilot-proxy-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 599,
+          "sha256": "348f7a19a3329547eb17dacb3d134cc32752652b7dad649dd0db004eca3bbcb6",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 599,
+              "sha256": "348f7a19a3329547eb17dacb3d134cc32752652b7dad649dd0db004eca3bbcb6"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/deepgram",
+    "kind": "plugin",
+    "name": "Deepgram",
+    "summary": "CoreBlow plugin extension for Deepgram.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "deepgram"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/deepgram/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "deepgram-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 208,
+          "sha256": "dca19c8fe55a28681176571b0cd209be55b5678496f5c137c03cac94efc93109",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 208,
+              "sha256": "dca19c8fe55a28681176571b0cd209be55b5678496f5c137c03cac94efc93109"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/deepinfra",
+    "kind": "provider",
+    "name": "Deepinfra",
+    "summary": "CoreBlow DeepInfra provider plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "provider",
+      "deepinfra"
+    ],
+    "capabilities": [
+      "deepinfra provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/deepinfra/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "deepinfra-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 5809,
+          "sha256": "4cbf6701c768cb25e0cd1219998dfcde95c4c68f1ca9c74383d0c0daba1f1559",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 5809,
+              "sha256": "4cbf6701c768cb25e0cd1219998dfcde95c4c68f1ca9c74383d0c0daba1f1559"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/deepseek",
+    "kind": "provider",
+    "name": "Deepseek",
+    "summary": "CoreBlow provider extension for Deepseek.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "deepseek"
+    ],
+    "capabilities": [
+      "deepseek provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/deepseek/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "DEEPSEEK_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "deepseek-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 898,
+          "sha256": "30ee2aa04141a009a3c56ffc878a09f0fdefc0411054aaf4d14c13fe4d8641c8",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 898,
+              "sha256": "30ee2aa04141a009a3c56ffc878a09f0fdefc0411054aaf4d14c13fe4d8641c8"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/device-pair",
+    "kind": "plugin",
+    "name": "Device Pairing",
+    "summary": "Generate setup codes and approve device pairing requests.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "device",
+      "pair"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/device-pair/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "device-pair-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 485,
+          "sha256": "6b1b47a349955a1ad9c7bd14bbec0d706d69484762ad08fb9db0d53857dc4d96",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 485,
+              "sha256": "6b1b47a349955a1ad9c7bd14bbec0d706d69484762ad08fb9db0d53857dc4d96"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/diagnostics",
+    "kind": "plugin",
+    "name": "Diagnostics",
+    "summary": "CoreBlow plugin extension for Diagnostics.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "diagnostics"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/diagnostics/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "diagnostics-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 73,
+          "sha256": "fd165cc4d41d5b0e10fad347ae96d06c4be4a973e6545cc5494e22dbbda12157",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 73,
+              "sha256": "fd165cc4d41d5b0e10fad347ae96d06c4be4a973e6545cc5494e22dbbda12157"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/diagnostics-otel",
+    "kind": "plugin",
+    "name": "Diagnostics Otel",
+    "summary": "CoreBlow diagnostics OpenTelemetry exporter",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "diagnostics",
+      "otel"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/diagnostics-otel/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "diagnostics-otel-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 134,
+          "sha256": "66372494f8e7fd6d7c2fee381abbab8e53054786dfb82c513c8725233208d029",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 134,
+              "sha256": "66372494f8e7fd6d7c2fee381abbab8e53054786dfb82c513c8725233208d029"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/diagnostics-prometheus",
+    "kind": "plugin",
+    "name": "Prometheus Diagnostics",
+    "summary": "Prometheus metrics exporter and diagnostics telemetry extension.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "diagnostics",
+      "prometheus"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/diagnostics-prometheus/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "diagnostics-prometheus-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 313,
+          "sha256": "189da987dc4080229f4847892299ed28ecfbe3cb80c8380d5735cb3f95617755",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 313,
+              "sha256": "189da987dc4080229f4847892299ed28ecfbe3cb80c8380d5735cb3f95617755"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/diffs",
+    "kind": "plugin",
+    "name": "Diffs",
+    "summary": "Read-only diff viewer and file renderer for agents.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "diffs"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/diffs/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "diffs-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 5520,
+          "sha256": "a62d06e5bf4fa8a44768fd687fa31960e8ebdec424d4fa9cceb45bac18264a21",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 5520,
+              "sha256": "a62d06e5bf4fa8a44768fd687fa31960e8ebdec424d4fa9cceb45bac18264a21"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/document-extract",
+    "kind": "plugin",
+    "name": "Document Extract",
+    "summary": "Multi-format document parsing and text extraction extension.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "document",
+      "extract"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/document-extract/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "document-extract-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 297,
+          "sha256": "688d64ba42a042a582d3ab63294530ab4bf0a355cdad1f156b2da21976c2a51f",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 297,
+              "sha256": "688d64ba42a042a582d3ab63294530ab4bf0a355cdad1f156b2da21976c2a51f"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/duckduckgo",
+    "kind": "plugin",
+    "name": "Duckduckgo",
+    "summary": "CoreBlow plugin extension for Duckduckgo.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "duckduckgo"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/duckduckgo/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "duckduckgo-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 876,
+          "sha256": "fa61c3c363c9334a58854b0052790f3dd50cc8bb6074e6302053982c6dbcf390",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 876,
+              "sha256": "fa61c3c363c9334a58854b0052790f3dd50cc8bb6074e6302053982c6dbcf390"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/elevenlabs",
+    "kind": "plugin",
+    "name": "Elevenlabs",
+    "summary": "CoreBlow plugin extension for Elevenlabs.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "elevenlabs"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/elevenlabs/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "elevenlabs-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 329,
+          "sha256": "4780d98f1611d21a77ad39dd0fc420fd7368310be33f6c627454af3aea69eed7",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 329,
+              "sha256": "4780d98f1611d21a77ad39dd0fc420fd7368310be33f6c627454af3aea69eed7"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/exa",
+    "kind": "plugin",
+    "name": "Exa",
+    "summary": "CoreBlow plugin extension for Exa.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "exa"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/exa/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "EXA_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "exa-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 818,
+          "sha256": "f1ef19b6689bce13204cb3ed89064df5a2a54960e2ca171b741b2c47ed9c42ba",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 818,
+              "sha256": "f1ef19b6689bce13204cb3ed89064df5a2a54960e2ca171b741b2c47ed9c42ba"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/fal",
+    "kind": "provider",
+    "name": "Fal",
+    "summary": "CoreBlow provider extension for Fal.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "fal"
+    ],
+    "capabilities": [
+      "fal provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/fal/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "FAL_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "fal-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 840,
+          "sha256": "273ef737e53a20a5be7f54a7584c54367128fdb39c60ffdda305aac0e8de19c2",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 840,
+              "sha256": "273ef737e53a20a5be7f54a7584c54367128fdb39c60ffdda305aac0e8de19c2"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/file-transfer",
+    "kind": "plugin",
+    "name": "File Transfer",
+    "summary": "Fetch, list, and write files on paired nodes via dedicated node commands. Bypasses bash stdout truncation by using base64 over node.invoke for binaries up to 16 MB.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "file",
+      "transfer"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/file-transfer/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "file-transfer-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1583,
+          "sha256": "855fe7f9efbbfa764c9b061543339f6ff50302e4e2ce9d20f088c84935825c98",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1583,
+              "sha256": "855fe7f9efbbfa764c9b061543339f6ff50302e4e2ce9d20f088c84935825c98"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/firecrawl",
+    "kind": "plugin",
+    "name": "Firecrawl",
+    "summary": "CoreBlow plugin extension for Firecrawl.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "firecrawl"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/firecrawl/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "FIRECRAWL_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "firecrawl-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1194,
+          "sha256": "6257d8860890443e2d3d63d10cacf2ea2903d7336296eacd1369d3a375490297",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1194,
+              "sha256": "6257d8860890443e2d3d63d10cacf2ea2903d7336296eacd1369d3a375490297"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/fireworks",
+    "kind": "provider",
+    "name": "Fireworks",
+    "summary": "CoreBlow provider extension for Fireworks.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "fireworks"
+    ],
+    "capabilities": [
+      "fireworks provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/fireworks/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "FIREWORKS_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "fireworks-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 833,
+          "sha256": "7f49c3b7173876e50b7c7ff6b2a8620565029aa99fa38211df0529c554e88fcf",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 833,
+              "sha256": "7f49c3b7173876e50b7c7ff6b2a8620565029aa99fa38211df0529c554e88fcf"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/gemini-auth",
+    "kind": "plugin",
+    "name": "Gemini Auth",
+    "summary": "CoreBlow plugin extension for Gemini Auth.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "gemini",
+      "auth"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/gemini-auth/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "gemini-auth-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 73,
+          "sha256": "1d2b886b312aa0cf5f39354e01791801a15e2a8d9faf5ffab4c107ff6d78eaaf",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 73,
+              "sha256": "1d2b886b312aa0cf5f39354e01791801a15e2a8d9faf5ffab4c107ff6d78eaaf"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/github-copilot",
+    "kind": "provider",
+    "name": "GitHub Copilot",
+    "summary": "CoreBlow provider extension for GitHub Copilot.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "github",
+      "copilot"
+    ],
+    "capabilities": [
+      "github-copilot provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/github-copilot/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "COPILOT_GITHUB_TOKEN",
+        "GH_TOKEN",
+        "GITHUB_TOKEN"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "github-copilot-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 677,
+          "sha256": "372c2a401dfcf33fa0f634cae6bbcc1c36c265e1612fadee1f0f308cf88cdf49",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 677,
+              "sha256": "372c2a401dfcf33fa0f634cae6bbcc1c36c265e1612fadee1f0f308cf88cdf49"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/google",
+    "kind": "provider",
+    "name": "Google",
+    "summary": "CoreBlow provider extension for Google.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "google"
+    ],
+    "capabilities": [
+      "google provider",
+      "google-gemini-cli provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/google/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "google-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 2177,
+          "sha256": "dc226c1f08c8e2b3e64f319a696e352285a9e50266b8e0ab4b1a676a075176fe",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 2177,
+              "sha256": "dc226c1f08c8e2b3e64f319a696e352285a9e50266b8e0ab4b1a676a075176fe"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/google-chat",
+    "kind": "plugin",
+    "name": "Google Chat",
+    "summary": "CoreBlow plugin extension for Google Chat.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "google",
+      "chat"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/google-chat/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "google-chat-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 73,
+          "sha256": "4e682643085decdd6a14fea529337a2531f2400cf834db72be092f5eb63cfd5a",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 73,
+              "sha256": "4e682643085decdd6a14fea529337a2531f2400cf834db72be092f5eb63cfd5a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/google-gemini-cli-auth",
+    "kind": "plugin",
+    "name": "Google Gemini CLI Auth",
+    "summary": "Google Gemini CLI authentication",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "google",
+      "gemini",
+      "cli"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/google-gemini-cli-auth/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "google-gemini-cli-auth-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 140,
+          "sha256": "962da1f8780d9658eef1303764ed6898f9f567db171484c4c48a0fbfd44e082a",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 140,
+              "sha256": "962da1f8780d9658eef1303764ed6898f9f567db171484c4c48a0fbfd44e082a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/google-meet",
+    "kind": "plugin",
+    "name": "Google Meet",
+    "summary": "Join Google Meet calls through Chrome or Twilio transports.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "google",
+      "meet"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/google-meet/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "google-meet-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 16175,
+          "sha256": "10258864cfbee77fee393a63edb98db4ca73622da0381b00f27c3a6d7ad9137a",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 16175,
+              "sha256": "10258864cfbee77fee393a63edb98db4ca73622da0381b00f27c3a6d7ad9137a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/googlechat",
+    "kind": "channel",
+    "name": "Googlechat",
+    "summary": "CoreBlow Google Chat channel plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "channel",
+      "googlechat"
+    ],
+    "capabilities": [
+      "googlechat channel"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow channel indexed from extensions/googlechat/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "googlechat-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 166,
+          "sha256": "2d0a481109865d6c8d2f14da57b02888a93cff5d515230f26b3b07166843febc",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 166,
+              "sha256": "2d0a481109865d6c8d2f14da57b02888a93cff5d515230f26b3b07166843febc"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/gradium",
+    "kind": "plugin",
+    "name": "Gradium Audio",
+    "summary": "Gradium audio synthesis and speech processing provider extension.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "gradium"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/gradium/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "gradium-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 290,
+          "sha256": "88254d67bd9f11b91e986df6096450f8b4a2f471999b38c73b50c4c016613a91",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 290,
+              "sha256": "88254d67bd9f11b91e986df6096450f8b4a2f471999b38c73b50c4c016613a91"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/groq",
+    "kind": "provider",
+    "name": "Groq",
+    "summary": "CoreBlow provider extension for Groq.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "groq"
+    ],
+    "capabilities": [
+      "groq provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/groq/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "GROQ_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "groq-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 334,
+          "sha256": "7008d4fca5b4619ba08669b9f52dd40508f6cbf54b3312fe6400f2d8a8bce04b",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 334,
+              "sha256": "7008d4fca5b4619ba08669b9f52dd40508f6cbf54b3312fe6400f2d8a8bce04b"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/huggingface",
+    "kind": "provider",
+    "name": "Hugging Face",
+    "summary": "CoreBlow provider extension for Hugging Face.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "huggingface"
+    ],
+    "capabilities": [
+      "huggingface provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/huggingface/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "HUGGINGFACE_HUB_TOKEN",
+        "HF_TOKEN"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "huggingface-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 847,
+          "sha256": "a41ac10d05a297e1c2f3d4d96784aa6dea38927c2eec3b754ecbc66047d9fec5",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 847,
+              "sha256": "a41ac10d05a297e1c2f3d4d96784aa6dea38927c2eec3b754ecbc66047d9fec5"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/image-generation-core",
+    "kind": "plugin",
+    "name": "Image Generation Core",
+    "summary": "CoreBlow plugin extension for Image Generation Core.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "image",
+      "generation",
+      "core"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/image-generation-core/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "image-generation-core-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 93,
+          "sha256": "8f5f884c81c7ebc3f6b0650410ad3f422aae38b470610b3a744df7e8b3c7ede9",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 93,
+              "sha256": "8f5f884c81c7ebc3f6b0650410ad3f422aae38b470610b3a744df7e8b3c7ede9"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/imessage",
+    "kind": "channel",
+    "name": "iMessage",
+    "summary": "CoreBlow iMessage channel plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "channel",
+      "imessage"
+    ],
+    "capabilities": [
+      "imessage channel"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow channel indexed from extensions/imessage/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "imessage-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 162,
+          "sha256": "d980b5329522e2075cf5e2b6221e3e7c1b167fc9f58913c14281c15d916df5ca",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 162,
+              "sha256": "d980b5329522e2075cf5e2b6221e3e7c1b167fc9f58913c14281c15d916df5ca"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/inworld",
+    "kind": "plugin",
+    "name": "Inworld Speech",
+    "summary": "Inworld AI character speech and TTS provider extension.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "inworld"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/inworld/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "inworld-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 281,
+          "sha256": "0391f96e5581c3347a405e562ce6ce73f477284d3d92c9b39755a9c4dbd7ef1d",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 281,
+              "sha256": "0391f96e5581c3347a405e562ce6ce73f477284d3d92c9b39755a9c4dbd7ef1d"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/kilocode",
+    "kind": "provider",
+    "name": "Kilocode",
+    "summary": "CoreBlow provider extension for Kilocode.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "kilocode"
+    ],
+    "capabilities": [
+      "kilocode provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/kilocode/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "KILOCODE_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "kilocode-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 800,
+          "sha256": "99d103418d2212ec6827789f0af81b91e727506bf24b42ff5fdb22f3022028b5",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 800,
+              "sha256": "99d103418d2212ec6827789f0af81b91e727506bf24b42ff5fdb22f3022028b5"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/kimi-coding",
+    "kind": "provider",
+    "name": "Kimi Coding",
+    "summary": "CoreBlow provider extension for Kimi Coding.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "kimi",
+      "coding"
+    ],
+    "capabilities": [
+      "kimi provider",
+      "kimi-coding provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/kimi-coding/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "KIMI_API_KEY",
+        "KIMICODE_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "kimi-coding-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 868,
+          "sha256": "13a258a21f0a20840a8b74424f029803802a18d399dd501cd12add8fb5b9000a",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 868,
+              "sha256": "13a258a21f0a20840a8b74424f029803802a18d399dd501cd12add8fb5b9000a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/link-understanding",
+    "kind": "plugin",
+    "name": "Link Understanding",
+    "summary": "CoreBlow plugin extension for Link Understanding.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "link",
+      "understanding"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/link-understanding/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "link-understanding-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 87,
+          "sha256": "296f75f0f58555512bd37f49ded4e38fef2fd406627c6f57f82c0e00894b11f1",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 87,
+              "sha256": "296f75f0f58555512bd37f49ded4e38fef2fd406627c6f57f82c0e00894b11f1"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/litellm",
+    "kind": "provider",
+    "name": "Litellm",
+    "summary": "CoreBlow provider extension for Litellm.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "litellm"
+    ],
+    "capabilities": [
+      "litellm provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/litellm/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "LITELLM_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "litellm-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 787,
+          "sha256": "3122f034e6feff97d4b9c7cf131e8f76a93c76ef172772d425eddbc2a5875ffd",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 787,
+              "sha256": "3122f034e6feff97d4b9c7cf131e8f76a93c76ef172772d425eddbc2a5875ffd"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/llm-task",
+    "kind": "plugin",
+    "name": "LLM Task",
+    "summary": "Generic JSON-only LLM tool for structured tasks callable from workflows.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "llm",
+      "task"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/llm-task/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "llm-task-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 741,
+          "sha256": "7fa51ad94571bfa3111c8ce121b8564850b9638e9da14c1e42a13154de56b5ac",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 741,
+              "sha256": "7fa51ad94571bfa3111c8ce121b8564850b9638e9da14c1e42a13154de56b5ac"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/lmstudio",
+    "kind": "provider",
+    "name": "Lmstudio",
+    "summary": "CoreBlow LM Studio provider plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.6.5",
+    "tags": [
+      "bundled",
+      "provider",
+      "lmstudio"
+    ],
+    "capabilities": [
+      "lmstudio provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/lmstudio/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "LM_API_TOKEN"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.6.5",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "lmstudio-2026.6.5.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 604,
+          "sha256": "7c9ee150b6329504b8951ac2daad3fae2a37014891d698e4bfcee08a1ec9782d",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 604,
+              "sha256": "7c9ee150b6329504b8951ac2daad3fae2a37014891d698e4bfcee08a1ec9782d"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/media-understanding-core",
+    "kind": "plugin",
+    "name": "Media Understanding Core",
+    "summary": "CoreBlow plugin extension for Media Understanding Core.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "media",
+      "understanding",
+      "core"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/media-understanding-core/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "media-understanding-core-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 99,
+          "sha256": "f4a195c75451ea99e6c25b72fe60c0b188a911c2ac6469725458cbe2faf1ad89",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 99,
+              "sha256": "f4a195c75451ea99e6c25b72fe60c0b188a911c2ac6469725458cbe2faf1ad89"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/memory-core",
+    "kind": "plugin",
+    "name": "Memory Core",
+    "summary": "CoreBlow core memory search plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "memory",
+      "core"
+    ],
+    "capabilities": [
+      "memory"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/memory-core/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "memory-core-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 149,
+          "sha256": "1f700aaa256e8473e391527ea03c79ae23fe611200a63a8726fad127620821e5",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 149,
+              "sha256": "1f700aaa256e8473e391527ea03c79ae23fe611200a63a8726fad127620821e5"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/memory-lancedb",
+    "kind": "plugin",
+    "name": "Memory Lancedb",
+    "summary": "CoreBlow LanceDB-backed long-term memory plugin with auto-recall/capture",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "memory",
+      "lancedb"
+    ],
+    "capabilities": [
+      "memory"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/memory-lancedb/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "memory-lancedb-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 3967,
+          "sha256": "8d538a15a97d7c77a48349a4a6b60611bb55ab7e5e476bd0530ae68abb6a72b3",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 3967,
+              "sha256": "8d538a15a97d7c77a48349a4a6b60611bb55ab7e5e476bd0530ae68abb6a72b3"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/memory-wiki",
+    "kind": "plugin",
+    "name": "Memory Wiki",
+    "summary": "Persistent wiki compiler and Obsidian-friendly knowledge vault for CoreBlow.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "memory",
+      "wiki"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/memory-wiki/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "memory-wiki-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 5258,
+          "sha256": "32f4e0f264df84902d3b6a361584a3aa1cfed234f5c3f39f8f0cfea3898d49ea",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 5258,
+              "sha256": "32f4e0f264df84902d3b6a361584a3aa1cfed234f5c3f39f8f0cfea3898d49ea"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/microsoft",
+    "kind": "plugin",
+    "name": "Microsoft",
+    "summary": "CoreBlow plugin extension for Microsoft.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "microsoft"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/microsoft/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "microsoft-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 198,
+          "sha256": "ba66ccee115889be0f2b198083f3711531ae83bb9cc27f38811a6cb70fc6e062",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 198,
+              "sha256": "ba66ccee115889be0f2b198083f3711531ae83bb9cc27f38811a6cb70fc6e062"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/microsoft-foundry",
+    "kind": "provider",
+    "name": "Microsoft Foundry",
+    "summary": "CoreBlow provider extension for Microsoft Foundry.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "microsoft",
+      "foundry"
+    ],
+    "capabilities": [
+      "microsoft-foundry provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/microsoft-foundry/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "AZURE_OPENAI_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "microsoft-foundry-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1064,
+          "sha256": "1fbfb7ed1028aa6c94ab76c8fc17e2e0d3f66d70a2467650723b52ac8a8d0682",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1064,
+              "sha256": "1fbfb7ed1028aa6c94ab76c8fc17e2e0d3f66d70a2467650723b52ac8a8d0682"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/migrate-claude",
+    "kind": "plugin",
+    "name": "Claude Migration",
+    "summary": "Imports Claude Code and Claude Desktop instructions, MCP servers, skills, and safe configuration into CoreBlow.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "migrate",
+      "claude"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/migrate-claude/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "migrate-claude-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 399,
+          "sha256": "b26c28370bf3db0fdc5229c94af62e9f34d484ccee86935ec6ee113b601f353d",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 399,
+              "sha256": "b26c28370bf3db0fdc5229c94af62e9f34d484ccee86935ec6ee113b601f353d"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/migrate-hermes",
+    "kind": "plugin",
+    "name": "Hermes Migration",
+    "summary": "Imports Hermes configuration, memories, skills, and supported credentials into CoreBlow.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "migrate",
+      "hermes"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/migrate-hermes/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "migrate-hermes-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 376,
+          "sha256": "92a226f4843bfd32153ea38f6c19a4b3f16e65bd0520ce142755aa5b377b2f99",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 376,
+              "sha256": "92a226f4843bfd32153ea38f6c19a4b3f16e65bd0520ce142755aa5b377b2f99"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/minimax",
+    "kind": "provider",
+    "name": "MiniMax",
+    "summary": "CoreBlow provider extension for MiniMax.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "minimax"
+    ],
+    "capabilities": [
+      "minimax provider",
+      "minimax-portal provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/minimax/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "MINIMAX_API_KEY",
+        "MINIMAX_OAUTH_TOKEN"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "minimax-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 2754,
+          "sha256": "9bad57fdf8bcb0775af7d9dc46f47585daa769a5f8408c519d087b345259378e",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 2754,
+              "sha256": "9bad57fdf8bcb0775af7d9dc46f47585daa769a5f8408c519d087b345259378e"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/minimax-auth",
+    "kind": "plugin",
+    "name": "Minimax Auth",
+    "summary": "CoreBlow plugin extension for Minimax Auth.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "minimax",
+      "auth"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/minimax-auth/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "minimax-auth-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 75,
+          "sha256": "1aee0720fd2faaae6e911eea35e36dcf38015fa8a8f5fe7f2440a089bafdc18c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 75,
+              "sha256": "1aee0720fd2faaae6e911eea35e36dcf38015fa8a8f5fe7f2440a089bafdc18c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/minimax-portal-auth",
+    "kind": "plugin",
+    "name": "MiniMax Portal Auth",
+    "summary": "Minimax portal authentication",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "minimax",
+      "portal",
+      "auth"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/minimax-portal-auth/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "minimax-portal-auth-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 137,
+          "sha256": "b8032f5cad54dde728f9ffcb752d88f5800cbe6cd60c4b32dc39a9a8c10b4a62",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 137,
+              "sha256": "b8032f5cad54dde728f9ffcb752d88f5800cbe6cd60c4b32dc39a9a8c10b4a62"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/mistral",
+    "kind": "provider",
+    "name": "Mistral",
+    "summary": "CoreBlow provider extension for Mistral.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "mistral"
+    ],
+    "capabilities": [
+      "mistral provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/mistral/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "MISTRAL_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "mistral-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 780,
+          "sha256": "f04bf3cfa4e6c0ed0872052265dc9721da145086d7b678d3aec482df6eedfb37",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 780,
+              "sha256": "f04bf3cfa4e6c0ed0872052265dc9721da145086d7b678d3aec482df6eedfb37"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/modelstudio",
+    "kind": "provider",
+    "name": "Modelstudio",
+    "summary": "CoreBlow provider extension for Modelstudio.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "modelstudio"
+    ],
+    "capabilities": [
+      "modelstudio provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/modelstudio/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "MODELSTUDIO_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "modelstudio-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 2869,
+          "sha256": "821262251b7be5683417c2c6f1718523bc477af042a09d5eff052156eff2064b",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 2869,
+              "sha256": "821262251b7be5683417c2c6f1718523bc477af042a09d5eff052156eff2064b"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/moonshot",
+    "kind": "provider",
+    "name": "Moonshot",
+    "summary": "CoreBlow provider extension for Moonshot.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "moonshot"
+    ],
+    "capabilities": [
+      "moonshot provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/moonshot/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "MOONSHOT_API_KEY",
+        "KIMI_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "moonshot-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 2276,
+          "sha256": "aa16274803ef01ea3d2fb78b8ece3133606a58429fc64d528a4662d17a1e1577",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 2276,
+              "sha256": "aa16274803ef01ea3d2fb78b8ece3133606a58429fc64d528a4662d17a1e1577"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/mqtt",
+    "kind": "plugin",
+    "name": "Mqtt",
+    "summary": "CoreBlow plugin extension for Mqtt.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "mqtt"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/mqtt/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "mqtt-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 59,
+          "sha256": "e8738b7d879010b2e028a5b3f08695932cf84541a7fb3e1c041c70a5cdbf947f",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 59,
+              "sha256": "e8738b7d879010b2e028a5b3f08695932cf84541a7fb3e1c041c70a5cdbf947f"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/nvidia",
+    "kind": "provider",
+    "name": "NVIDIA",
+    "summary": "CoreBlow provider extension for NVIDIA.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "nvidia"
+    ],
+    "capabilities": [
+      "nvidia provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/nvidia/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "NVIDIA_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "nvidia-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 2799,
+          "sha256": "b0d63bf4725714e6add82b4f54a4ba8f1791788bc8df9fae38581d518e7e130c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 2799,
+              "sha256": "b0d63bf4725714e6add82b4f54a4ba8f1791788bc8df9fae38581d518e7e130c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/oc-path",
+    "kind": "plugin",
+    "name": "OC Path",
+    "summary": "Adds the coreblow path CLI for oc:// workspace file addressing.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "oc",
+      "path"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/oc-path/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "oc-path-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 449,
+          "sha256": "e4841b026a0fa576edcd804007cad7dcf91e546ef206e9e30c3fa5644c4099bc",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 449,
+              "sha256": "e4841b026a0fa576edcd804007cad7dcf91e546ef206e9e30c3fa5644c4099bc"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/ollama",
+    "kind": "provider",
+    "name": "Ollama",
+    "summary": "CoreBlow provider extension for Ollama.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "ollama"
+    ],
+    "capabilities": [
+      "ollama provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/ollama/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "OLLAMA_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "ollama-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 577,
+          "sha256": "86f462156d2303dd1811737c871b2e8cb8ad054db88451a58f5ce81bb32fd5e9",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 577,
+              "sha256": "86f462156d2303dd1811737c871b2e8cb8ad054db88451a58f5ce81bb32fd5e9"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/open-prose",
+    "kind": "plugin",
+    "name": "OpenProse",
+    "summary": "OpenProse VM skill pack with a /prose slash command.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "open",
+      "prose"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/open-prose/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "open-prose-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 224,
+          "sha256": "dc6e6e2bd10d921e542c534a9f729490e04ee7f9b38a378f6f81929cd6391d09",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 224,
+              "sha256": "dc6e6e2bd10d921e542c534a9f729490e04ee7f9b38a378f6f81929cd6391d09"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/openai",
+    "kind": "provider",
+    "name": "OpenAI",
+    "summary": "CoreBlow provider extension for OpenAI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "openai"
+    ],
+    "capabilities": [
+      "openai provider",
+      "openai-codex provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/openai/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "OPENAI_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "openai-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1230,
+          "sha256": "4b1eae3edcfb79a81cee604eb4135ce378c530f0eafa84404a97831d096f7051",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1230,
+              "sha256": "4b1eae3edcfb79a81cee604eb4135ce378c530f0eafa84404a97831d096f7051"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/opencode",
+    "kind": "provider",
+    "name": "Opencode",
+    "summary": "CoreBlow provider extension for Opencode.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "opencode"
+    ],
+    "capabilities": [
+      "opencode provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/opencode/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "OPENCODE_API_KEY",
+        "OPENCODE_ZEN_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "opencode-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 793,
+          "sha256": "0c1d3fad899fff16f016ce9af101616ff711b2bfe4d0f8cf8cab3dc646250ffa",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 793,
+              "sha256": "0c1d3fad899fff16f016ce9af101616ff711b2bfe4d0f8cf8cab3dc646250ffa"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/opencode-go",
+    "kind": "provider",
+    "name": "Opencode Go",
+    "summary": "CoreBlow provider extension for Opencode Go.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "opencode",
+      "go"
+    ],
+    "capabilities": [
+      "opencode-go provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/opencode-go/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "OPENCODE_API_KEY",
+        "OPENCODE_ZEN_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "opencode-go-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 799,
+          "sha256": "536159863f7f3b2fe80e770306f994ccf366734760ab70a30bb81ffb91dee195",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 799,
+              "sha256": "536159863f7f3b2fe80e770306f994ccf366734760ab70a30bb81ffb91dee195"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/openrouter",
+    "kind": "provider",
+    "name": "OpenRouter",
+    "summary": "CoreBlow provider extension for OpenRouter.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "openrouter"
+    ],
+    "capabilities": [
+      "openrouter provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/openrouter/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "OPENROUTER_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "openrouter-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 879,
+          "sha256": "22f6a94ca3dafa164b8072b22b7927f7a6be84ebfeceed5bbb0e2182545bd33d",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 879,
+              "sha256": "22f6a94ca3dafa164b8072b22b7927f7a6be84ebfeceed5bbb0e2182545bd33d"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/openshell",
+    "kind": "plugin",
+    "name": "OpenShell Sandbox",
+    "summary": "Sandbox backend powered by OpenShell with mirrored local workspaces and SSH-based command execution.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "openshell"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/openshell/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "openshell-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 3106,
+          "sha256": "a5c3e75ca3e47a32ac09d3efb4ee1dc3eae95a0e86df7246f7e73a84e9541717",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 3106,
+              "sha256": "a5c3e75ca3e47a32ac09d3efb4ee1dc3eae95a0e86df7246f7e73a84e9541717"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/perplexity",
+    "kind": "plugin",
+    "name": "Perplexity",
+    "summary": "CoreBlow plugin extension for Perplexity.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "perplexity"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/perplexity/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "PERPLEXITY_API_KEY",
+        "OPENROUTER_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "perplexity-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1287,
+          "sha256": "f7bba29351f69cf0c1a17d275864e70cbfc949da1754101cafaf46ca3d1917de",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1287,
+              "sha256": "f7bba29351f69cf0c1a17d275864e70cbfc949da1754101cafaf46ca3d1917de"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/phone-control",
+    "kind": "plugin",
+    "name": "Phone Control",
+    "summary": "Arm/disarm high-risk phone node commands (camera/screen/writes) with an optional auto-expiry.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "phone",
+      "control"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/phone-control/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "phone-control-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 300,
+          "sha256": "073b429aeb501112129a4a45625e0c4f7cee0cd044c26d2f4286ee5afbf25d35",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 300,
+              "sha256": "073b429aeb501112129a4a45625e0c4f7cee0cd044c26d2f4286ee5afbf25d35"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/qianfan",
+    "kind": "provider",
+    "name": "Qianfan",
+    "summary": "CoreBlow provider extension for Qianfan.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "qianfan"
+    ],
+    "capabilities": [
+      "qianfan provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/qianfan/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "QIANFAN_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "qianfan-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 696,
+          "sha256": "c46fbe51ee30e7f202637941f0e0cbf02847490873643b68c82d70ccef5cc682",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 696,
+              "sha256": "c46fbe51ee30e7f202637941f0e0cbf02847490873643b68c82d70ccef5cc682"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/qwen",
+    "kind": "provider",
+    "name": "Qwen",
+    "summary": "CoreBlow Qwen Cloud provider plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.6.4",
+    "tags": [
+      "bundled",
+      "provider",
+      "qwen"
+    ],
+    "capabilities": [
+      "qwen provider",
+      "qwencloud provider",
+      "dashscope provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/qwen/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "QWEN_API_KEY",
+        "MODELSTUDIO_API_KEY",
+        "DASHSCOPE_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.6.4",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "qwen-2026.6.4.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 4154,
+          "sha256": "7d349ab13d1b66156f52bcf379b51f94ba2f942f7a59ed31d54958d484f3ccad",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 4154,
+              "sha256": "7d349ab13d1b66156f52bcf379b51f94ba2f942f7a59ed31d54958d484f3ccad"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/qwen-auth",
+    "kind": "plugin",
+    "name": "Qwen Auth",
+    "summary": "CoreBlow plugin extension for Qwen Auth.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "qwen",
+      "auth"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/qwen-auth/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "qwen-auth-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 69,
+          "sha256": "397293f10d43fdd8f73b439a22c4232b26077067359270addb76b00c5ee0f0d5",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 69,
+              "sha256": "397293f10d43fdd8f73b439a22c4232b26077067359270addb76b00c5ee0f0d5"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/qwen-portal-auth",
+    "kind": "plugin",
+    "name": "Qwen Portal Auth",
+    "summary": "Qwen portal authentication",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "qwen",
+      "portal",
+      "auth"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/qwen-portal-auth/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "qwen-portal-auth-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 134,
+          "sha256": "14859c4fc9e7c85e6dc1a6b8e735f4798be1d6752dc6773d4300f7ce5f22e29c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 134,
+              "sha256": "14859c4fc9e7c85e6dc1a6b8e735f4798be1d6752dc6773d4300f7ce5f22e29c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/runway",
+    "kind": "plugin",
+    "name": "Runway Video Generation",
+    "summary": "Runway Gen-2 / Gen-3 video generation provider extension.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "runway"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/runway/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "runway-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 291,
+          "sha256": "9bc2068e1748a6a3f4540c6903c1872736c21bfffcc1161deb10795af9a02841",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 291,
+              "sha256": "9bc2068e1748a6a3f4540c6903c1872736c21bfffcc1161deb10795af9a02841"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/searxng",
+    "kind": "plugin",
+    "name": "Searxng",
+    "summary": "CoreBlow plugin extension for Searxng.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "searxng"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/searxng/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "searxng-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1141,
+          "sha256": "1870f1133b5090e746c1507328755b5972e69bca59c7de72c5285ea18f514d3b",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1141,
+              "sha256": "1870f1133b5090e746c1507328755b5972e69bca59c7de72c5285ea18f514d3b"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/senseaudio",
+    "kind": "plugin",
+    "name": "SenseAudio Understanding",
+    "summary": "Audio intelligence and acoustic perception understanding provider extension.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "senseaudio"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/senseaudio/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "senseaudio-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 315,
+          "sha256": "72879f8a5ff875e77438cd38d76fa163656d22b8ab5b257a4d92221abc480511",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 315,
+              "sha256": "72879f8a5ff875e77438cd38d76fa163656d22b8ab5b257a4d92221abc480511"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/sglang",
+    "kind": "provider",
+    "name": "Sglang",
+    "summary": "CoreBlow provider extension for Sglang.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "sglang"
+    ],
+    "capabilities": [
+      "sglang provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/sglang/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "SGLANG_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "sglang-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 588,
+          "sha256": "e080458282bcd786df67dde99e9644d1302d779cbaf533d9efdc358b76367f64",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 588,
+              "sha256": "e080458282bcd786df67dde99e9644d1302d779cbaf533d9efdc358b76367f64"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/signal",
+    "kind": "channel",
+    "name": "Signal",
+    "summary": "CoreBlow Signal channel plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "channel",
+      "signal"
+    ],
+    "capabilities": [
+      "signal channel"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow channel indexed from extensions/signal/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "signal-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 158,
+          "sha256": "7bee12d0e8cfa4dd8de2ef0ea1404e45a65274bbb8e0901b4536102cd3d45eeb",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 158,
+              "sha256": "7bee12d0e8cfa4dd8de2ef0ea1404e45a65274bbb8e0901b4536102cd3d45eeb"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/skill-workshop",
+    "kind": "plugin",
+    "name": "Skill Workshop",
+    "summary": "Captures repeatable workflows as workspace skills, with pending review, safe writes, and skill prompt refresh.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "skill",
+      "workshop"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/skill-workshop/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "skill-workshop-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 2106,
+          "sha256": "93148f4378b0931547e353838eb068a52db8a8b7f947d63e0767cd1cd592258a",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 2106,
+              "sha256": "93148f4378b0931547e353838eb068a52db8a8b7f947d63e0767cd1cd592258a"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/slack",
+    "kind": "channel",
+    "name": "Slack",
+    "summary": "CoreBlow Slack channel plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "channel",
+      "slack"
+    ],
+    "capabilities": [
+      "slack channel"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow channel indexed from extensions/slack/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "slack-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 156,
+          "sha256": "79c62207d41494a2c368eca7e1c3749f41283c8c94c486319e23365e0b3bbb5e",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 156,
+              "sha256": "79c62207d41494a2c368eca7e1c3749f41283c8c94c486319e23365e0b3bbb5e"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/speech-core",
+    "kind": "plugin",
+    "name": "Speech Core",
+    "summary": "CoreBlow speech runtime package",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "speech",
+      "core"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/speech-core/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "speech-core-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 73,
+          "sha256": "a631a193db0088e923d011322c888e6036b768ce543b5935121ed467530b732f",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 73,
+              "sha256": "a631a193db0088e923d011322c888e6036b768ce543b5935121ed467530b732f"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/stepfun",
+    "kind": "provider",
+    "name": "Stepfun",
+    "summary": "CoreBlow provider extension for Stepfun.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "stepfun"
+    ],
+    "capabilities": [
+      "stepfun provider",
+      "stepfun-plan provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/stepfun/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "stepfun-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 4504,
+          "sha256": "fd93fe411e52547fc1b619d8ab7bc4e45b8443b5b4dc64027fd4c7494912f490",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 4504,
+              "sha256": "fd93fe411e52547fc1b619d8ab7bc4e45b8443b5b4dc64027fd4c7494912f490"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/synthetic",
+    "kind": "provider",
+    "name": "Synthetic",
+    "summary": "CoreBlow provider extension for Synthetic.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "synthetic"
+    ],
+    "capabilities": [
+      "synthetic provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/synthetic/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "SYNTHETIC_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "synthetic-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 749,
+          "sha256": "d5c30c363d27082532b4b2a30bd5963f2cd0129d493b827413460ea877087f53",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 749,
+              "sha256": "d5c30c363d27082532b4b2a30bd5963f2cd0129d493b827413460ea877087f53"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/talk-voice",
+    "kind": "plugin",
+    "name": "Talk Voice",
+    "summary": "Manage Talk voice selection (list/set).",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "talk",
+      "voice"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/talk-voice/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "talk-voice-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 240,
+          "sha256": "6dc638248949c43ed2b94ec61e06e929244e678ec976192e9af166fd79c9e439",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 240,
+              "sha256": "6dc638248949c43ed2b94ec61e06e929244e678ec976192e9af166fd79c9e439"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/tavily",
+    "kind": "plugin",
+    "name": "Tavily",
+    "summary": "CoreBlow plugin extension for Tavily.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "tavily"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/tavily/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "TAVILY_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "tavily-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1144,
+          "sha256": "67891d43d4ebff823376033adbe3e44cdb97c63fe52193bc93c311cd79562fa7",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1144,
+              "sha256": "67891d43d4ebff823376033adbe3e44cdb97c63fe52193bc93c311cd79562fa7"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/telegram",
+    "kind": "channel",
+    "name": "Telegram",
+    "summary": "CoreBlow Telegram channel plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "channel",
+      "telegram"
+    ],
+    "capabilities": [
+      "telegram channel"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow channel indexed from extensions/telegram/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "telegram-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 162,
+          "sha256": "b69527b314f69ffa416a2ecde5c741226c84830d3bc4a0cdedd5ba02759e8864",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 162,
+              "sha256": "b69527b314f69ffa416a2ecde5c741226c84830d3bc4a0cdedd5ba02759e8864"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/tencent",
+    "kind": "provider",
+    "name": "Tencent",
+    "summary": "CoreBlow provider extension for Tencent.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "tencent"
+    ],
+    "capabilities": [
+      "tencent-tokenhub provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/tencent/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "TOKENHUB_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "tencent-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1680,
+          "sha256": "70c7e5461a2268a8ffb835e4337269503cde04a91368744bc92a1b925631fa89",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1680,
+              "sha256": "70c7e5461a2268a8ffb835e4337269503cde04a91368744bc92a1b925631fa89"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/thread-ownership",
+    "kind": "plugin",
+    "name": "Thread Ownership",
+    "summary": "Prevents multiple agents from responding in the same Slack thread. Uses HTTP calls to the slack-forwarder ownership API.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "thread",
+      "ownership"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/thread-ownership/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "thread-ownership-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 800,
+          "sha256": "af868b9909a5e45b487d55387b359246147ec2d6ef6737585dad14ecdbd3b155",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 800,
+              "sha256": "af868b9909a5e45b487d55387b359246147ec2d6ef6737585dad14ecdbd3b155"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/together",
+    "kind": "provider",
+    "name": "Together",
+    "summary": "CoreBlow provider extension for Together.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "together"
+    ],
+    "capabilities": [
+      "together provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/together/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "TOGETHER_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "together-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 718,
+          "sha256": "db828f0efb392850bb7b89f7212322f612a1f8498925af3ff2c259c2b7d7d630",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 718,
+              "sha256": "db828f0efb392850bb7b89f7212322f612a1f8498925af3ff2c259c2b7d7d630"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/tokenjuice",
+    "kind": "plugin",
+    "name": "tokenjuice",
+    "summary": "Compacts exec and bash tool results with tokenjuice reducers.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "tokenjuice"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/tokenjuice/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "tokenjuice-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 369,
+          "sha256": "48244d67406b7ea708353ccbd6ef9d80805ea81b1f00595317cdd9a629be4cb4",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 369,
+              "sha256": "48244d67406b7ea708353ccbd6ef9d80805ea81b1f00595317cdd9a629be4cb4"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/tts",
+    "kind": "plugin",
+    "name": "Tts",
+    "summary": "CoreBlow plugin extension for Tts.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "tts"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/tts/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "tts-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 57,
+          "sha256": "3ca95e96309a3271030034000a33b5ce6303a0adca9396acfa5e87f26ccae58c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 57,
+              "sha256": "3ca95e96309a3271030034000a33b5ce6303a0adca9396acfa5e87f26ccae58c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/tts-local-cli",
+    "kind": "plugin",
+    "name": "TTS Local CLI",
+    "summary": "CoreBlow plugin extension for TTS Local CLI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "tts",
+      "local",
+      "cli"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/tts-local-cli/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "tts-local-cli-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 275,
+          "sha256": "2cab195efad1fffce62150c199255134cd6045884c994ef154d904b1daa3b7b6",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 275,
+              "sha256": "2cab195efad1fffce62150c199255134cd6045884c994ef154d904b1daa3b7b6"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/venice",
+    "kind": "provider",
+    "name": "Venice",
+    "summary": "CoreBlow provider extension for Venice.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "venice"
+    ],
+    "capabilities": [
+      "venice provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/venice/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "VENICE_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "venice-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 717,
+          "sha256": "4aec461af08054634dafa79868852722a0cf85a90599ec853341a7a47af9ee0e",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 717,
+              "sha256": "4aec461af08054634dafa79868852722a0cf85a90599ec853341a7a47af9ee0e"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/vercel-ai-gateway",
+    "kind": "provider",
+    "name": "Vercel AI Gateway",
+    "summary": "CoreBlow provider extension for Vercel AI Gateway.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "vercel",
+      "ai",
+      "gateway"
+    ],
+    "capabilities": [
+      "vercel-ai-gateway provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/vercel-ai-gateway/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "AI_GATEWAY_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "vercel-ai-gateway-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 783,
+          "sha256": "ca0c4f0f8eee4ca861d05b7518ea79d6dbf2875ae698528c419bbb90f46aee71",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 783,
+              "sha256": "ca0c4f0f8eee4ca861d05b7518ea79d6dbf2875ae698528c419bbb90f46aee71"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/video-generation-core",
+    "kind": "plugin",
+    "name": "Video Generation Core",
+    "summary": "CoreBlow video generation runtime package",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "video",
+      "generation",
+      "core"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/video-generation-core/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "video-generation-core-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 93,
+          "sha256": "c58999d46150e0e3cdde191973613b3584fd678463bb522d23b876927dca3f91",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 93,
+              "sha256": "c58999d46150e0e3cdde191973613b3584fd678463bb522d23b876927dca3f91"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/vllm",
+    "kind": "provider",
+    "name": "vLLM",
+    "summary": "CoreBlow provider extension for vLLM.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "vllm"
+    ],
+    "capabilities": [
+      "vllm provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/vllm/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "VLLM_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "vllm-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 583,
+          "sha256": "1ee1b327bb69affe6a46f9b559ae30f6a3269acf16b1095ffa5e3bf2c8b3fc61",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 583,
+              "sha256": "1ee1b327bb69affe6a46f9b559ae30f6a3269acf16b1095ffa5e3bf2c8b3fc61"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/voice-call",
+    "kind": "plugin",
+    "name": "Voice Call",
+    "summary": "WebRTC voice call integration",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "voice",
+      "call"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/voice-call/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "voice-call-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 15349,
+          "sha256": "bcce39660e8c4af04d6bf8a789fea1397b0234b438d23e381c0d91eeb910243c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 15349,
+              "sha256": "bcce39660e8c4af04d6bf8a789fea1397b0234b438d23e381c0d91eeb910243c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/volcengine",
+    "kind": "provider",
+    "name": "Volcengine",
+    "summary": "CoreBlow provider extension for Volcengine.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "volcengine"
+    ],
+    "capabilities": [
+      "volcengine provider",
+      "volcengine-plan provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/volcengine/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "VOLCANO_ENGINE_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "volcengine-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1250,
+          "sha256": "779583d134c7625a8204b94495d512f0ee70428e76f2bc57fed4309dfc57d360",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1250,
+              "sha256": "779583d134c7625a8204b94495d512f0ee70428e76f2bc57fed4309dfc57d360"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/vydra",
+    "kind": "provider",
+    "name": "Vydra",
+    "summary": "CoreBlow Vydra media provider plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "provider",
+      "vydra"
+    ],
+    "capabilities": [
+      "vydra provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/vydra/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "VYDRA_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "vydra-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 902,
+          "sha256": "031a0d8410c6528b0b0c70ccbd78920cffe5428e18ff28221781478079a1f28e",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 902,
+              "sha256": "031a0d8410c6528b0b0c70ccbd78920cffe5428e18ff28221781478079a1f28e"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/webhooks",
+    "kind": "plugin",
+    "name": "Webhooks",
+    "summary": "Authenticated inbound webhooks that bind external automation to CoreBlow TaskFlows.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "2026.5.17",
+    "tags": [
+      "bundled",
+      "plugin",
+      "webhooks"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/webhooks/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "2026.5.17",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "webhooks-2026.5.17.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1441,
+          "sha256": "88f614ef8ebef76ed4f377e824580ca05172addab3daf7e23277d44f5b6758ec",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1441,
+              "sha256": "88f614ef8ebef76ed4f377e824580ca05172addab3daf7e23277d44f5b6758ec"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/whatsapp",
+    "kind": "channel",
+    "name": "WhatsApp",
+    "summary": "CoreBlow WhatsApp channel plugin",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "channel",
+      "whatsapp"
+    ],
+    "capabilities": [
+      "whatsapp channel"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow channel indexed from extensions/whatsapp/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "whatsapp-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 162,
+          "sha256": "809aa4c72b61bf5d5b5320328b7f640bd92fd76bddcd70ff0c6e0eed8e5dd63c",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 162,
+              "sha256": "809aa4c72b61bf5d5b5320328b7f640bd92fd76bddcd70ff0c6e0eed8e5dd63c"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/workflow-shell",
+    "kind": "plugin",
+    "name": "Workflow Shell",
+    "summary": "Typed workflow tool with resumable approvals.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "0.1.0",
+    "tags": [
+      "bundled",
+      "plugin",
+      "workflow",
+      "shell"
+    ],
+    "capabilities": [
+      "gateway extension"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow plugin indexed from extensions/workflow-shell/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ]
+    },
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "workflow-shell-0.1.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 226,
+          "sha256": "d18f735b49c3cc7425135bff18cf0d5b49b2d0bd68bdd6cbf89682f587828193",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 226,
+              "sha256": "d18f735b49c3cc7425135bff18cf0d5b49b2d0bd68bdd6cbf89682f587828193"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/xai",
+    "kind": "provider",
+    "name": "xAI",
+    "summary": "CoreBlow provider extension for xAI.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "xai"
+    ],
+    "capabilities": [
+      "xai provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/xai/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "XAI_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "xai-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 1670,
+          "sha256": "0d85eebe35cb03b3c3e546bb487eefea14ed6245e67300361b9a3ca7b17c8131",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 1670,
+              "sha256": "0d85eebe35cb03b3c3e546bb487eefea14ed6245e67300361b9a3ca7b17c8131"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/xiaomi",
+    "kind": "provider",
+    "name": "Xiaomi",
+    "summary": "CoreBlow provider extension for Xiaomi.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "xiaomi"
+    ],
+    "capabilities": [
+      "xiaomi provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/xiaomi/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "XIAOMI_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "xiaomi-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 683,
+          "sha256": "f83d852843ace007eebf79bdb64b8a338103f0894d8af014dff70683688f28c7",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 683,
+              "sha256": "f83d852843ace007eebf79bdb64b8a338103f0894d8af014dff70683688f28c7"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "@coreblow/zai",
+    "kind": "provider",
+    "name": "Zai",
+    "summary": "CoreBlow provider extension for Zai.",
+    "source": "https://github.com/coreblow/coreblow",
+    "homepage": "https://coreblow.com/corehub",
+    "version": "1.0.0",
+    "tags": [
+      "bundled",
+      "provider",
+      "zai"
+    ],
+    "capabilities": [
+      "zai provider"
+    ],
+    "publisher": {
+      "handle": "coreblow",
+      "displayName": "CoreBlow",
+      "url": "https://github.com/coreblow",
+      "verified": true,
+      "contact": "https://github.com/coreblow/coreblow/security/policy"
+    },
+    "review": {
+      "state": "verified",
+      "checkedAt": "2026-12-04",
+      "notes": "Bundled CoreBlow provider indexed from extensions/zai/coreblow.plugin.json."
+    },
+    "coreblow": {
+      "minCoreblowVersion": "2.6.0",
+      "platforms": [
+        "linux",
+        "macos",
+        "windows"
+      ],
+      "requiresEnv": [
+        "ZAI_API_KEY",
+        "Z_AI_API_KEY"
+      ]
+    },
+    "versions": [
+      {
+        "version": "1.0.0",
+        "tag": "latest",
+        "publishedAt": "2026-12-04",
+        "publisher": {
+          "handle": "coreblow"
+        },
+        "status": "metadata-only",
+        "artifact": {
+          "name": "zai-1.0.0.corehub-manifest.json",
+          "mediaType": "application/vnd.coreblow.corehub.manifest+json",
+          "size": 2522,
+          "sha256": "d2e068487636ea6cbd4ba0e29635df58abfe40928b64cc00260e34dded953e41",
+          "downloadEnabled": false,
+          "provenance": {
+            "source": "https://github.com/coreblow/coreblow",
+            "reviewState": "verified"
+          },
+          "files": [
+            {
+              "path": "coreblow.plugin.json",
+              "size": 2522,
+              "sha256": "d2e068487636ea6cbd4ba0e29635df58abfe40928b64cc00260e34dded953e41"
+            }
+          ]
+        }
+      }
+    ]
   }
 ];

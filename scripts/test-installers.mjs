@@ -230,6 +230,29 @@ try {
           assert.ok(hubHtml.includes("/assets/coreblow-vortex.png"));
           assert.ok(hubHtml.includes("corehub-home-search"));
           assert.ok(hubHtml.includes("featuredRail"));
+          assert.ok(hubHtml.includes("directoryGrid"));
+          assert.ok(hubHtml.includes("corehub-directory-data"));
+          for (const kind of ["all", "skill", "plugin", "provider", "channel"]) {
+            assert.ok(hubHtml.includes('data-kind-filter="' + kind + '"'), "Expected filter tab: " + kind);
+          }
+          if (hubPath === "/corehub") {
+            assert.ok(hubHtml.includes("corehub install @coreblow/discord --registry https://coreblow.com/corehub"));
+            assert.ok(hubHtml.includes("corehub install plugin-lab --registry https://coreblow.com/corehub"));
+            assert.ok(hubHtml.includes("coreblow plugins enable amazon-bedrock"));
+            assert.ok(hubHtml.includes("coreblow plugins enable amazon-bedrock-mantle"));
+            assert.ok(hubHtml.includes("coreblow skills info 1password"));
+            const { COREHUB_CATALOG } = await import("./corehub-catalog.generated.js");
+            for (const entry of COREHUB_CATALOG) {
+              const dl = Array.isArray(entry.versions) && entry.versions.some((v) => v?.artifact?.downloadEnabled === true);
+              if (!dl) {
+                assert.equal(
+                  hubHtml.includes('title="corehub install ' + entry.id + ' '),
+                  false,
+                  "Must not generate corehub install for metadata-only entry: " + entry.id,
+                );
+              }
+            }
+          }
         }
 
         const logoRes = await worker.fetch(new Request("https://coreblow.com/assets/coreblow-vortex.png"), {});
@@ -260,6 +283,14 @@ try {
         assertSecurityHeaders(searchRes, "application/json", false);
         const searchPayload = await searchRes.json();
         assert.ok(Array.isArray(searchPayload.data));
+
+        for (const [kind, minCount] of [["skill", 54], ["plugin", 67], ["provider", 49], ["channel", 23]]) {
+          const kindRes = await worker.fetch(new Request("https://coreblow.com/corehub/api/v1/entries?kind=" + kind), {});
+          assert.equal(kindRes.status, 200);
+          assertSecurityHeaders(kindRes, "application/json", false);
+          const kindPayload = await kindRes.json();
+          assert.ok(Array.isArray(kindPayload.data) && kindPayload.data.length >= minCount, "Expected >= " + minCount + " for kind=" + kind);
+        }
       `,
     ],
     { encoding: "utf8", cwd: workerStage },

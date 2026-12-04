@@ -3345,6 +3345,30 @@ const coreHubFilterHtml = coreHubKinds.map((kind) => {
   return `<button class="filter-button${active}" type="button" data-filter="${kind}" aria-pressed="${kind === "all"}">${capitalize(kind)} <span>${count}</span></button>`;
 }).join("");
 
+function getCoreHubAction(entry, downloadEnabled) {
+  const id = String(entry?.id ?? "");
+  if (downloadEnabled === true) {
+    return {
+      label: "Install",
+      badge: "installable",
+      command: `corehub install ${id} --registry https://coreblow.com/corehub`,
+    };
+  }
+  if (entry?.kind === "skill") {
+    return {
+      label: "Bundled",
+      badge: "bundled",
+      command: `coreblow skills info ${id}`,
+    };
+  }
+  const slug = id.startsWith("@coreblow/") ? id.slice("@coreblow/".length) : id;
+  return {
+    label: "Enable",
+    badge: "bundled",
+    command: `coreblow plugins enable ${slug}`,
+  };
+}
+
 const coreHubEntriesHtml = COREHUB_CATALOG.map((entry) => {
   const tags = Array.isArray(entry.tags) ? entry.tags : [];
   const capabilities = Array.isArray(entry.capabilities) ? entry.capabilities : [];
@@ -3355,7 +3379,7 @@ const coreHubEntriesHtml = COREHUB_CATALOG.map((entry) => {
   const minVersion = entry.coreblow?.minCoreblowVersion ?? "not declared";
   const publisher = entry.publisher?.displayName ?? entry.publisher?.handle ?? "unknown";
   const latestVersion = normalizeCoreHubVersion(entry);
-  const installCommand = `corehub install ${entry.id} --registry https://coreblow.com/corehub`;
+  const action = getCoreHubAction(entry, latestVersion?.artifact?.downloadEnabled === true);
   const searchText = [
     entry.id,
     entry.kind,
@@ -3374,7 +3398,7 @@ const coreHubEntriesHtml = COREHUB_CATALOG.map((entry) => {
     </div>
     <h3>${escapeHtml(entry.name)}</h3>
     <p class="entry-summary">${escapeHtml(entry.summary)}</p>
-    <code class="install-command">${escapeHtml(installCommand)}</code>
+    <code class="install-command">${escapeHtml(action.command)}</code>
     <dl class="entry-meta">
       <div><dt>Version</dt><dd>${escapeHtml(latestVersion?.version ?? entry.version ?? "unversioned")}</dd></div>
       <div><dt>Publisher</dt><dd>${escapeHtml(publisher)}</dd></div>
@@ -3396,15 +3420,56 @@ const coreHubEntriesHtml = COREHUB_CATALOG.map((entry) => {
 
 const coreHubSkills = COREHUB_CATALOG.filter((entry) => entry.kind === "skill");
 const coreHubPlugins = COREHUB_CATALOG.filter((entry) => entry.kind === "plugin");
-const coreHubFeaturedSource = coreHubSkills.concat(COREHUB_CATALOG.filter((entry) => entry.kind !== "skill"));
+const coreHubProviders = COREHUB_CATALOG.filter((entry) => entry.kind === "provider");
+const coreHubChannels = COREHUB_CATALOG.filter((entry) => entry.kind === "channel");
+
+function pickBalancedFeatured(groups, perGroup = 2) {
+  const picked = [];
+  const seen = new Set();
+  for (let round = 0; round < perGroup; round += 1) {
+    for (const group of groups) {
+      const candidate = group[round];
+      if (candidate && !seen.has(candidate.id)) {
+        seen.add(candidate.id);
+        picked.push(candidate);
+      }
+    }
+  }
+  return picked;
+}
+
+const coreHubFeaturedSource = pickBalancedFeatured(
+  [coreHubSkills, coreHubPlugins, coreHubProviders, coreHubChannels],
+  2,
+);
+
+const coreHubDirectoryData = COREHUB_CATALOG.map((entry) => {
+  const latestVersion = normalizeCoreHubVersion(entry);
+  return {
+    id: entry.id,
+    kind: entry.kind,
+    name: entry.name,
+    summary: entry.summary,
+    publisher: entry.publisher?.displayName ?? entry.publisher?.handle ?? "CoreBlow",
+    version: latestVersion?.version ?? entry.version ?? "1.0.0",
+    review: entry.review?.state ?? "verified",
+    downloadEnabled: latestVersion?.artifact?.downloadEnabled === true,
+    tags: Array.isArray(entry.tags) ? entry.tags : [],
+    capabilities: Array.isArray(entry.capabilities) ? entry.capabilities : [],
+  };
+});
+
+const coreHubDirectoryJson = JSON.stringify(coreHubDirectoryData).replace(/</g, "\\u003c");
+const coreHubInitialDirectoryHtml = COREHUB_CATALOG.slice(0, 24)
+  .map((entry) => renderCoreHubFeatureCard(entry, { compact: true }))
+  .join("");
 
 function renderCoreHubFeatureCard(entry, options = {}) {
   const publisher = entry.publisher?.displayName ?? entry.publisher?.handle ?? "unknown";
   const latestVersion = normalizeCoreHubVersion(entry);
   const artifact = latestVersion?.artifact;
   const downloadEnabled = artifact?.downloadEnabled === true;
-  const versionLabel = latestVersion?.version ?? entry.version ?? "latest";
-  const installCommand = `corehub install ${entry.id} --registry https://coreblow.com/corehub`;
+  const action = getCoreHubAction(entry, downloadEnabled);
   const classes = ["featured-card", options.compact ? "compact" : ""].filter(Boolean).join(" ");
 
   return `<article class="${classes}">
@@ -3421,22 +3486,22 @@ function renderCoreHubFeatureCard(entry, options = {}) {
         </span>
         <span class="featured-stat">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          ${downloadEnabled ? "installable" : escapeHtml(versionLabel)}
+          ${escapeHtml(action.badge)}
         </span>
-        <button class="featured-install" type="button" title="${escapeAttr(installCommand)}">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Install
+        <button class="featured-install" type="button" title="${escapeAttr(action.command)}">
+          ${downloadEnabled ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>' : ""}
+          ${escapeHtml(action.label)}
         </button>
       </div>
     </article>`;
 }
 
 const coreHubFeaturedHtml = coreHubFeaturedSource
-  .slice(0, 6)
+  .slice(0, 8)
   .map((entry) => renderCoreHubFeatureCard(entry))
   .join("");
 const coreHubPluginFeaturedHtml = (coreHubPlugins.length ? coreHubPlugins : COREHUB_CATALOG)
-  .slice(0, 3)
+  .slice(0, 6)
   .map((entry) => renderCoreHubFeatureCard(entry, { compact: true, showKind: false }))
   .join("");
 
@@ -5450,6 +5515,100 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       color: #ffffff;
     }
 
+    /* Browseable Directory Grid */
+    .directory-section {
+      padding: 40px 0 12px;
+      scroll-margin-top: 84px;
+    }
+
+    .directory-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .directory-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .directory-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-block-size: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-subtle);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .directory-tab:hover {
+      background: var(--surface);
+      border-color: var(--ink-muted);
+    }
+
+    .directory-tab[aria-pressed="true"] {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .directory-tab-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+    }
+
+    .directory-tab[aria-pressed="true"] .directory-tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .directory-meta {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .directory-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
+    .directory-more-btn {
+      min-block-size: 42px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .directory-more-btn:hover {
+      background: var(--surface-blue);
+      border-color: var(--blue);
+      color: var(--blue-ink);
+    }
+
     /* Categories & Proof Stats */
     .categories {
       padding: 56px 0 36px;
@@ -5457,8 +5616,8 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
     .categories-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
     }
 
     .cat-item {
@@ -5647,6 +5806,8 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
             <li><a href="/corehub" aria-current="page" data-nav-view="all">Directory</a></li>
             <li><a href="/corehub/api/v1/entries?kind=skill" data-nav-view="skill">Skills</a></li>
             <li><a href="/corehub/api/v1/entries?kind=plugin" data-nav-view="plugin">Plugins</a></li>
+            <li><a href="/corehub/api/v1/entries?kind=provider" data-nav-view="provider">Providers</a></li>
+            <li><a href="/corehub/api/v1/entries?kind=channel" data-nav-view="channel">Channels</a></li>
             <li><a href="/corehub/api/v1/publishers" data-nav-view="publishers">Publishers</a></li>
             <li><a href="https://docs.coreblow.com/corehub/quickstart" target="_blank" rel="noopener">Docs</a></li>
           </ul>
@@ -5671,7 +5832,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
               <span class="search-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
               </span>
-              <input id="corehub-home-search" type="text" inputmode="search" autocomplete="off" placeholder="Search skills, plugins, or channels..." aria-label="Search CoreHub" />
+              <input id="corehub-home-search" type="text" inputmode="search" autocomplete="off" placeholder="Search ${coreHubKindCounts.all} skills, plugins, providers, and channels..." aria-label="Search CoreHub" />
               <button class="hero-search-clear" id="searchClearBtn" type="button" aria-label="Clear search" hidden>&times;</button>
               <button class="hero-search-go" type="submit">
                 <span class="hero-search-go-label">Search</span>
@@ -5682,8 +5843,9 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
           <div class="suggestions" aria-label="Popular searches">
             <button class="suggestion" type="button">discord</button>
-            <button class="suggestion" type="button">matrix</button>
-            <button class="suggestion" type="button">msteams</button>
+            <button class="suggestion" type="button">anthropic</button>
+            <button class="suggestion" type="button">github</button>
+            <button class="suggestion" type="button">memory</button>
             <button class="suggestion" type="button">plugin</button>
           </div>
         </div>
@@ -5739,27 +5901,86 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
         </div>
       </section>
 
+      <section class="directory-section" id="directory" aria-labelledby="directory-title">
+        <div class="container">
+          <div class="featured-head">
+            <h2 class="featured-title" id="directory-title">Browse Directory</h2>
+            <span class="directory-meta" id="directoryCountMeta">Showing 1–${Math.min(24, coreHubKindCounts.all)} of ${coreHubKindCounts.all} packages</span>
+          </div>
+
+          <div class="directory-toolbar">
+            <div class="directory-tabs" role="group" aria-label="Filter packages by kind">
+              <button type="button" class="directory-tab" data-kind-filter="all" aria-pressed="true">
+                All <span class="directory-tab-count">${coreHubKindCounts.all}</span>
+              </button>
+              <button type="button" class="directory-tab" data-kind-filter="skill" aria-pressed="false">
+                Skills <span class="directory-tab-count">${coreHubKindCounts.skill}</span>
+              </button>
+              <button type="button" class="directory-tab" data-kind-filter="plugin" aria-pressed="false">
+                Plugins <span class="directory-tab-count">${coreHubKindCounts.plugin}</span>
+              </button>
+              <button type="button" class="directory-tab" data-kind-filter="provider" aria-pressed="false">
+                Providers <span class="directory-tab-count">${coreHubKindCounts.provider}</span>
+              </button>
+              <button type="button" class="directory-tab" data-kind-filter="channel" aria-pressed="false">
+                Channels <span class="directory-tab-count">${coreHubKindCounts.channel}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="featured-grid" id="directoryGrid" aria-live="polite">
+            ${coreHubInitialDirectoryHtml}
+          </div>
+
+          <div class="directory-more-wrap" id="directoryMoreWrap"${coreHubKindCounts.all <= 24 ? " hidden" : ""}>
+            <button type="button" class="directory-more-btn" id="directoryShowMore">Show more packages</button>
+          </div>
+        </div>
+      </section>
+
       <section class="categories" aria-label="CoreHub categories">
         <div class="container">
           <div class="categories-grid">
-            <a href="/corehub/api/v1/entries?kind=skill" class="cat-item">
+            <a href="/corehub/api/v1/entries?kind=skill" class="cat-item" data-cat-kind="skill">
               <span class="cat-icon" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.29 7 8.71 5 8.71-5"/></svg>
               </span>
               <span>
                 <span class="cat-name">Skills</span>
-                <span class="cat-desc">Agent skill bundles</span>
+                <span class="cat-desc">${coreHubKindCounts.skill} agent skill bundles</span>
               </span>
               <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
 
-            <a href="/corehub/api/v1/entries?kind=plugin" class="cat-item">
+            <a href="/corehub/api/v1/entries?kind=plugin" class="cat-item" data-cat-kind="plugin">
               <span class="cat-icon" aria-hidden="true">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
               </span>
               <span>
                 <span class="cat-name">Plugins</span>
-                <span class="cat-desc">Gateway plugins</span>
+                <span class="cat-desc">${coreHubKindCounts.plugin} gateway plugins</span>
+              </span>
+              <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+
+            <a href="/corehub/api/v1/entries?kind=provider" class="cat-item" data-cat-kind="provider">
+              <span class="cat-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+              </span>
+              <span>
+                <span class="cat-name">Providers</span>
+                <span class="cat-desc">${coreHubKindCounts.provider} model &amp; cloud providers</span>
+              </span>
+              <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
+            </a>
+
+            <a href="/corehub/api/v1/entries?kind=channel" class="cat-item" data-cat-kind="channel">
+              <span class="cat-icon" aria-hidden="true">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span>
+                <span class="cat-name">Channels</span>
+                <span class="cat-desc">${coreHubKindCounts.channel} messaging channels</span>
               </span>
               <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
@@ -5799,6 +6020,8 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
             <div class="footer-col-links">
               <a href="/corehub/api/v1/entries?kind=skill">Skills</a>
               <a href="/corehub/api/v1/entries?kind=plugin">Plugins</a>
+              <a href="/corehub/api/v1/entries?kind=provider">Providers</a>
+              <a href="/corehub/api/v1/entries?kind=channel">Channels</a>
               <a href="/corehub/api/v1">API Index</a>
             </div>
           </div>
@@ -5832,6 +6055,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     </footer>
   </div>
 
+  <script type="application/json" id="corehub-directory-data">${coreHubDirectoryJson}</script>
   <script type="module">
     const header = document.getElementById("siteHeader");
     const headerInner = header.querySelector(".header-inner");
@@ -5938,15 +6162,45 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       return d.innerHTML;
     }
 
+    function getCoreHubActionClient(entry, isDownloadable) {
+      const id = String(entry && entry.id || "");
+      if (isDownloadable === true) {
+        return {
+          label: "Install",
+          badge: "installable",
+          command: "corehub install " + id + " --registry https://coreblow.com/corehub",
+        };
+      }
+      if (entry && entry.kind === "skill") {
+        return {
+          label: "Bundled",
+          badge: "bundled",
+          command: "coreblow skills info " + id,
+        };
+      }
+      const slug = id.startsWith("@coreblow/") ? id.slice("@coreblow/".length) : id;
+      return {
+        label: "Enable",
+        badge: "bundled",
+        command: "coreblow plugins enable " + slug,
+      };
+    }
+
     function wireInstallButtons(root) {
       root.querySelectorAll(".featured-install").forEach((btn) => {
+        if (!btn.dataset.originalHtml) {
+          btn.dataset.originalHtml = btn.innerHTML;
+        }
         btn.addEventListener("click", () => {
           const cmd = btn.getAttribute("title");
           if (!cmd) return;
           navigator.clipboard.writeText(cmd).then(() => {
-            const original = btn.innerHTML;
+            clearTimeout(Number(btn.dataset.copyTimer || 0));
             btn.textContent = "Copied!";
-            setTimeout(() => { btn.innerHTML = original; }, 1600);
+            const timerId = setTimeout(() => {
+              btn.innerHTML = btn.dataset.originalHtml || "Install";
+            }, 1600);
+            btn.dataset.copyTimer = String(timerId);
           }).catch(() => {});
         });
       });
@@ -5954,9 +6208,15 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
     function renderEntryCards(items) {
       return items.map((entry) => {
-        const pub = (entry.publisher && (entry.publisher.displayName || entry.publisher.handle)) || "coreblow";
-        const cmd = "corehub install " + entry.id + " --registry https://coreblow.com/corehub";
-        const reviewState = (entry.review && entry.review.state) || "verified";
+        const pub = typeof entry.publisher === "string"
+          ? entry.publisher
+          : ((entry.publisher && (entry.publisher.displayName || entry.publisher.handle)) || "CoreBlow");
+        const isDownloadable = entry.downloadEnabled === true ||
+          (Array.isArray(entry.versions) && entry.versions.some((v) => v && v.artifact && v.artifact.downloadEnabled === true));
+        const action = getCoreHubActionClient(entry, isDownloadable);
+        const reviewState = typeof entry.review === "string"
+          ? entry.review
+          : ((entry.review && entry.review.state) || "verified");
         return '<article class="featured-card compact">'
           + '<div class="featured-card-main">'
           + '<h3>' + escapeText(entry.name || entry.id) + '</h3>'
@@ -5966,10 +6226,90 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
           + '</div>'
           + '<div class="featured-card-foot">'
           + '<span class="featured-stat">' + escapeText(reviewState) + '</span>'
-          + '<button class="featured-install" type="button" title="' + escapeText(cmd) + '">Install</button>'
+          + '<span class="featured-stat">' + escapeText(action.badge) + '</span>'
+          + '<button class="featured-install" type="button" title="' + escapeText(action.command) + '">' + escapeText(action.label) + '</button>'
           + '</div></article>';
       }).join("");
     }
+
+    const directoryDataEl = document.getElementById("corehub-directory-data");
+    const directoryItems = directoryDataEl ? JSON.parse(directoryDataEl.textContent || "[]") : [];
+    const directoryGrid = document.getElementById("directoryGrid");
+    const directoryCountMeta = document.getElementById("directoryCountMeta");
+    const directoryMoreWrap = document.getElementById("directoryMoreWrap");
+    const directoryShowMore = document.getElementById("directoryShowMore");
+    const directoryTabs = Array.from(document.querySelectorAll("[data-kind-filter]"));
+    const directorySection = document.getElementById("directory");
+    const PAGE_SIZE = 24;
+    let activeDirectoryKind = "all";
+    let directoryLimit = PAGE_SIZE;
+
+    function getFilteredDirectoryItems() {
+      const terms = String(heroInput.value || "")
+        .toLowerCase()
+        .split(/[^a-z0-9-]+/)
+        .filter(Boolean);
+      return directoryItems.filter((item) => {
+        if (activeDirectoryKind !== "all" && item.kind !== activeDirectoryKind) return false;
+        if (!terms.length) return true;
+        const haystack = [
+          item.id,
+          item.kind,
+          item.name,
+          item.summary,
+          item.publisher,
+          ...(Array.isArray(item.tags) ? item.tags : []),
+          ...(Array.isArray(item.capabilities) ? item.capabilities : []),
+        ].join(" ").toLowerCase();
+        return terms.every((term) => haystack.includes(term));
+      });
+    }
+
+    function renderDirectory() {
+      if (!directoryGrid) return;
+      const filtered = getFilteredDirectoryItems();
+      const visible = filtered.slice(0, directoryLimit);
+      directoryGrid.innerHTML = visible.length
+        ? renderEntryCards(visible)
+        : '<p style="margin:0;color:var(--ink-muted);grid-column:1/-1;">No matching packages in this category.</p>';
+      wireInstallButtons(directoryGrid);
+      if (directoryCountMeta) {
+        directoryCountMeta.textContent = filtered.length
+          ? "Showing 1–" + visible.length + " of " + filtered.length + " packages"
+          : "0 packages matched";
+      }
+      if (directoryMoreWrap && directoryShowMore) {
+        const remaining = filtered.length - visible.length;
+        directoryMoreWrap.hidden = remaining <= 0;
+        if (remaining > 0) {
+          directoryShowMore.textContent = "Show more (" + remaining + " remaining)";
+        }
+      }
+    }
+
+    function setDirectoryKind(kind, scrollIntoView = false) {
+      activeDirectoryKind = kind || "all";
+      directoryLimit = PAGE_SIZE;
+      directoryTabs.forEach((tab) => {
+        tab.setAttribute("aria-pressed", String(tab.dataset.kindFilter === activeDirectoryKind));
+      });
+      setActiveCoreHubNav(activeDirectoryKind);
+      renderDirectory();
+      if (scrollIntoView && directorySection) {
+        directorySection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    directoryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        setDirectoryKind(tab.dataset.kindFilter || "all", false);
+      });
+    });
+
+    directoryShowMore?.addEventListener("click", () => {
+      directoryLimit += PAGE_SIZE;
+      renderDirectory();
+    });
 
     async function loadCoreHubCollection(apiUrl, headingLabel, viewName) {
       setActiveCoreHubNav(viewName);
@@ -6012,16 +6352,21 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
         const view = link.dataset.navView;
         if (view === "all") {
           event.preventDefault();
-          setActiveCoreHubNav("all");
           closeMobileMenu();
           resultsSection.hidden = true;
-          window.scrollTo({ top: 0 });
+          setDirectoryKind("all", true);
           return;
         }
-        if (view === "skill" || view === "plugin" || view === "publishers") {
+        if (view === "skill" || view === "plugin" || view === "provider" || view === "channel") {
           event.preventDefault();
-          const label = view === "skill" ? "Skills" : view === "plugin" ? "Plugins" : "Publishers";
-          loadCoreHubCollection(link.getAttribute("href"), label, view);
+          closeMobileMenu();
+          resultsSection.hidden = true;
+          setDirectoryKind(view, true);
+          return;
+        }
+        if (view === "publishers") {
+          event.preventDefault();
+          loadCoreHubCollection(link.getAttribute("href"), "Publishers", view);
         }
       });
     });
@@ -6031,31 +6376,41 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
         const href = link.getAttribute("href") || "";
         if (!href.startsWith("/corehub/api/v1/")) return;
         event.preventDefault();
-        const view = href.includes("kind=skill") ? "skill"
+        if (href.includes("publishers")) {
+          loadCoreHubCollection(href, "Publishers", "publishers");
+          return;
+        }
+        const kind = href.includes("kind=skill") ? "skill"
           : href.includes("kind=plugin") ? "plugin"
-          : href.includes("publishers") ? "publishers"
+          : href.includes("kind=provider") ? "provider"
+          : href.includes("kind=channel") ? "channel"
           : "all";
-        const label = view === "skill" ? "Skills"
-          : view === "plugin" ? "Plugins"
-          : view === "publishers" ? "Publishers"
-          : "All Extensions";
-        loadCoreHubCollection(href, label, view);
+        resultsSection.hidden = true;
+        setDirectoryKind(kind, true);
       });
     });
 
     async function searchCoreHub(value) {
       const query = String(value || "").trim();
-      if (!query) return;
+      if (!query) {
+        resultsSection.hidden = true;
+        directoryLimit = PAGE_SIZE;
+        renderDirectory();
+        return;
+      }
+      directoryLimit = PAGE_SIZE;
+      renderDirectory();
       resultsSection.hidden = false;
       resultsTitle.textContent = 'Searching for "' + query + '"...';
       resultsGrid.innerHTML = "";
       try {
-        const res = await fetch("/corehub/api/v1/search?q=" + encodeURIComponent(query));
+        const kindParam = activeDirectoryKind !== "all" ? "&kind=" + encodeURIComponent(activeDirectoryKind) : "";
+        const res = await fetch("/corehub/api/v1/search?q=" + encodeURIComponent(query) + kindParam);
         const payload = await res.json();
         const items = Array.isArray(payload.data) ? payload.data : [];
         resultsTitle.textContent = items.length + ' result' + (items.length === 1 ? "" : "s") + ' for "' + query + '"';
         if (!items.length) {
-          resultsGrid.innerHTML = '<p style="margin:0;color:var(--ink-muted);grid-column:1/-1;">No matching packages found. Try "discord", "matrix", "msteams", or "plugin".</p>';
+          resultsGrid.innerHTML = '<p style="margin:0;color:var(--ink-muted);grid-column:1/-1;">No matching packages found. Try "discord", "anthropic", "github", or "plugin".</p>';
           return;
         }
         resultsGrid.innerHTML = renderEntryCards(items);
@@ -6070,12 +6425,19 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       clearBtn.hidden = !heroInput.value.trim();
     }
 
-    heroInput.addEventListener("input", syncClearBtn);
+    heroInput.addEventListener("input", () => {
+      syncClearBtn();
+      directoryLimit = PAGE_SIZE;
+      renderDirectory();
+      if (!heroInput.value.trim()) {
+        resultsSection.hidden = true;
+      }
+    });
     clearBtn.addEventListener("click", () => {
       heroInput.value = "";
       syncClearBtn();
       resultsSection.hidden = true;
-      setActiveCoreHubNav("all");
+      setDirectoryKind("all", false);
       heroInput.focus();
     });
 
@@ -6083,7 +6445,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       heroInput.value = "";
       syncClearBtn();
       resultsSection.hidden = true;
-      setActiveCoreHubNav("all");
+      setDirectoryKind("all", false);
     });
 
     searchForm.addEventListener("submit", (event) => {
@@ -6098,6 +6460,8 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
         searchCoreHub(button.textContent);
       });
     });
+
+    renderDirectory();
 
     const featuredRail = document.getElementById("featuredRail");
     const railPrevBtn = document.getElementById("railPrevBtn");

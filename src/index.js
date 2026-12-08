@@ -2286,9 +2286,9 @@ const HTML = `<!DOCTYPE html>
           <h3>CoreHub</h3>
           <ul>
             <li><a href="/corehub">Explore Store</a></li>
-            <li><a href="/corehub/api/v1/entries?kind=skill">Skills</a></li>
-            <li><a href="/corehub/api/v1/entries?kind=plugin">Plugins</a></li>
-            <li><a href="/corehub/api/v1/publishers">Publishers</a></li>
+            <li><a href="/corehub?kind=skill#directory">Skills</a></li>
+            <li><a href="/corehub?kind=plugin#directory">Plugins</a></li>
+            <li><a href="/corehub#publishers">Publishers</a></li>
           </ul>
         </div>
         <div>
@@ -3462,6 +3462,44 @@ const coreHubDirectoryData = COREHUB_CATALOG.map((entry) => {
 const coreHubDirectoryJson = JSON.stringify(coreHubDirectoryData).replace(/</g, "\\u003c");
 const coreHubInitialDirectoryHtml = COREHUB_CATALOG.slice(0, 24)
   .map((entry) => renderCoreHubFeatureCard(entry, { compact: true }))
+  .join("");
+
+const coreHubPublisherMap = new Map();
+for (const entry of COREHUB_CATALOG) {
+  const handle = entry.publisher?.handle ?? "coreblow";
+  const displayName = entry.publisher?.displayName ?? handle;
+  const current = coreHubPublisherMap.get(handle) ?? {
+    handle,
+    displayName,
+    count: 0,
+    kinds: new Set(),
+  };
+  current.count += 1;
+  if (entry.kind) current.kinds.add(entry.kind);
+  coreHubPublisherMap.set(handle, current);
+}
+
+const coreHubPublishersHtml = [...coreHubPublisherMap.values()]
+  .sort((a, b) => b.count - a.count || a.handle.localeCompare(b.handle))
+  .map((pub) => {
+    const kindsLabel = [...pub.kinds].map((k) => capitalize(k)).join(" · ");
+    return `<article class="featured-card compact publisher-card">
+      <div class="featured-card-main">
+        <div class="publisher-head">
+          <span class="publisher-avatar" aria-hidden="true">${escapeHtml(pub.displayName.slice(0, 2).toUpperCase())}</span>
+          <div>
+            <h3>${escapeHtml(pub.displayName)}</h3>
+            <p class="featured-byline">@${escapeHtml(pub.handle)}</p>
+          </div>
+        </div>
+        <p class="featured-summary">${escapeHtml(`${pub.count} verified ${pub.count === 1 ? "package" : "packages"} across ${kindsLabel || "CoreHub"}.`)}</p>
+      </div>
+      <div class="featured-card-foot">
+        <span class="featured-stat">Verified publisher</span>
+        <button class="featured-install" type="button" data-filter-publisher="${escapeAttr(pub.displayName)}">View packages</button>
+      </div>
+    </article>`;
+  })
   .join("");
 
 function renderCoreHubFeatureCard(entry, options = {}) {
@@ -4861,37 +4899,79 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <title>CoreHub — CoreBlow Skills &amp; Plugins Directory</title>
   <meta name="description" content="CoreHub is the CoreBlow directory for verified skills, plugins, providers, channels, review metadata, and compatibility information." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("cb-docs-theme");
+        if (saved === "dark" || saved === "light") {
+          document.documentElement.setAttribute("data-theme", saved);
+        } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch {}
+    })();
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
     :root {
-      --bg: #ffffff;
-      --surface: #f8f9fa;
-      --surface-alt: #f1f3f4;
-      --surface-blue: #e8f0fe;
-      --surface-green: #e6f4ea;
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-2: #F8F9FA;
+      --surface-3: #F1F3F5;
+      --header-bg: rgba(255, 255, 255, 0.92);
       --ink: #202124;
-      --ink-muted: #5f6368;
-      --ink-subtle: #3c4043;
-      --line: #dadce0;
+      --ink-muted: #5F6368;
+      --ink-subtle: #3C4043;
+      --line: #E5E7EB;
       --line-soft: rgba(32, 33, 36, 0.08);
-      --blue: #1a73e8;
-      --blue-hover: #1557b0;
-      --blue-ink: #1967d2;
-      --blue-pill: #d2e3fc;
-      --green-pill: #ceead6;
-      --green-ink: #137333;
-      --radius-card: 24px;
-      --radius-pill: 999px;
-      --shadow-sm: 0 1px 2px rgba(60, 64, 67, 0.12), 0 2px 6px rgba(60, 64, 67, 0.08);
-      --shadow-md: 0 4px 16px rgba(60, 64, 67, 0.1);
+      --line-strong: rgba(32, 33, 36, 0.20);
+      --nav-hover-bg: rgba(32, 33, 36, 0.04);
+      --nav-active-bg: rgba(32, 33, 36, 0.065);
+      --status-green: #146C37;
+      --accent: rgb(251 82 7 / 92%);
+      --accent-hover: rgb(224 68 4);
+      --accent-soft: rgb(251 82 7 / 9%);
+      --accent-ink: #FFFFFF;
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --radius-badge: 6px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
       --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0C0E10;
+      --surface: #131619;
+      --surface-2: #171B1F;
+      --surface-3: #20262C;
+      --header-bg: rgba(12, 14, 16, 0.90);
+      --ink: #F1F5F9;
+      --ink-muted: #94A3B8;
+      --ink-subtle: #CBD5E1;
+      --line: #262E37;
+      --line-soft: rgba(255, 255, 255, 0.08);
+      --line-strong: rgba(241, 245, 249, 0.22);
+      --nav-hover-bg: rgba(241, 245, 249, 0.05);
+      --nav-active-bg: rgba(241, 245, 249, 0.09);
+      --status-green: #22C55E;
+      --accent: rgb(251 82 7 / 92%);
+      --accent-hover: rgb(255 112 46);
+      --accent-soft: rgb(251 82 7 / 15%);
+      --accent-ink: #FFFFFF;
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
     }
 
     html {
@@ -4912,7 +4992,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 16px;
+      font-size: 15.5px;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       max-inline-size: 100%;
@@ -4923,7 +5003,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     button, input { font: inherit; }
 
     :focus-visible {
-      outline: 2px solid var(--blue);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -4938,12 +5018,12 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       margin-inline: auto;
     }
 
-    /* Clean Top Navigation matching coreblow.com */
+    /* Slim Single-Row Header aligned with docs.coreblow.com */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(255, 255, 255, 0.94);
+      background: var(--header-bg);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line-soft);
@@ -4951,12 +5031,12 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
     .header-inner {
       width: min(1240px, calc(100% - 32px));
-      min-block-size: 64px;
+      min-block-size: 56px;
       margin-inline: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .header-inner > * {
@@ -4974,96 +5054,104 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       gap: 10px;
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 20px;
+      font-size: 17px;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
     .brand-mark {
-      inline-size: 32px;
-      block-size: 32px;
+      inline-size: 28px;
+      block-size: 28px;
       display: grid;
       place-items: center;
     }
 
     .brand-tag {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--ink-muted);
-      background: var(--surface-alt);
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      padding: 2px 7px;
+      border-radius: var(--radius-badge);
     }
 
     .site-nav {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 6px;
       margin-inline-start: auto;
     }
 
-    .site-header.is-wide .site-nav {
-      margin-inline-start: 0;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .menu-button {
-      anchor-name: --menu-button;
+    .menu-button,
+    .theme-toggle {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      min-block-size: 38px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
+      min-block-size: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
 
-    .menu-button:hover { background: var(--surface); }
+    .menu-button { anchor-name: --menu-button; }
+    .menu-button:hover,
+    .theme-toggle:hover { border-color: var(--line-strong); background: var(--nav-hover-bg); }
 
     .site-menu {
       list-style: none;
       margin: 0;
-      padding: 8px;
+      padding: 6px;
       position: fixed;
       inset: auto;
-      inset-block-start: 4.5rem;
+      inset-block-start: 4rem;
       inset-block-start: anchor(--menu-button bottom);
       inset-inline-end: 1rem;
-      inline-size: min(82dvw, 18rem);
+      inline-size: min(82dvw, 15rem);
       max-inline-size: calc(100dvw - 2rem);
       block-size: fit-content;
       max-block-size: calc(100dvh - 6rem);
       margin-block-start: 0.5rem;
       overflow: auto;
-      border-radius: 16px;
+      border-radius: var(--radius-card);
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface);
       box-shadow: var(--shadow-md);
     }
 
     .site-menu a {
       display: flex;
       align-items: center;
-      min-block-size: 40px;
-      padding: 0 14px;
-      border-radius: 10px;
-      color: var(--ink-subtle);
-      font-size: 14px;
+      min-block-size: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-control);
+      color: var(--ink-muted);
+      font-size: 13.5px;
       font-weight: 500;
+      transition: background-color 120ms ease, color 120ms ease;
     }
 
     .site-menu a:hover {
-      background: var(--surface-alt);
+      background: var(--nav-hover-bg);
       color: var(--ink);
     }
 
     .site-menu a[aria-current="page"] {
-      background: var(--surface-blue);
-      color: var(--blue-ink);
+      background: var(--nav-active-bg);
+      color: var(--ink);
       font-weight: 600;
     }
 
@@ -5073,7 +5161,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       position: static;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       inline-size: auto;
       max-inline-size: none;
       block-size: auto;
@@ -5087,26 +5175,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     .site-header.is-wide .site-menu::backdrop { display: none; }
-    .site-header.is-wide .site-menu a { border-radius: var(--radius-pill); padding: 0 14px; }
-
-    .github-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-block-size: 38px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      transition: background-color 0.15s;
-    }
-
-    .github-pill:hover {
-      background: var(--surface);
-    }
+    .site-header.is-wide .site-menu a { min-block-size: 32px; padding: 0 11px; }
 
     @supports not selector(:popover-open) {
       [popover]:not(.is-popover-open) { display: none; }
@@ -5116,69 +5185,77 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
     /* Hero + Search */
     .hero {
-      padding: 64px 0 48px;
+      padding: 52px 0 40px;
       text-align: center;
     }
 
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      padding: 4px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-blue);
-      color: var(--blue-ink);
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: var(--radius-control);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink);
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--status-green);
+      flex-shrink: 0;
     }
 
     .headline {
       margin: 0 auto;
-      max-inline-size: 760px;
+      max-inline-size: 720px;
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 5vw, 3.85rem);
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
       font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.03em;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
       color: var(--ink);
     }
 
     .headline .core {
-      color: var(--blue);
+      color: var(--accent);
     }
 
     .sub {
-      margin: 16px auto 0;
+      margin: 14px auto 0;
       max-inline-size: 560px;
       color: var(--ink-muted);
-      font-size: 18px;
-      line-height: 1.55;
+      font-size: 16.5px;
+      line-height: 1.6;
     }
 
     .hero-search-container {
-      width: min(760px, 100%);
-      margin: 32px auto 0;
-      border-radius: var(--radius-pill);
-      background: var(--bg);
+      width: min(700px, 100%);
+      margin: 26px auto 0;
+      border-radius: 10px;
+      background: var(--surface);
       border: 1px solid var(--line);
       box-shadow: var(--shadow-sm);
-      padding: 6px;
-      transition: box-shadow 0.15s, border-color 0.15s;
+      padding: 5px;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
     }
 
     .hero-search-container:focus-within {
-      border-color: var(--blue);
-      box-shadow: 0 2px 12px rgba(26, 115, 232, 0.16);
+      border-color: var(--line-strong);
+      box-shadow: var(--shadow-md);
     }
 
     .hero-search {
       display: grid;
       grid-template-columns: auto 1fr auto auto;
       align-items: center;
-      gap: 10px;
-      padding-inline-start: 18px;
+      gap: 8px;
+      padding-inline-start: 12px;
     }
 
     .search-icon {
@@ -5193,8 +5270,8 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       outline: 0;
       background: transparent;
       color: var(--ink);
-      font-size: 16px;
-      padding: 10px 4px;
+      font-size: 15px;
+      padding: 9px 4px;
     }
 
     .hero-search input::placeholder {
@@ -5202,13 +5279,13 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     .hero-search-clear {
-      inline-size: 32px;
-      block-size: 32px;
+      inline-size: 30px;
+      block-size: 30px;
       border: 0;
-      border-radius: 50%;
+      border-radius: var(--radius-control);
       background: transparent;
       color: var(--ink-muted);
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1;
       cursor: pointer;
       display: grid;
@@ -5216,7 +5293,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     .hero-search-clear:hover {
-      background: var(--surface-alt);
+      background: var(--nav-hover-bg);
       color: var(--ink);
     }
 
@@ -5225,55 +5302,55 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     .hero-search-go {
-      min-block-size: 46px;
-      padding: 0 24px;
+      min-block-size: 40px;
+      padding: 0 18px;
       border: 0;
-      border-radius: var(--radius-pill);
-      background: var(--blue);
-      color: #ffffff;
-      font-size: 15px;
+      border-radius: var(--radius-control);
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 14px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
-      transition: background-color 0.15s;
+      transition: background-color 140ms ease;
     }
 
     .hero-search-go:hover {
-      background: var(--blue-hover);
+      background: var(--accent-hover);
     }
 
     .suggestions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
+      gap: 6px;
+      margin-top: 14px;
     }
 
     .suggestion {
-      min-block-size: 34px;
-      padding: 0 15px;
-      border-radius: var(--radius-pill);
+      min-block-size: 30px;
+      padding: 0 11px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--line);
       background: var(--surface);
-      color: var(--ink-subtle);
-      font-size: 13px;
-      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s, border-color 0.15s;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
     }
 
     .suggestion:hover {
-      background: var(--surface-blue);
-      border-color: var(--blue-pill);
-      color: var(--blue-ink);
+      background: var(--nav-hover-bg);
+      border-color: var(--line-strong);
+      color: var(--ink);
     }
 
     /* In-Page Search Results */
     .search-results-section {
-      padding: 0 0 48px;
+      padding: 0 0 36px;
     }
 
     .search-results-section[hidden] {
@@ -5281,10 +5358,10 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     .results-box {
-      background: var(--surface);
-      border: 1px solid var(--line-soft);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
       border-radius: var(--radius-card);
-      padding: 28px;
+      padding: 22px;
     }
 
     .results-head {
@@ -5293,37 +5370,39 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .results-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .results-reset {
-      min-block-size: 34px;
-      padding: 0 14px;
-      border-radius: var(--radius-pill);
+      min-block-size: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink-subtle);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
 
     .results-reset:hover {
-      background: var(--surface-alt);
+      border-color: var(--line-strong);
+      background: var(--nav-hover-bg);
+      color: var(--ink);
     }
 
     /* Featured Sections */
     .featured {
-      padding: 40px 0 64px;
-      background: var(--surface);
+      padding: 36px 0 48px;
+      background: var(--surface-2);
       border-top: 1px solid var(--line-soft);
       border-bottom: 1px solid var(--line-soft);
     }
@@ -5334,47 +5413,49 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .featured-title {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
     }
 
     .featured-actions {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .featured-view {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      color: var(--blue-ink);
-      font-size: 14px;
+      gap: 5px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
+      padding: 5px 10px;
+      border-radius: var(--radius-control);
       white-space: nowrap;
+      transition: background-color 120ms ease, color 120ms ease;
     }
 
     .featured-view:hover {
-      background: var(--surface-blue);
+      background: var(--nav-hover-bg);
+      color: var(--ink);
     }
 
     .featured-arrow {
-      inline-size: 38px;
-      block-size: 38px;
-      border-radius: 50%;
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
       display: grid;
       place-items: center;
@@ -5383,16 +5464,17 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     .featured-arrow:hover {
-      background: var(--surface-alt);
+      border-color: var(--line-strong);
+      background: var(--nav-hover-bg);
     }
 
     .featured-rail {
       display: flex;
-      gap: 18px;
+      gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       overscroll-behavior-x: contain;
-      padding: 4px 2px 10px;
+      padding: 2px 1px 8px;
       scrollbar-width: none;
     }
 
@@ -5403,72 +5485,71 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     .featured-rail > .featured-card {
-      flex: 0 0 min(350px, 84vw);
+      flex: 0 0 min(340px, 84vw);
       scroll-snap-align: start;
     }
 
     .featured-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
     }
 
     .featured-head.is-spaced {
-      margin-top: 48px;
-      padding-top: 36px;
-      border-top: 1px solid var(--line);
+      margin-top: 38px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-soft);
     }
 
     .featured-card {
-      background: var(--bg);
-      border: 1px solid var(--line-soft);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: var(--radius-card);
-      padding: 24px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-block-size: 224px;
-      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.06);
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
+      min-block-size: 204px;
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
 
     .featured-card:hover {
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
+      border-color: var(--line-strong);
     }
 
     .featured-card.compact {
-      min-block-size: 196px;
+      min-block-size: 182px;
     }
 
     .featured-card h3 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .featured-byline {
-      margin: 4px 0 12px;
-      font-size: 13px;
+      margin: 3px 0 10px;
+      font-size: 12.5px;
       color: var(--ink-muted);
     }
 
     .featured-kind {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-alt);
-      color: var(--ink-subtle);
-      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: var(--radius-badge);
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+      color: var(--ink-muted);
+      font-size: 11.5px;
       font-weight: 600;
     }
 
     .featured-summary {
-      margin: 12px 0 0;
-      font-size: 14px;
+      margin: 10px 0 0;
+      font-size: 13.5px;
       color: var(--ink-muted);
       line-height: 1.5;
       display: -webkit-box;
@@ -5480,8 +5561,10 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     .featured-card-foot {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 20px;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
       font-size: 12px;
       color: var(--ink-muted);
     }
@@ -5495,87 +5578,124 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
     .featured-install {
       margin-inline-start: auto;
-      min-block-size: 34px;
-      padding: 0 14px;
-      border: 0;
-      border-radius: var(--radius-pill);
-      background: var(--surface-blue);
-      color: var(--blue-ink);
+      min-block-size: 30px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-control);
+      background: var(--surface-2);
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 13px;
+      gap: 5px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s, color 0.15s;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
 
     .featured-install:hover {
-      background: var(--blue);
-      color: #ffffff;
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
-    /* Browseable Directory Grid */
-    .directory-section {
+    /* Browseable Directory & Publishers Sections */
+    .directory-section,
+    .publishers-section {
       padding: 40px 0 12px;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 76px;
+    }
+
+    .publishers-section {
+      padding-bottom: 36px;
+    }
+
+    .publisher-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .publisher-head .featured-byline {
+      margin: 2px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .publisher-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--accent);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     .directory-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .directory-tabs {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .directory-tab {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      min-block-size: 38px;
-      padding: 0 16px;
-      border-radius: var(--radius-pill);
+      gap: 7px;
+      min-block-size: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink-subtle);
-      font-size: 14px;
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
     }
 
     .directory-tab:hover {
-      background: var(--surface);
-      border-color: var(--ink-muted);
+      background: var(--nav-hover-bg);
+      border-color: var(--line-strong);
+      color: var(--ink);
     }
 
     .directory-tab[aria-pressed="true"] {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #ffffff;
+      background: var(--nav-active-bg);
+      border-color: var(--line-strong);
+      color: var(--ink);
     }
 
     .directory-tab-count {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: var(--radius-pill);
-      background: var(--surface-alt);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-badge);
+      background: var(--surface-2);
       color: var(--ink-muted);
     }
 
     .directory-tab[aria-pressed="true"] .directory-tab-count {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     .directory-meta {
@@ -5587,147 +5707,146 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     .directory-more-wrap {
       display: flex;
       justify-content: center;
-      margin-top: 28px;
+      margin-top: 24px;
     }
 
     .directory-more-btn {
-      min-block-size: 42px;
-      padding: 0 24px;
-      border-radius: var(--radius-pill);
+      min-block-size: 38px;
+      padding: 0 18px;
+      border-radius: var(--radius-control);
       border: 1px solid var(--line);
-      background: var(--bg);
+      background: var(--surface);
       color: var(--ink);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.15s, border-color 0.15s;
+      transition: background-color 120ms ease, border-color 120ms ease;
     }
 
     .directory-more-btn:hover {
-      background: var(--surface-blue);
-      border-color: var(--blue);
-      color: var(--blue-ink);
+      background: var(--nav-hover-bg);
+      border-color: var(--line-strong);
     }
 
     /* Categories & Proof Stats */
     .categories {
-      padding: 56px 0 36px;
+      padding: 36px 0 24px;
     }
 
     .categories-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+      gap: 10px;
     }
 
     .cat-item {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 22px 24px;
+      gap: 12px;
+      padding: 16px 18px;
       border-radius: var(--radius-card);
       background: var(--surface);
-      border: 1px solid var(--line-soft);
-      transition: background-color 0.15s, border-color 0.15s;
+      border: 1px solid var(--line);
+      transition: background-color 140ms ease, border-color 140ms ease;
     }
 
     .cat-item:hover {
-      background: var(--surface-blue);
-      border-color: var(--blue-pill);
+      background: var(--surface-2);
+      border-color: var(--line-strong);
     }
 
     .cat-icon {
-      inline-size: 46px;
-      block-size: 46px;
-      border-radius: 14px;
-      background: var(--bg);
-      color: var(--blue);
+      inline-size: 36px;
+      block-size: 36px;
+      border-radius: var(--radius-control);
+      border: 1px solid var(--line-soft);
+      background: var(--surface-2);
+      color: var(--accent);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.08);
     }
 
     .cat-name {
       display: block;
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .cat-desc {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-muted);
     }
 
     .cat-arrow {
       margin-inline-start: auto;
-      font-size: 20px;
+      font-size: 18px;
       color: var(--ink-muted);
     }
 
     .proof-bar {
-      padding: 24px 0 64px;
+      padding: 20px 0 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 36px;
+      gap: 32px;
       flex-wrap: wrap;
     }
 
     .proof-item {
       display: inline-flex;
       align-items: baseline;
-      gap: 8px;
+      gap: 7px;
     }
 
     .proof-num {
       font-family: var(--font-display);
-      font-size: 26px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--ink);
     }
 
     .proof-label {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ink-muted);
     }
 
     .proof-sep {
       inline-size: 1px;
-      block-size: 20px;
+      block-size: 18px;
       background: var(--line);
     }
 
-    /* Footer matching coreblow.com */
+    /* Footer aligned with docs.coreblow.com */
     .site-footer {
-      background: var(--surface);
+      background: var(--surface-2);
       border-top: 1px solid var(--line-soft);
-      padding: 52px 0 36px;
+      padding: 44px 0 32px;
       color: var(--ink-muted);
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .footer-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 32px;
-      padding-bottom: 36px;
-      border-bottom: 1px solid var(--line);
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--line-soft);
     }
 
     .footer-col-title {
-      margin: 0 0 14px;
-      font-size: 14px;
-      font-weight: 600;
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--ink);
     }
 
     .footer-col-links {
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
     .footer-col-links a:hover {
@@ -5736,7 +5855,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     .footer-bottom {
-      padding-top: 24px;
+      padding-top: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -5746,30 +5865,31 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
     .footer-brand {
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink);
     }
 
     @media (max-width: 960px) {
       .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .categories-grid { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
       .header-inner { gap: 8px; width: calc(100% - 24px); }
       .brand-tag { display: none; }
-      .menu-button { padding: 0 12px; min-block-size: 36px; font-size: 13px; }
-      .github-pill { padding: 0 12px; min-block-size: 36px; font-size: 13px; }
-      .hero { padding: 40px 0 32px; }
-      .hero-search { padding-inline-start: 14px; gap: 6px; }
+      .menu-button,
+      .theme-toggle { padding: 0 10px; min-block-size: 32px; font-size: 12.5px; }
+      .hero { padding: 36px 0 28px; }
+      .hero-search { padding-inline-start: 10px; gap: 6px; }
       .hero-search-go-label { display: none; }
-      .hero-search-go { padding: 0 16px; min-block-size: 42px; }
-      .featured-title { font-size: 20px; }
+      .hero-search-go { padding: 0 14px; min-block-size: 38px; }
+      .featured-title { font-size: 18px; }
       .featured-view { padding: 4px 8px; font-size: 13px; }
-      .featured-arrow { inline-size: 34px; block-size: 34px; }
-      .featured-grid { grid-template-columns: 1fr; }
+      .featured-arrow { inline-size: 32px; block-size: 32px; }
+      .featured-grid,
+      .categories-grid { grid-template-columns: 1fr; }
       .proof-sep { display: none; }
       .footer-grid { grid-template-columns: 1fr; }
     }
@@ -5781,7 +5901,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       <div class="header-inner">
         <a class="brand" href="/corehub">
           <span class="brand-mark" aria-hidden="true">
-            <img src="/assets/coreblow-vortex.png" width="30" height="30" alt="" style="display:block;object-fit:contain;" />
+            <img src="/assets/coreblow-vortex.png" width="26" height="26" alt="" style="display:block;object-fit:contain;" />
           </span>
           <span>CoreHub</span>
           <span class="brand-tag">Registry</span>
@@ -5795,48 +5915,47 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
             popovertargetaction="toggle"
             aria-controls="site-menu"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>
             </svg>
             <span>Menu</span>
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="/">CoreBlow</a></li>
-            <li><a href="/corehub" aria-current="page" data-nav-view="all">Directory</a></li>
-            <li><a href="/corehub/api/v1/entries?kind=skill" data-nav-view="skill">Skills</a></li>
-            <li><a href="/corehub/api/v1/entries?kind=plugin" data-nav-view="plugin">Plugins</a></li>
-            <li><a href="/corehub/api/v1/entries?kind=provider" data-nav-view="provider">Providers</a></li>
-            <li><a href="/corehub/api/v1/entries?kind=channel" data-nav-view="channel">Channels</a></li>
-            <li><a href="/corehub/api/v1/publishers" data-nav-view="publishers">Publishers</a></li>
-            <li><a href="https://docs.coreblow.com/corehub/quickstart" target="_blank" rel="noopener">Docs</a></li>
+            <li><a href="/">Website</a></li>
+            <li><a href="/corehub#directory" aria-current="page" data-nav-view="all">Directory</a></li>
+            <li><a href="/corehub#publishers" data-nav-view="publishers">Publishers</a></li>
+            <li><a href="https://docs.coreblow.com/integrations/plugins/corehub-cli-and-catalog" target="_blank" rel="noopener">Docs</a></li>
+            <li><a href="https://github.com/coreblow/corehub" target="_blank" rel="noopener">GitHub</a></li>
           </ul>
         </nav>
 
-        <a class="github-pill" href="https://github.com/coreblow/corehub" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18.92-.26 1.9-.38 2.88-.39.98 0 1.96.13 2.88.39 2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.42-2.69 5.39-5.25 5.67.42.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme">Dark</button>
+        </div>
       </div>
     </header>
 
     <main class="home-main">
       <section class="hero">
         <div class="container">
-          <div class="hero-eyebrow">CoreBlow Registry</div>
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>CoreBlow Registry · ${coreHubKindCounts.all} packages</span>
+          </div>
           <h1 class="headline"><span class="core">CoreHub</span> for Skills and Plugins</h1>
           <p class="sub">Find trusted CoreBlow extensions, verified publishers, and one-line installs.</p>
 
           <div class="hero-search-container">
             <form class="hero-search" role="search" aria-label="Search CoreHub">
               <span class="search-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.34-4.34"/></svg>
               </span>
               <input id="corehub-home-search" type="text" inputmode="search" autocomplete="off" placeholder="Search ${coreHubKindCounts.all} skills, plugins, providers, and channels..." aria-label="Search CoreHub" />
               <button class="hero-search-clear" id="searchClearBtn" type="button" aria-label="Clear search" hidden>&times;</button>
               <button class="hero-search-go" type="submit">
                 <span class="hero-search-go-label">Search</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
             </form>
           </div>
@@ -5868,7 +5987,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
           <div class="featured-head">
             <h2 class="featured-title" id="featured-skills-title">Featured Extensions</h2>
             <div class="featured-actions">
-              <a class="featured-view" href="/corehub/api/v1/entries">
+              <a class="featured-view" href="/corehub#directory" data-kind-jump="all">
                 View all
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
@@ -5888,7 +6007,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
           <div class="featured-head is-spaced">
             <h2 class="featured-title">Featured Plugins</h2>
             <div class="featured-actions">
-              <a class="featured-view" href="/corehub/api/v1/entries?kind=plugin">
+              <a class="featured-view" href="/corehub?kind=plugin#directory" data-kind-jump="plugin">
                 View all
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
@@ -5941,9 +6060,9 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       <section class="categories" aria-label="CoreHub categories">
         <div class="container">
           <div class="categories-grid">
-            <a href="/corehub/api/v1/entries?kind=skill" class="cat-item" data-cat-kind="skill">
+            <a href="/corehub?kind=skill#directory" class="cat-item" data-kind-jump="skill">
               <span class="cat-icon" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.29 7 8.71 5 8.71-5"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.29 7 8.71 5 8.71-5"/></svg>
               </span>
               <span>
                 <span class="cat-name">Skills</span>
@@ -5952,9 +6071,9 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
               <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
 
-            <a href="/corehub/api/v1/entries?kind=plugin" class="cat-item" data-cat-kind="plugin">
+            <a href="/corehub?kind=plugin#directory" class="cat-item" data-kind-jump="plugin">
               <span class="cat-icon" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
               </span>
               <span>
                 <span class="cat-name">Plugins</span>
@@ -5963,9 +6082,9 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
               <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
 
-            <a href="/corehub/api/v1/entries?kind=provider" class="cat-item" data-cat-kind="provider">
+            <a href="/corehub?kind=provider#directory" class="cat-item" data-kind-jump="provider">
               <span class="cat-icon" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
               </span>
               <span>
                 <span class="cat-name">Providers</span>
@@ -5974,9 +6093,9 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
               <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
 
-            <a href="/corehub/api/v1/entries?kind=channel" class="cat-item" data-cat-kind="channel">
+            <a href="/corehub?kind=channel#directory" class="cat-item" data-kind-jump="channel">
               <span class="cat-icon" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </span>
               <span>
                 <span class="cat-name">Channels</span>
@@ -5985,16 +6104,31 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
               <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
 
-            <a href="/corehub/api/v1/publishers" class="cat-item">
+            <a href="/corehub#publishers" class="cat-item">
               <span class="cat-icon" aria-hidden="true">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.74"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.74"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
               </span>
               <span>
                 <span class="cat-name">Publishers</span>
-                <span class="cat-desc">Builders and orgs</span>
+                <span class="cat-desc">${coreHubPublisherCount} verified orgs</span>
               </span>
               <span class="cat-arrow" aria-hidden="true">&rsaquo;</span>
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="publishers-section" id="publishers" aria-labelledby="publishers-title">
+        <div class="container">
+          <div class="featured-head">
+            <h2 class="featured-title" id="publishers-title">Verified Publishers</h2>
+            <a class="featured-view" href="https://docs.coreblow.com/integrations/plugins/corehub-trust-and-artifacts" target="_blank" rel="noopener">
+              Trust model
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="featured-grid">
+            ${coreHubPublishersHtml}
           </div>
         </div>
       </section>
@@ -6018,32 +6152,35 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
           <div class="footer-col">
             <h3 class="footer-col-title">Browse</h3>
             <div class="footer-col-links">
-              <a href="/corehub/api/v1/entries?kind=skill">Skills</a>
-              <a href="/corehub/api/v1/entries?kind=plugin">Plugins</a>
-              <a href="/corehub/api/v1/entries?kind=provider">Providers</a>
-              <a href="/corehub/api/v1/entries?kind=channel">Channels</a>
-              <a href="/corehub/api/v1">API Index</a>
+              <a href="/corehub?kind=skill#directory" data-kind-jump="skill">Skills</a>
+              <a href="/corehub?kind=plugin#directory" data-kind-jump="plugin">Plugins</a>
+              <a href="/corehub?kind=provider#directory" data-kind-jump="provider">Providers</a>
+              <a href="/corehub?kind=channel#directory" data-kind-jump="channel">Channels</a>
+              <a href="/corehub#publishers">Publishers</a>
             </div>
           </div>
           <div class="footer-col">
             <h3 class="footer-col-title">Publish</h3>
             <div class="footer-col-links">
-              <a href="https://docs.coreblow.com/corehub/quickstart" target="_blank" rel="noopener">Publish Skill</a>
-              <a href="https://docs.coreblow.com/corehub/quickstart" target="_blank" rel="noopener">Publish Plugin</a>
+              <a href="https://docs.coreblow.com/integrations/plugins/corehub-cli-and-catalog" target="_blank" rel="noopener">CoreHub CLI &amp; Publishing</a>
+              <a href="https://docs.coreblow.com/integrations/plugins/plugins-management" target="_blank" rel="noopener">Plugins &amp; Skills Guide</a>
+              <a href="https://docs.coreblow.com/integrations/plugins/corehub-trust-and-artifacts" target="_blank" rel="noopener">Trust Model &amp; Artifacts</a>
             </div>
           </div>
           <div class="footer-col">
             <h3 class="footer-col-title">Community</h3>
             <div class="footer-col-links">
               <a href="https://github.com/coreblow/corehub" target="_blank" rel="noopener">GitHub</a>
-              <a href="/">CoreBlow</a>
+              <a href="https://docs.coreblow.com" target="_blank" rel="noopener">Documentation</a>
+              <a href="/">CoreBlow Website</a>
             </div>
           </div>
           <div class="footer-col">
-            <h3 class="footer-col-title">Platform</h3>
+            <h3 class="footer-col-title">Developers</h3>
             <div class="footer-col-links">
+              <a href="/corehub/api/v1">Registry API (JSON)</a>
+              <a href="/corehub/catalog.json">Catalog JSON</a>
               <a href="https://workers.cloudflare.com" target="_blank" rel="noopener">Cloudflare Workers</a>
-              <a href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener">Cloudflare D1</a>
             </div>
           </div>
         </div>
@@ -6057,6 +6194,20 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
   <script type="application/json" id="corehub-directory-data">${coreHubDirectoryJson}</script>
   <script type="module">
+    const themeBtn = document.querySelector("[data-theme-toggle]");
+    function syncThemeLabel() {
+      if (!themeBtn) return;
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      themeBtn.textContent = isDark ? "Light" : "Dark";
+    }
+    syncThemeLabel();
+    themeBtn?.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("cb-docs-theme", next); } catch {}
+      syncThemeLabel();
+    });
+
     const header = document.getElementById("siteHeader");
     const headerInner = header.querySelector(".header-inner");
     const siteMenu = document.getElementById("site-menu");
@@ -6125,14 +6276,6 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     navObserver.observe(siteMenu);
     updateNavLayout();
 
-    siteMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
-      link.addEventListener("click", () => {
-        if (!header.classList.contains("is-wide") && isPopoverOpen()) {
-          setPopoverOpen(false);
-        }
-      });
-    });
-
     const searchForm = document.querySelector("form[role='search']");
     const heroInput = document.getElementById("corehub-home-search");
     const clearBtn = document.getElementById("searchClearBtn");
@@ -6142,6 +6285,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     const resultsGrid = document.getElementById("searchResultsGrid");
     const resultsResetBtn = document.getElementById("resultsResetBtn");
     const navViewLinks = Array.from(siteMenu.querySelectorAll("[data-nav-view]"));
+    const publishersSection = document.getElementById("publishers");
 
     function setActiveCoreHubNav(view) {
       navViewLinks.forEach((link) => {
@@ -6188,6 +6332,7 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
 
     function wireInstallButtons(root) {
       root.querySelectorAll(".featured-install").forEach((btn) => {
+        if (btn.hasAttribute("data-filter-publisher")) return;
         if (!btn.dataset.originalHtml) {
           btn.dataset.originalHtml = btn.innerHTML;
         }
@@ -6288,12 +6433,13 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
     }
 
     function setDirectoryKind(kind, scrollIntoView = false) {
-      activeDirectoryKind = kind || "all";
+      const allowed = new Set(["all", "skill", "plugin", "provider", "channel"]);
+      activeDirectoryKind = allowed.has(kind) ? kind : "all";
       directoryLimit = PAGE_SIZE;
       directoryTabs.forEach((tab) => {
         tab.setAttribute("aria-pressed", String(tab.dataset.kindFilter === activeDirectoryKind));
       });
-      setActiveCoreHubNav(activeDirectoryKind);
+      setActiveCoreHubNav("all");
       renderDirectory();
       if (scrollIntoView && directorySection) {
         directorySection.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -6311,42 +6457,6 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       renderDirectory();
     });
 
-    async function loadCoreHubCollection(apiUrl, headingLabel, viewName) {
-      setActiveCoreHubNav(viewName);
-      closeMobileMenu();
-      resultsSection.hidden = false;
-      resultsTitle.textContent = "Loading " + headingLabel + "...";
-      resultsGrid.innerHTML = "";
-      resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      try {
-        const res = await fetch(apiUrl);
-        const payload = await res.json();
-        const items = Array.isArray(payload.data) ? payload.data : [];
-        resultsTitle.textContent = headingLabel + " (" + items.length + ")";
-        if (!items.length) {
-          resultsGrid.innerHTML = '<p style="margin:0;color:var(--ink-muted);grid-column:1/-1;">No items found.</p>';
-          return;
-        }
-        if (viewName === "publishers") {
-          resultsGrid.innerHTML = items.map((pub) => {
-            const count = typeof pub.entryCount === "number" ? pub.entryCount : (Array.isArray(pub.entries) ? pub.entries.length : 0);
-            return '<article class="featured-card compact">'
-              + '<div class="featured-card-main">'
-              + '<h3>' + escapeText(pub.displayName || pub.handle) + '</h3>'
-              + '<p class="featured-byline">@' + escapeText(pub.handle || "publisher") + '</p>'
-              + '<span class="featured-kind">Publisher</span>'
-              + '<p class="featured-summary">' + escapeText(count + " published package" + (count === 1 ? "" : "s") + " in CoreHub.") + '</p>'
-              + '</div></article>';
-          }).join("");
-        } else {
-          resultsGrid.innerHTML = renderEntryCards(items);
-          wireInstallButtons(resultsGrid);
-        }
-      } catch {
-        resultsTitle.textContent = "Failed to load " + headingLabel;
-      }
-    }
-
     navViewLinks.forEach((link) => {
       link.addEventListener("click", (event) => {
         const view = link.dataset.navView;
@@ -6355,38 +6465,30 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
           closeMobileMenu();
           resultsSection.hidden = true;
           setDirectoryKind("all", true);
-          return;
-        }
-        if (view === "skill" || view === "plugin" || view === "provider" || view === "channel") {
+        } else if (view === "publishers") {
           event.preventDefault();
           closeMobileMenu();
-          resultsSection.hidden = true;
-          setDirectoryKind(view, true);
-          return;
-        }
-        if (view === "publishers") {
-          event.preventDefault();
-          loadCoreHubCollection(link.getAttribute("href"), "Publishers", view);
+          setActiveCoreHubNav("publishers");
+          publishersSection?.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
     });
 
-    document.querySelectorAll('.featured-view, .cat-item, .footer-col-links a').forEach((link) => {
+    document.querySelectorAll("[data-kind-jump]").forEach((link) => {
       link.addEventListener("click", (event) => {
-        const href = link.getAttribute("href") || "";
-        if (!href.startsWith("/corehub/api/v1/")) return;
         event.preventDefault();
-        if (href.includes("publishers")) {
-          loadCoreHubCollection(href, "Publishers", "publishers");
-          return;
-        }
-        const kind = href.includes("kind=skill") ? "skill"
-          : href.includes("kind=plugin") ? "plugin"
-          : href.includes("kind=provider") ? "provider"
-          : href.includes("kind=channel") ? "channel"
-          : "all";
         resultsSection.hidden = true;
-        setDirectoryKind(kind, true);
+        setDirectoryKind(link.getAttribute("data-kind-jump") || "all", true);
+      });
+    });
+
+    document.querySelectorAll("[data-filter-publisher]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pubName = btn.getAttribute("data-filter-publisher") || "";
+        heroInput.value = pubName;
+        syncClearBtn();
+        resultsSection.hidden = true;
+        setDirectoryKind("all", true);
       });
     });
 
@@ -6461,18 +6563,19 @@ const COREHUB_SOVEREIGN_STORE_HTML = `<!DOCTYPE html>
       });
     });
 
-    renderDirectory();
+    const initialKind = new URLSearchParams(window.location.search).get("kind");
+    setDirectoryKind(initialKind || "all", false);
 
     const featuredRail = document.getElementById("featuredRail");
     const railPrevBtn = document.getElementById("railPrevBtn");
     const railNextBtn = document.getElementById("railNextBtn");
 
-    railPrevBtn.addEventListener("click", () => {
-      featuredRail.scrollBy({ left: -360 });
+    railPrevBtn?.addEventListener("click", () => {
+      featuredRail?.scrollBy({ left: -360 });
     });
 
-    railNextBtn.addEventListener("click", () => {
-      featuredRail.scrollBy({ left: 360 });
+    railNextBtn?.addEventListener("click", () => {
+      featuredRail?.scrollBy({ left: 360 });
     });
 
     wireInstallButtons(document);
